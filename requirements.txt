@@ -1,0 +1,9 @@
+openai>=1.0
+pyyaml
+# 流式预算计数用；装不上会自动退化成字符估算，不影响主流程
+tiktoken
+# 展示层（web/app.py）
+fastapi
+uvicorn
+# 规格校验；装不上会退化成必填键检查
+jsonschema

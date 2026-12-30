@@ -1,0 +1,1923 @@
+[
+  {
+    "fp_id": "FP-GD-2021-01",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 1,
+    "qtype": "单选",
+    "domain": "集合与逻辑",
+    "formulas": [
+      "F-SET-003"
+    ],
+    "skeleton": "集合运算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "不等式解集与离散数集的交集"
+  },
+  {
+    "fp_id": "FP-GD-2021-02",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 2,
+    "qtype": "单选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-010",
+      "F-VEC-011"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "符号与绝对值",
+    "question_form": "求值",
+    "digest": "含共轭复数的乘法运算"
+  },
+  {
+    "fp_id": "FP-GD-2021-03",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 3,
+    "qtype": "单选",
+    "domain": "立体几何",
+    "formulas": [],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "圆锥侧面展开为半圆求母线长",
+    "note": "圆锥侧面积公式已补入公式池（F-SOLID-020，2026-12-24）"
+  },
+  {
+    "fp_id": "FP-GD-2021-04",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 4,
+    "qtype": "单选",
+    "domain": "三角函数",
+    "formulas": [
+      "F-TRIG-007"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "端点与开闭",
+    "question_form": "判断",
+    "digest": "正弦型函数的单调递增区间"
+  },
+  {
+    "fp_id": "FP-GD-2021-05",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 5,
+    "qtype": "单选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-007"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "端点与开闭",
+    "question_form": "求最值",
+    "digest": "椭圆上点与两焦点距离积的最大值"
+  },
+  {
+    "fp_id": "FP-GD-2021-06",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 6,
+    "qtype": "单选",
+    "domain": "三角函数",
+    "formulas": [
+      "F-TRIG-005",
+      "F-TRIG-010"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "符号与绝对值",
+    "question_form": "求值",
+    "digest": "由正切值求含二倍角的分式值"
+  },
+  {
+    "fp_id": "FP-GD-2021-07",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 7,
+    "qtype": "单选",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-002",
+      "F-DERIV-006"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "分类不全",
+    "question_form": "求范围",
+    "digest": "过定点可作指数曲线两条切线的条件"
+  },
+  {
+    "fp_id": "FP-GD-2021-08",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 8,
+    "qtype": "单选",
+    "domain": "概率",
+    "formulas": [
+      "F-PROB-001",
+      "F-PROB-003"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "无",
+    "question_form": "判断",
+    "digest": "有放回取球四个事件的独立性判定"
+  },
+  {
+    "fp_id": "FP-GD-2021-09",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 9,
+    "qtype": "多选",
+    "domain": "统计",
+    "formulas": [
+      "F-STAT-002",
+      "F-STAT-003"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "样本数据整体平移后各统计量的不变性"
+  },
+  {
+    "fp_id": "FP-GD-2021-10",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 10,
+    "qtype": "多选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-001",
+      "F-VEC-002"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "单位圆上三角函数点与向量的数量积关系"
+  },
+  {
+    "fp_id": "FP-GD-2021-11",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 11,
+    "qtype": "多选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-004",
+      "F-ANAL-005"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "端点与开闭",
+    "question_form": "判断",
+    "digest": "圆上点到定直线距离与张角的最值判定"
+  },
+  {
+    "fp_id": "FP-GD-2021-12",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 12,
+    "qtype": "多选",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-009",
+      "F-SOLID-012"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "正三棱柱内由向量参数确定的动点性质"
+  },
+  {
+    "fp_id": "FP-GD-2021-13",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 13,
+    "qtype": "填空",
+    "domain": "函数",
+    "formulas": [
+      "F-FUNC-013"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "多项式与指数式乘积为偶函数反求参数"
+  },
+  {
+    "fp_id": "FP-GD-2021-14",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 14,
+    "qtype": "填空",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-011",
+      "F-ANAL-012"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求方程",
+    "digest": "抛物线焦点弦垂直条件下的准线方程"
+  },
+  {
+    "fp_id": "FP-GD-2021-15",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 15,
+    "qtype": "填空",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-007"
+    ],
+    "skeleton": "导数综合",
+    "trap_type": "符号与绝对值",
+    "question_form": "求最值",
+    "digest": "含绝对值与对数的函数最小值"
+  },
+  {
+    "fp_id": "FP-GD-2021-16",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 16,
+    "qtype": "填空",
+    "domain": "数列",
+    "formulas": [
+      "F-SEQ-001",
+      "F-SEQ-002"
+    ],
+    "skeleton": "数列构造",
+    "trap_type": "分类不全",
+    "question_form": "求值",
+    "digest": "剪纸对折的规格种数与面积和的数列求和"
+  },
+  {
+    "fp_id": "FP-GD-2021-17",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 17,
+    "qtype": "解答",
+    "domain": "数列",
+    "formulas": [
+      "F-SEQ-007",
+      "F-SEQ-001"
+    ],
+    "skeleton": "数列构造",
+    "trap_type": "分类不全",
+    "question_form": "求通项",
+    "digest": "按奇偶分段的递推数列求通项与前 20 项和"
+  },
+  {
+    "fp_id": "FP-GD-2021-18",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 18,
+    "qtype": "解答",
+    "domain": "概率",
+    "formulas": [
+      "F-PROB-003",
+      "F-PROB-008"
+    ],
+    "skeleton": "分布与期望",
+    "trap_type": "分类不全",
+    "question_form": "求分布列",
+    "digest": "两阶段答题规则下的累计得分分布列与期望比较"
+  },
+  {
+    "fp_id": "FP-GD-2021-19",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 19,
+    "qtype": "解答",
+    "domain": "三角函数",
+    "formulas": [
+      "F-VEC-006",
+      "F-VEC-007"
+    ],
+    "skeleton": "解三角形",
+    "trap_type": "无",
+    "question_form": "证明",
+    "digest": "由边角关系证明角平分线长并求余弦"
+  },
+  {
+    "fp_id": "FP-GD-2021-20",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 20,
+    "qtype": "解答",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-007",
+      "F-SOLID-004"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "证明",
+    "digest": "面面垂直条件下证线线垂直并求棱锥体积"
+  },
+  {
+    "fp_id": "FP-GD-2021-21",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 21,
+    "qtype": "解答",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-009",
+      "F-ANAL-013"
+    ],
+    "skeleton": "解析几何综合",
+    "trap_type": "分类不全",
+    "question_form": "求方程",
+    "digest": "双曲线轨迹方程与两弦乘积相等的斜率关系"
+  },
+  {
+    "fp_id": "FP-GD-2021-22",
+    "year": 2021,
+    "paper": "新高考1",
+    "qno": 22,
+    "qtype": "解答",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-007",
+      "F-DERIV-006"
+    ],
+    "skeleton": "导数综合",
+    "trap_type": "分类不全",
+    "question_form": "证明",
+    "digest": "含对数函数单调性讨论与双变量不等式证明"
+  },
+  {
+    "fp_id": "FP-GD-2022-01",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 1,
+    "qtype": "单选",
+    "domain": "集合与逻辑",
+    "formulas": [
+      "F-SET-003"
+    ],
+    "skeleton": "集合运算",
+    "trap_type": "定义域越界",
+    "question_form": "求值",
+    "digest": "含根号与指数不等式的解集求交集"
+  },
+  {
+    "fp_id": "FP-GD-2022-02",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 2,
+    "qtype": "单选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-010",
+      "F-VEC-011"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "由复数方程求 z 与其共轭之和"
+  },
+  {
+    "fp_id": "FP-GD-2022-03",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 3,
+    "qtype": "单选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-001"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "用两个基底向量表示三角形中的第三边向量"
+  },
+  {
+    "fp_id": "FP-GD-2022-04",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 4,
+    "qtype": "单选",
+    "domain": "立体几何",
+    "formulas": [],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "水库按棱台估算水位上升增加的蓄水量",
+    "note": "棱台体积公式已补入公式池（F-SOLID-019，2026-12-24）"
+  },
+  {
+    "fp_id": "FP-GD-2022-05",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 5,
+    "qtype": "单选",
+    "domain": "概率",
+    "formulas": [
+      "F-PROB-001"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "分类不全",
+    "question_form": "求概率",
+    "digest": "七整数中取两数互质的古典概型"
+  },
+  {
+    "fp_id": "FP-GD-2022-06",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 6,
+    "qtype": "单选",
+    "domain": "三角函数",
+    "formulas": [
+      "F-TRIG-007",
+      "F-TRIG-012"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "由周期范围与对称中心反求正弦型函数参数"
+  },
+  {
+    "fp_id": "FP-GD-2022-07",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 7,
+    "qtype": "单选",
+    "domain": "函数",
+    "formulas": [],
+    "skeleton": "性质判定",
+    "trap_type": "方向误判",
+    "question_form": "判断",
+    "digest": "指数式、分式与对数式三数比大小",
+    "note": "依赖指数/对数单调性构造比较，池内无对应公式"
+  },
+  {
+    "fp_id": "FP-GD-2022-08",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 8,
+    "qtype": "单选",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-005",
+      "F-SOLID-004"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "端点与开闭",
+    "question_form": "求范围",
+    "digest": "外接球半径给定时正四棱锥体积的取值范围"
+  },
+  {
+    "fp_id": "FP-GD-2022-09",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 9,
+    "qtype": "多选",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-010",
+      "F-SOLID-011"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "正方体中体对角线与棱、面所成角的判定"
+  },
+  {
+    "fp_id": "FP-GD-2022-10",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 10,
+    "qtype": "多选",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-007",
+      "F-DERIV-008"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "三次函数的极值点、零点、对称中心与切线"
+  },
+  {
+    "fp_id": "FP-GD-2022-11",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 11,
+    "qtype": "多选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-011",
+      "F-ANAL-012"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "抛物线的准线、切线与两点距离积的比较"
+  },
+  {
+    "fp_id": "FP-GD-2022-12",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 12,
+    "qtype": "多选",
+    "domain": "函数",
+    "formulas": [
+      "F-FUNC-013",
+      "F-FUNC-014"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "抽象函数与导函数均为偶函数的推论"
+  },
+  {
+    "fp_id": "FP-GD-2022-13",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 13,
+    "qtype": "填空",
+    "domain": "计数原理",
+    "formulas": [
+      "F-COUNT-006"
+    ],
+    "skeleton": "计数与二项式",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "含分式因子的二项展开指定项系数"
+  },
+  {
+    "fp_id": "FP-GD-2022-14",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 14,
+    "qtype": "填空",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-004",
+      "F-ANAL-005"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "分类不全",
+    "question_form": "求方程",
+    "digest": "与两个定圆都相切的直线方程"
+  },
+  {
+    "fp_id": "FP-GD-2022-15",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 15,
+    "qtype": "填空",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-002"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "分类不全",
+    "question_form": "求范围",
+    "digest": "过原点的两条切线的参数取值条件"
+  },
+  {
+    "fp_id": "FP-GD-2022-16",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 16,
+    "qtype": "填空",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-007",
+      "F-ANAL-008"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "椭圆中垂直弦与三角形周长"
+  },
+  {
+    "fp_id": "FP-GD-2022-17",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 17,
+    "qtype": "解答",
+    "domain": "数列",
+    "formulas": [
+      "F-SEQ-007",
+      "F-SEQ-001"
+    ],
+    "skeleton": "数列构造",
+    "trap_type": "无",
+    "question_form": "求通项",
+    "digest": "由前n项和与通项之比的等差数列求通项并证不等式"
+  },
+  {
+    "fp_id": "FP-GD-2022-18",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 18,
+    "qtype": "解答",
+    "domain": "三角函数",
+    "formulas": [
+      "F-VEC-006",
+      "F-VEC-007"
+    ],
+    "skeleton": "解三角形",
+    "trap_type": "分类不全",
+    "question_form": "求最值",
+    "digest": "三角恒等变形后求边比式的最小值"
+  },
+  {
+    "fp_id": "FP-GD-2022-19",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 19,
+    "qtype": "解答",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-003",
+      "F-SOLID-012",
+      "F-SOLID-013"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "直三棱柱中点到面的距离与二面角正弦值"
+  },
+  {
+    "fp_id": "FP-GD-2022-20",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 20,
+    "qtype": "解答",
+    "domain": "统计",
+    "formulas": [
+      "F-STAT-007",
+      "F-PROB-004"
+    ],
+    "skeleton": "统计推断",
+    "trap_type": "无",
+    "question_form": "判断",
+    "digest": "列联表独立性检验与条件概率比值的构造"
+  },
+  {
+    "fp_id": "FP-GD-2022-21",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 21,
+    "qtype": "解答",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-009",
+      "F-ANAL-013"
+    ],
+    "skeleton": "解析几何综合",
+    "trap_type": "分类不全",
+    "question_form": "求值",
+    "digest": "双曲线上两点斜率之和为零时的弦斜率与面积"
+  },
+  {
+    "fp_id": "FP-GD-2022-22",
+    "year": 2022,
+    "paper": "新高考1",
+    "qno": 22,
+    "qtype": "解答",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-007",
+      "F-DERIV-006"
+    ],
+    "skeleton": "导数综合",
+    "trap_type": "分类不全",
+    "question_form": "证明",
+    "digest": "两函数同最小值参数求解与三交点横坐标成等差"
+  },
+  {
+    "fp_id": "FP-GD-2023-01",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 1,
+    "qtype": "单选",
+    "domain": "集合与逻辑",
+    "formulas": [
+      "F-SET-003"
+    ],
+    "skeleton": "集合运算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "一元二次不等式解集与有限整数集的交集"
+  },
+  {
+    "fp_id": "FP-GD-2023-02",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 2,
+    "qtype": "单选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-010",
+      "F-VEC-011"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "复数分式化简后求 z 与共轭之差"
+  },
+  {
+    "fp_id": "FP-GD-2023-03",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 3,
+    "qtype": "单选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-004",
+      "F-VEC-002"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "两个线性组合向量垂直的参数关系"
+  },
+  {
+    "fp_id": "FP-GD-2023-04",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 4,
+    "qtype": "单选",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-007"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "端点与开闭",
+    "question_form": "求范围",
+    "digest": "指数型复合函数在给定区间递减的参数范围"
+  },
+  {
+    "fp_id": "FP-GD-2023-05",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 5,
+    "qtype": "单选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-007",
+      "F-ANAL-008"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "两椭圆离心率成比例反求参数"
+  },
+  {
+    "fp_id": "FP-GD-2023-06",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 6,
+    "qtype": "单选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-005",
+      "F-ANAL-004"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "过定点的两条圆切线的夹角正弦"
+  },
+  {
+    "fp_id": "FP-GD-2023-07",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 7,
+    "qtype": "单选",
+    "domain": "数列",
+    "formulas": [
+      "F-SEQ-002"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "方向误判",
+    "question_form": "判断",
+    "digest": "等差数列与均值数列的充分必要条件辨析"
+  },
+  {
+    "fp_id": "FP-GD-2023-08",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 8,
+    "qtype": "单选",
+    "domain": "三角函数",
+    "formulas": [
+      "F-TRIG-008",
+      "F-TRIG-010"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "由两角差正弦与余弦积求倍角和余弦"
+  },
+  {
+    "fp_id": "FP-GD-2023-09",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 9,
+    "qtype": "多选",
+    "domain": "统计",
+    "formulas": [
+      "F-STAT-002",
+      "F-STAT-003"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "剔除最值后各统计量的变化判定"
+  },
+  {
+    "fp_id": "FP-GD-2023-10",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 10,
+    "qtype": "多选",
+    "domain": "函数",
+    "formulas": [
+      "F-FUNC-017",
+      "F-FUNC-019"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "声压级对数模型下实际声压的比较"
+  },
+  {
+    "fp_id": "FP-GD-2023-11",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 11,
+    "qtype": "多选",
+    "domain": "函数",
+    "formulas": [
+      "F-FUNC-013"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "由抽象函数方程推断取值与奇偶性"
+  },
+  {
+    "fp_id": "FP-GD-2023-12",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 12,
+    "qtype": "多选",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-005",
+      "F-SOLID-003"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "正方体容器可容纳的球、四面体与圆柱"
+  },
+  {
+    "fp_id": "FP-GD-2023-13",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 13,
+    "qtype": "填空",
+    "domain": "计数原理",
+    "formulas": [
+      "F-COUNT-001",
+      "F-COUNT-004"
+    ],
+    "skeleton": "计数与二项式",
+    "trap_type": "分类不全",
+    "question_form": "求值",
+    "digest": "两类选修课至少各选一门的选择方案数"
+  },
+  {
+    "fp_id": "FP-GD-2023-14",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 14,
+    "qtype": "填空",
+    "domain": "立体几何",
+    "formulas": [],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "正四棱台的体积",
+    "note": "棱台体积公式已补入公式池（F-SOLID-019，2026-12-24）"
+  },
+  {
+    "fp_id": "FP-GD-2023-15",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 15,
+    "qtype": "填空",
+    "domain": "三角函数",
+    "formulas": [
+      "F-TRIG-007"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "端点与开闭",
+    "question_form": "求范围",
+    "digest": "余弦型函数在定区间恰有三个零点的参数范围"
+  },
+  {
+    "fp_id": "FP-GD-2023-16",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 16,
+    "qtype": "填空",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-009"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "双曲线焦点向量关系下的离心率"
+  },
+  {
+    "fp_id": "FP-GD-2023-17",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 17,
+    "qtype": "解答",
+    "domain": "三角函数",
+    "formulas": [
+      "F-VEC-006",
+      "F-VEC-007"
+    ],
+    "skeleton": "解三角形",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "由角关系和正弦等式求角并求边上的高"
+  },
+  {
+    "fp_id": "FP-GD-2023-18",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 18,
+    "qtype": "解答",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-001",
+      "F-SOLID-012"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "证明",
+    "digest": "正四棱柱内线线平行证明与二面角反求长度"
+  },
+  {
+    "fp_id": "FP-GD-2023-19",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 19,
+    "qtype": "解答",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-007",
+      "F-DERIV-006"
+    ],
+    "skeleton": "导数综合",
+    "trap_type": "分类不全",
+    "question_form": "证明",
+    "digest": "含指数函数单调性讨论与含对数的不等式证明"
+  },
+  {
+    "fp_id": "FP-GD-2023-20",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 20,
+    "qtype": "解答",
+    "domain": "数列",
+    "formulas": [
+      "F-SEQ-001",
+      "F-SEQ-002"
+    ],
+    "skeleton": "数列构造",
+    "trap_type": "无",
+    "question_form": "求通项",
+    "digest": "由商式构造新数列的等差条件反求公差"
+  },
+  {
+    "fp_id": "FP-GD-2023-21",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 21,
+    "qtype": "解答",
+    "domain": "概率",
+    "formulas": [
+      "F-PROB-003",
+      "F-PROB-008"
+    ],
+    "skeleton": "分布与期望",
+    "trap_type": "分类不全",
+    "question_form": "求概率",
+    "digest": "命中换人的投篮转移过程与期望次数"
+  },
+  {
+    "fp_id": "FP-GD-2023-22",
+    "year": 2023,
+    "paper": "新高考1",
+    "qno": 22,
+    "qtype": "解答",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-011",
+      "F-ANAL-012"
+    ],
+    "skeleton": "解析几何综合",
+    "trap_type": "无",
+    "question_form": "证明",
+    "digest": "抛物线轨迹方程与内接矩形周长下界"
+  },
+  {
+    "fp_id": "FP-GD-2024-01",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 1,
+    "qtype": "单选",
+    "domain": "集合与逻辑",
+    "formulas": [
+      "F-SET-003"
+    ],
+    "skeleton": "集合运算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "三次不等式解集与有限整数集的交集"
+  },
+  {
+    "fp_id": "FP-GD-2024-02",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 2,
+    "qtype": "单选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-011"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "符号与绝对值",
+    "question_form": "求值",
+    "digest": "复数分式方程反解 z"
+  },
+  {
+    "fp_id": "FP-GD-2024-03",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 3,
+    "qtype": "单选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-004",
+      "F-VEC-002"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "向量与自身线性组合垂直求坐标参数"
+  },
+  {
+    "fp_id": "FP-GD-2024-04",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 4,
+    "qtype": "单选",
+    "domain": "三角函数",
+    "formulas": [
+      "F-TRIG-008"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "由两角和余弦与正切积求两角差余弦"
+  },
+  {
+    "fp_id": "FP-GD-2024-05",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 5,
+    "qtype": "单选",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-003",
+      "F-SOLID-004"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "等底等高条件下圆柱与圆锥侧面积相等求体积"
+  },
+  {
+    "fp_id": "FP-GD-2024-06",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 6,
+    "qtype": "单选",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-007"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "端点与开闭",
+    "question_form": "求范围",
+    "digest": "分段函数在全体实数上单调递增的参数范围"
+  },
+  {
+    "fp_id": "FP-GD-2024-07",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 7,
+    "qtype": "单选",
+    "domain": "三角函数",
+    "formulas": [
+      "F-TRIG-007"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "分类不全",
+    "question_form": "求值",
+    "digest": "两条正弦曲线在给定区间内的交点个数"
+  },
+  {
+    "fp_id": "FP-GD-2024-08",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 8,
+    "qtype": "单选",
+    "domain": "函数",
+    "formulas": [],
+    "skeleton": "性质判定",
+    "trap_type": "无",
+    "question_form": "判断",
+    "digest": "由函数不等式递推估计大自变量处的函数值",
+    "note": "抽象函数递推估计，池内无对应公式"
+  },
+  {
+    "fp_id": "FP-GD-2024-09",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 9,
+    "qtype": "多选",
+    "domain": "概率",
+    "formulas": [
+      "F-PROB-013"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "两个正态分布下概率大小的比较"
+  },
+  {
+    "fp_id": "FP-GD-2024-10",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 10,
+    "qtype": "多选",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-007",
+      "F-DERIV-008"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "三次函数极值点与复合自变量函数值比较"
+  },
+  {
+    "fp_id": "FP-GD-2024-11",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 11,
+    "qtype": "多选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-011"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "由距离积为定值定义的曲线性质判定"
+  },
+  {
+    "fp_id": "FP-GD-2024-12",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 12,
+    "qtype": "填空",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-009"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "通径与焦点距离给出时的双曲线离心率"
+  },
+  {
+    "fp_id": "FP-GD-2024-13",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 13,
+    "qtype": "填空",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-002",
+      "F-DERIV-006"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "两条曲线共用一条切线反求参数"
+  },
+  {
+    "fp_id": "FP-GD-2024-14",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 14,
+    "qtype": "填空",
+    "domain": "概率",
+    "formulas": [
+      "F-PROB-001"
+    ],
+    "skeleton": "分布与期望",
+    "trap_type": "分类不全",
+    "question_form": "求概率",
+    "digest": "四轮弃牌比大小中总得分不低于二的概率"
+  },
+  {
+    "fp_id": "FP-GD-2024-15",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 15,
+    "qtype": "解答",
+    "domain": "三角函数",
+    "formulas": [
+      "F-VEC-006",
+      "F-VEC-007"
+    ],
+    "skeleton": "解三角形",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "由余弦定理结构与正弦条件求角与边"
+  },
+  {
+    "fp_id": "FP-GD-2024-16",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 16,
+    "qtype": "解答",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-007",
+      "F-ANAL-008",
+      "F-ANAL-013"
+    ],
+    "skeleton": "解析几何综合",
+    "trap_type": "分类不全",
+    "question_form": "求方程",
+    "digest": "椭圆离心率与三角形面积条件下的直线方程"
+  },
+  {
+    "fp_id": "FP-GD-2024-17",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 17,
+    "qtype": "解答",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-001",
+      "F-SOLID-012",
+      "F-SOLID-013"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "证明",
+    "digest": "四棱锥中线面平行证明与二面角反求棱长"
+  },
+  {
+    "fp_id": "FP-GD-2024-18",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 18,
+    "qtype": "解答",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-007"
+    ],
+    "skeleton": "导数综合",
+    "trap_type": "分类不全",
+    "question_form": "证明",
+    "digest": "含对数与三次项函数的对称性与不等式恒成立"
+  },
+  {
+    "fp_id": "FP-GD-2024-19",
+    "year": 2024,
+    "paper": "新高考1",
+    "qno": 19,
+    "qtype": "解答",
+    "domain": "数列",
+    "formulas": [
+      "F-SEQ-001"
+    ],
+    "skeleton": "数列构造",
+    "trap_type": "分类不全",
+    "question_form": "证明",
+    "digest": "删去两项后可分组为等差数列的计数与概率界"
+  },
+  {
+    "fp_id": "FP-GD-2025-01",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 1,
+    "qtype": "单选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-011"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "复数乘积的虚部"
+  },
+  {
+    "fp_id": "FP-GD-2025-02",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 2,
+    "qtype": "单选",
+    "domain": "集合与逻辑",
+    "formulas": [
+      "F-SET-005"
+    ],
+    "skeleton": "集合运算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "有限全集下补集的元素个数"
+  },
+  {
+    "fp_id": "FP-GD-2025-03",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 3,
+    "qtype": "单选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-009",
+      "F-ANAL-008"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "虚轴与实轴长度比给定时求离心率"
+  },
+  {
+    "fp_id": "FP-GD-2025-04",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 4,
+    "qtype": "单选",
+    "domain": "三角函数",
+    "formulas": [
+      "F-TRIG-007"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "无",
+    "question_form": "求最值",
+    "digest": "正切函数对称中心位置参数的最小正值"
+  },
+  {
+    "fp_id": "FP-GD-2025-05",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 5,
+    "qtype": "单选",
+    "domain": "函数",
+    "formulas": [
+      "F-FUNC-013"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "符号与绝对值",
+    "question_form": "求值",
+    "digest": "利用周期与偶性把自变量转化到已知区间"
+  },
+  {
+    "fp_id": "FP-GD-2025-06",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 6,
+    "qtype": "单选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-001"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "视风风速的向量合成与风速等级判定"
+  },
+  {
+    "fp_id": "FP-GD-2025-07",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 7,
+    "qtype": "单选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-004",
+      "F-ANAL-005"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "端点与开闭",
+    "question_form": "求范围",
+    "digest": "圆上到定直线距离为定值的点恰有两个"
+  },
+  {
+    "fp_id": "FP-GD-2025-08",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 8,
+    "qtype": "单选",
+    "domain": "函数",
+    "formulas": [
+      "F-FUNC-016",
+      "F-FUNC-017"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "方向误判",
+    "question_form": "判断",
+    "digest": "对数式相等条件下三数大小关系的不可能性"
+  },
+  {
+    "fp_id": "FP-GD-2025-09",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 9,
+    "qtype": "多选",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-007",
+      "F-SOLID-008"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "正三棱柱中线线垂直与线面平行判定"
+  },
+  {
+    "fp_id": "FP-GD-2025-10",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 10,
+    "qtype": "多选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-011",
+      "F-ANAL-012"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "抛物线焦点弦与准线垂足的距离关系"
+  },
+  {
+    "fp_id": "FP-GD-2025-11",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 11,
+    "qtype": "多选",
+    "domain": "三角函数",
+    "formulas": [
+      "F-VEC-007",
+      "F-TRIG-010"
+    ],
+    "skeleton": "解三角形",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "由面积与倍角条件判定三角形各边角关系"
+  },
+  {
+    "fp_id": "FP-GD-2025-12",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 12,
+    "qtype": "填空",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-002",
+      "F-DERIV-006"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "直线为指数型曲线切线反求参数"
+  },
+  {
+    "fp_id": "FP-GD-2025-13",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 13,
+    "qtype": "填空",
+    "domain": "数列",
+    "formulas": [
+      "F-SEQ-004",
+      "F-SEQ-005"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "分类不全",
+    "question_form": "求值",
+    "digest": "等比数列前四项与前八项和反求公比"
+  },
+  {
+    "fp_id": "FP-GD-2025-14",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 14,
+    "qtype": "填空",
+    "domain": "概率",
+    "formulas": [
+      "F-PROB-008"
+    ],
+    "skeleton": "分布与期望",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "有放回抽样中被取到过的编号个数期望"
+  },
+  {
+    "fp_id": "FP-GD-2025-15",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 15,
+    "qtype": "解答",
+    "domain": "统计",
+    "formulas": [
+      "F-STAT-007"
+    ],
+    "skeleton": "统计推断",
+    "trap_type": "无",
+    "question_form": "判断",
+    "digest": "列联表条件概率估计与独立性检验"
+  },
+  {
+    "fp_id": "FP-GD-2025-16",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 16,
+    "qtype": "解答",
+    "domain": "数列",
+    "formulas": [
+      "F-SEQ-007",
+      "F-SEQ-001",
+      "F-DERIV-005"
+    ],
+    "skeleton": "数列构造",
+    "trap_type": "无",
+    "question_form": "证明",
+    "digest": "递推式构造等差并求多项式函数在负点的导数值"
+  },
+  {
+    "fp_id": "FP-GD-2025-17",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 17,
+    "qtype": "解答",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-007",
+      "F-SOLID-011"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "证明",
+    "digest": "四棱锥面面垂直证明与外接球下异面直线夹角"
+  },
+  {
+    "fp_id": "FP-GD-2025-18",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 18,
+    "qtype": "解答",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-007",
+      "F-ANAL-008"
+    ],
+    "skeleton": "解析几何综合",
+    "trap_type": "分类不全",
+    "question_form": "求最值",
+    "digest": "椭圆方程与射线比例条件下的两点距离最大值"
+  },
+  {
+    "fp_id": "FP-GD-2025-19",
+    "year": 2025,
+    "paper": "新高考1",
+    "qno": 19,
+    "qtype": "解答",
+    "domain": "三角函数",
+    "formulas": [
+      "F-DERIV-007",
+      "F-TRIG-010"
+    ],
+    "skeleton": "导数综合",
+    "trap_type": "分类不全",
+    "question_form": "求最值",
+    "digest": "三角函数最值、存在性证明与恒成立求参数"
+  },
+  {
+    "fp_id": "FP-GD-2026-01",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 1,
+    "qtype": "单选",
+    "domain": "统计",
+    "formulas": [],
+    "skeleton": "直接求值",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "样本数据的中位数"
+  },
+  {
+    "fp_id": "FP-GD-2026-02",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 2,
+    "qtype": "单选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-003"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "隐含条件遗漏",
+    "question_form": "求值",
+    "digest": "由不共线向量的线性组合相等反求系数"
+  },
+  {
+    "fp_id": "FP-GD-2026-03",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 3,
+    "qtype": "单选",
+    "domain": "集合与逻辑",
+    "formulas": [
+      "F-SET-003"
+    ],
+    "skeleton": "集合运算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "三角函数值为元素的集合求交集"
+  },
+  {
+    "fp_id": "FP-GD-2026-04",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 4,
+    "qtype": "单选",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-002"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "无",
+    "question_form": "求方程",
+    "digest": "对数型曲线在指定点处的切线"
+  },
+  {
+    "fp_id": "FP-GD-2026-05",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 5,
+    "qtype": "单选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-011",
+      "F-ANAL-012"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "两条抛物线的焦点距离"
+  },
+  {
+    "fp_id": "FP-GD-2026-06",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 6,
+    "qtype": "单选",
+    "domain": "导数",
+    "formulas": [
+      "F-DERIV-008",
+      "F-DERIV-009"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "端点与开闭",
+    "question_form": "求值",
+    "digest": "由分式函数最大值为 1 反求参数"
+  },
+  {
+    "fp_id": "FP-GD-2026-07",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 7,
+    "qtype": "单选",
+    "domain": "数列",
+    "formulas": [
+      "F-SEQ-001",
+      "F-SEQ-002"
+    ],
+    "skeleton": "数列构造",
+    "trap_type": "分类不全",
+    "question_form": "求值",
+    "digest": "一百零八塔按行分组的等差数列构造"
+  },
+  {
+    "fp_id": "FP-GD-2026-08",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 8,
+    "qtype": "单选",
+    "domain": "概率",
+    "formulas": [
+      "F-PROB-008"
+    ],
+    "skeleton": "分布与期望",
+    "trap_type": "隐含条件遗漏",
+    "question_form": "求值",
+    "digest": "立方体点集中剔除一点后的随机变量期望"
+  },
+  {
+    "fp_id": "FP-GD-2026-09",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 9,
+    "qtype": "多选",
+    "domain": "向量与复数",
+    "formulas": [
+      "F-VEC-009",
+      "F-VEC-010",
+      "F-VEC-011"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "复数的模、共轭、平方与分式实虚性"
+  },
+  {
+    "fp_id": "FP-GD-2026-10",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 10,
+    "qtype": "多选",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-012"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "多选漏选",
+    "question_form": "判断",
+    "digest": "二面角模型下的距离与垂直关系判定"
+  },
+  {
+    "fp_id": "FP-GD-2026-11",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 11,
+    "qtype": "多选",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-005",
+      "F-ANAL-013"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "分类不全",
+    "question_form": "判断",
+    "digest": "直线与三个圆同时相交的弦长关系"
+  },
+  {
+    "fp_id": "FP-GD-2026-12",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 12,
+    "qtype": "填空",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-009"
+    ],
+    "skeleton": "直接求值",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "非标准形式双曲线的离心率"
+  },
+  {
+    "fp_id": "FP-GD-2026-13",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 13,
+    "qtype": "填空",
+    "domain": "三角函数",
+    "formulas": [
+      "F-TRIG-012",
+      "F-FUNC-013"
+    ],
+    "skeleton": "参数反求",
+    "trap_type": "分类不全",
+    "question_form": "求值",
+    "digest": "正弦型函数为偶函数且在给定区间递增，反求相位与整数参数"
+  },
+  {
+    "fp_id": "FP-GD-2026-14",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 14,
+    "qtype": "填空",
+    "domain": "数列",
+    "formulas": [
+      "F-SEQ-004",
+      "F-SEQ-005"
+    ],
+    "skeleton": "数列构造",
+    "trap_type": "端点与开闭",
+    "question_form": "求最值",
+    "digest": "部分和条件与连续九项等比的存在性，求公比最大值"
+  },
+  {
+    "fp_id": "FP-GD-2026-15",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 15,
+    "qtype": "解答",
+    "domain": "立体几何",
+    "formulas": [
+      "F-SOLID-001",
+      "F-SOLID-013"
+    ],
+    "skeleton": "几何量计算",
+    "trap_type": "无",
+    "question_form": "证明",
+    "digest": "直三棱柱中线面平行证明与线到面的距离"
+  },
+  {
+    "fp_id": "FP-GD-2026-16",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 16,
+    "qtype": "解答",
+    "domain": "三角函数",
+    "formulas": [
+      "F-VEC-006",
+      "F-VEC-007"
+    ],
+    "skeleton": "解三角形",
+    "trap_type": "无",
+    "question_form": "求值",
+    "digest": "已知两边一角求角，再在平行线与垂线条件下求线段"
+  },
+  {
+    "fp_id": "FP-GD-2026-17",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 17,
+    "qtype": "解答",
+    "domain": "概率",
+    "formulas": [
+      "F-PROB-004",
+      "F-PROB-010"
+    ],
+    "skeleton": "分布与期望",
+    "trap_type": "分类不全",
+    "question_form": "求分布列",
+    "digest": "带停止规则的投篮次数分布列与条件概率"
+  },
+  {
+    "fp_id": "FP-GD-2026-18",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 18,
+    "qtype": "解答",
+    "domain": "解析几何",
+    "formulas": [
+      "F-ANAL-007",
+      "F-ANAL-008",
+      "F-ANAL-013"
+    ],
+    "skeleton": "解析几何综合",
+    "trap_type": "分类不全",
+    "question_form": "求最值",
+    "digest": "椭圆方程、三角形面积比与角的正切最小值"
+  },
+  {
+    "fp_id": "FP-GD-2026-19",
+    "year": 2026,
+    "paper": "全国1",
+    "qno": 19,
+    "qtype": "解答",
+    "domain": "函数",
+    "formulas": [
+      "F-FUNC-009",
+      "F-FUNC-013"
+    ],
+    "skeleton": "性质判定",
+    "trap_type": "分类不全",
+    "question_form": "证明",
+    "digest": "由函数值大小定义集合 D，证明集合包含关系"
+  }
+]

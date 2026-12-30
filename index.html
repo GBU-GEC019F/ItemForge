@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>炼题工坊 ItemForge · 使用走查</title>
+<style>
+  :root {
+    --bg: #f3f5f9;
+    --paper: #ffffff;
+    --ink: #171923;
+    --ink-2: #333a4c;
+    --muted: #6f7889;
+    --line: rgba(23, 30, 60, .1);
+    --blue: #4d6bfe;
+    --blue-deep: #3c57ea;
+    --blue-soft: rgba(77, 107, 254, .08);
+    --ok: #0eaa76;
+    --ok-soft: rgba(14, 170, 118, .1);
+    --warn: #b26a1d;
+    --warn-soft: rgba(208, 135, 54, .12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  a { color: var(--blue-deep); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: rgba(23,30,60,.06); padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+  pre {
+    background: #141a2b;
+    color: #e7ebf5;
+    padding: 16px 18px;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin: 12px 0;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px 28px;
+    background: rgba(243, 245, 249, .86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .brand { font-weight: 700; letter-spacing: .02em; }
+  .nav .brand span { color: var(--blue-deep); }
+  .nav .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+  .nav .links a { color: var(--ink-2); }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 80px; }
+
+  .hero { padding: 56px 0 28px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .badge {
+    font-size: 12.5px; padding: 3px 10px; border-radius: 999px;
+    background: var(--paper); border: 1px solid var(--line); color: var(--ink-2);
+  }
+  .badge.blue { background: var(--blue-soft); border-color: rgba(77,107,254,.25); color: var(--blue-deep); }
+  .badge.ok { background: var(--ok-soft); border-color: rgba(14,170,118,.25); color: #0b7d59; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; }
+  .lede { font-size: 18px; color: var(--ink-2); margin: 0 0 22px; max-width: 760px; }
+
+  .callout {
+    background: var(--warn-soft);
+    border: 1px solid rgba(208, 135, 54, .3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    color: #6f4a17;
+    margin: 18px 0 0;
+  }
+  .callout b { color: #5a3a0f; }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin: 16px 0;
+    box-shadow: 0 1px 2px rgba(23,30,60,.04);
+  }
+  h2 { font-size: 24px; margin: 44px 0 12px; letter-spacing: -.01em; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  p { margin: 8px 0; color: var(--ink-2); }
+  .muted { color: var(--muted); font-size: 14px; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 4px; }
+  .flow .step {
+    background: var(--blue-soft);
+    border: 1px solid rgba(77,107,254,.22);
+    color: var(--blue-deep);
+    border-radius: 9px;
+    padding: 6px 11px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .flow .arrow { color: var(--muted); font-size: 13px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 6px; }
+  .tile { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .tile p { font-size: 14.5px; margin: 6px 0 0; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .steps > li {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px 20px 68px;
+  }
+  .steps > li::before {
+    counter-increment: s;
+    content: counter(s);
+    position: absolute; left: 20px; top: 20px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--blue); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px;
+  }
+  .steps h3 { font-size: 17px; }
+  .steps p, .steps li p { font-size: 15px; }
+  .steps ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; }
+  .steps ul li { margin: 4px 0; }
+  .tag { display: inline-block; font-size: 12.5px; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+  .tag.ok { background: var(--ok-soft); color: #0b7d59; }
+  .tag.warn { background: var(--warn-soft); color: #8a5316; }
+  .tag.blue { background: var(--blue-soft); color: var(--blue-deep); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink); background: rgba(23,30,60,.03); }
+  td { color: var(--ink-2); }
+
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .btn {
+    display: inline-block; padding: 8px 14px; border-radius: 10px;
+    border: 1px solid rgba(77,107,254,.3); background: var(--blue-soft);
+    color: var(--blue-deep); font-weight: 600; font-size: 14px;
+  }
+  .btn.ghost { background: transparent; border-color: var(--line); color: var(--ink-2); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 640px) {
+    .nav { padding: 10px 16px; }
+    .nav .links { gap: 12px; font-size: 13px; }
+    .wrap { padding: 0 16px 60px; }
+    .steps > li { padding: 18px 16px 18px 16px; }
+    .steps > li::before { position: static; margin-bottom: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand">炼题工坊 <span>ItemForge</span></div>
+  <div class="links">
+    <a href="#what">项目</a>
+    <a href="#walkthrough">使用走查</a>
+    <a href="#run">本地运行</a>
+    <a href="#license">许可</a>
+    <a href="https://github.com/GBU-GEC019F/ItemForge" id="repo-link">源码</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="badges">
+      <span class="badge blue">G16 closeAI</span>
+      <span class="badge">GBU GEC019F · Fall 2026</span>
+      <span class="badge">课程期末项目</span>
+      <span class="badge ok">代码 MIT</span>
+    </div>
+    <h1>炼题工坊 ItemForge</h1>
+    <p class="lede">给一份人工填写的出题要求，生成一道高中数学题；让多个模型只看题面独立盲做；评审再独立解一遍、把答案代回条件，最后给出判定和证据。</p>
+    <div class="flow" aria-label="流程">
+      <span class="step">出题要求</span><span class="arrow">→</span>
+      <span class="step">约束</span><span class="arrow">→</span>
+      <span class="step">出题</span><span class="arrow">→</span>
+      <span class="step">盲解</span><span class="arrow">→</span>
+      <span class="step">独立评审与回代</span><span class="arrow">→</span>
+      <span class="step">题目 · 判定 · 日志</span>
+    </div>
+    <div class="callout">
+      <b>本页是 GitHub Pages 上的项目主页与使用走查，不是在线 demo。</b>
+      ItemForge 需要 Python 后端（FastAPI）连接你自备的 OpenAI 兼容端点和 API Key，无法静态构建成纯前端应用；完整操作请在本机启动服务后按下面的走查进行。
+    </div>
+  </header>
+
+  <section id="what">
+    <h2>它解决什么问题</h2>
+    <div class="grid3">
+      <div class="tile">
+        <h3>按规格命题</h3>
+        <p>人工填写知识点、题型分值、难度类型、陷阱设计等出题要求，系统整理成约束，再让模型写成完整题目与规范解答。</p>
+      </div>
+      <div class="tile">
+        <h3>多模型盲做</h3>
+        <p>2–4 个「模型 + 推理档位」组合只看题面独立作答，记录首反应、解题路径、消耗与被截断情况，不泄露参考答案。</p>
+      </div>
+      <div class="tile">
+        <h3>独立评审与回代</h3>
+        <p>评审模型独立解一遍，再把盲做错答代回题目条件，指出违反哪条条件，给出八分类判定与证据；坏题自动重出最多 3 轮。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="walkthrough">
+    <h2>使用走查</h2>
+    <p>以下步骤对应运行 <code>python web\app.py</code> 后在浏览器打开 <code>http://127.0.0.1:8000/</code> 的真实界面。</p>
+    <ol class="steps">
+
+      <li>
+        <h3>启动本地服务</h3>
+        <p>在仓库根目录建虚拟环境、安装依赖并启动 Web 界面（Windows PowerShell 示例，其他系统见 <a href="README.md">README</a>）。</p>
+<pre><code>python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe web\app.py
+# 浏览器打开 http://127.0.0.1:8000/</code></pre>
+        <p class="muted">页面与接口同一个进程，不需要另起静态服务器。</p>
+      </li>
+
+      <li>
+        <h3>连接配置页：填端点与 Key</h3>
+        <ul>
+          <li>端点 URL 填 <code>https://ailab.gbu.edu.cn/v1</code>（或你自己的 OpenAI 兼容端点）。</li>
+          <li>API Key 填<b>你自己的</b>密钥；点「开始使用」会调一次 <code>/models</code> 验证连通性，<b>不消耗推理额度</b>。</li>
+          <li>Key 只保存在当前浏览器（localStorage），随请求发给本地服务，不写进服务器文件也不回显。</li>
+          <li>验证通过后自动同步端点可用的模型列表到 <code>config/models.yaml</code> 的 <code>available</code>。</li>
+        </ul>
+      </li>
+
+      <li>
+        <h3>第 ① 步：出题要求</h3>
+        <ul>
+          <li>示例：知识点选「集合的基本运算」（<code>K-SET-003</code>），题型「单选题」，分值 <code>5</code>，难度类型 <code>I-a</code>（入口窄），条件形式 <code>narrow_entry</code>。</li>
+          <li>填写「这题难在哪」「学生会怎么想错」；「想错的人会算出什么」「正确解题思路」可留空。</li>
+          <li>页面右侧实时生成「出题简报」，并提示可能不会被 AI 触发的诱饵词。</li>
+        </ul>
+      </li>
+
+      <li>
+        <h3>第 ② 步：模型阵容</h3>
+        <ul>
+          <li>保持默认即可：出题 <code>deepseek-flash</code> high；盲做池 <code>deepseek-flash</code> low + <code>deepseek-v4-pro</code> low；评审 <code>deepseek-v4-pro</code> high。</li>
+          <li>硬规则：盲做池 2–4 个且 <code>(模型, 档位)</code> 两两不重复；出题模型与评审模型不能是同一个。</li>
+          <li>阵容越单薄，结果区的局限提示越明显（例如池内全是同一模型）。</li>
+        </ul>
+      </li>
+
+      <li>
+        <h3>第 ③ 步：运行与判定</h3>
+        <ul>
+          <li>点提交后按「出题 → 盲解 → 评审」展示进度（高预算推理模型可能跑数分钟到十几分钟）。</li>
+          <li>判定结果看角色：<span class="tag ok">pass</span> 通过可导出；<span class="tag blue">usable</span> 题目正确但未达标（如 <code>too_easy</code> / <code>too_hard</code> / <code>trap_dead</code> / <code>broken_out_of_scope</code> / <code>subquestions_unrelated</code>）也可导出并标明原因；<span class="tag warn">falseDemo</span> 真错题（<code>broken_contradiction</code> / <code>broken_ambiguous</code>）不导出，只返回说明页。</li>
+          <li>题面级 / 范围级的坏题会自动带着评审意见重出，最多 3 轮。</li>
+        </ul>
+      </li>
+
+      <li>
+        <h3>查看证据并导出</h3>
+        <ul>
+          <li>结果卡展示判定类别与依据：评审独立解、盲做错答代回了哪条条件、陷阱捕获率与自愈率。</li>
+          <li>可下载的题点「下载 HTML」得到单文件答案卡：公式用 KaTeX 排版，答案区默认隐藏并可切换显示/隐藏，另带「引用为反面案例重新出题」。</li>
+          <li>每次任务的产物在 <code>out/_tasks/&lt;task_id&gt;/</code>，历史索引在 <code>out/itemforge.db</code>，都可离线复查。</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="card" style="margin-top:16px">
+      <h3>界面预览（设计阶段静态稿）</h3>
+      <p>下图为仓库自带设计稿 <a href="docs/frontend-redesign.html">docs/frontend-redesign.html</a> 的第一屏（出题要求步骤）。它<b>不连接后端</b>，仅展示界面布局与美术风格，真实操作以本机启动后的页面为准。</p>
+      <img src="docs/interface-preview.png" alt="ItemForge 出题要求界面（设计稿）截图" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin-top:12px">
+    </div>
+  </section>
+
+  <section id="run">
+    <h2>本地运行与离线验证</h2>
+    <p>需要 Python 3.12+。除 Web 路线外，也可以用命令行直接跑一份规格，或做不调用模型的离线测试。</p>
+<pre><code># 单道规格一次跑完（生成 → 盲解 → 评审）
+.\.venv\Scripts\python.exe run.py --spec spec\S-001.json --step all
+
+# 离线测试：不调用模型、不需要 API Key
+.\.venv\Scripts\python.exe -m unittest discover -s tests</code></pre>
+    <p>示例与人工基线材料见 <a href="examples/README.md">examples/</a>；接口、不变式与判定规则见 <a href="AGENTS.md">AGENTS.md</a> 和 <a href="docs/architecture.md">docs/architecture.md</a>。</p>
+  </section>
+
+  <section id="license">
+    <h2>许可与第三方声明</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>范围</th><th>内容</th><th>许可 / 说明</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>代码与文档</td>
+            <td><code>run.py</code>、<code>web/</code>、<code>modules/</code>、<code>tools/</code>、<code>tests/</code>、<code>prompts/</code>、<code>config/</code>、<code>spec/</code>、团队原创文档与示例</td>
+            <td><a href="LICENSE">MIT</a></td>
+          </tr>
+          <tr>
+            <td>团队整理的派生数据</td>
+            <td><code>data/knowledge.json</code>、<code>data/formulas.json</code>、<code>data/exam_fingerprints.json</code>、<code>data/exam_index.json</code>、<code>data/kp_excerpts.json</code></td>
+            <td>随代码 MIT 发布；引用的教材/真题原文片段版权归原权利人，仅课程学习研究用</td>
+          </tr>
+          <tr>
+            <td>教材与真题</td>
+            <td>人教A版高中数学教材 PDF / 转换 Markdown / 插图；2021–2026 高考真题解析</td>
+            <td><b>不适用 MIT，不随公开仓库分发</b>（版权归原出版方 / 命题方）；缺少时程序自动退化为空参考素材</td>
+          </tr>
+          <tr>
+            <td>第三方代码</td>
+            <td><code>web/vendor/katex/</code>（KaTeX，未修改）</td>
+            <td>MIT，Copyright (c) 2013-2020 Khan Academy and other contributors</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:12px">完整声明见 <a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>。</p>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2>团队与分工</h2>
+    <div class="card">
+      <p>课程：Building Agentic AI Products with Vibe Coding（GBU GEC019F，Fall 2026）。项目组：<b>G16 closeAI</b>。个人开发仓库为 <code>berhbro/ItemForge</code>，本仓库是经小组确认后公开的发布版。</p>
+      <p>组内五人分工：A 规格与前端界面 · B 调度、模型调用与公共层 · C 约束与出题（含数据底） · D 盲解与评审 · E 文档、示例与验证。详细任务卡与 AI 使用披露见 <a href="docs/五人分工与AI提示词.md">docs/五人分工与AI提示词.md</a>、<a href="examples/baseline.md">examples/baseline.md</a>。</p>
+      <div class="links">
+        <a class="btn" href="https://github.com/GBU-GEC019F/ItemForge" id="repo-link-2">GitHub 源码仓库</a>
+        <a class="btn ghost" href="README.md">README（运行说明）</a>
+        <a class="btn ghost" href="docs/frontend-redesign.html">界面设计稿</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    炼题工坊 ItemForge · G16 closeAI · GBU GEC019F Fall 2026 · 代码 MIT，教材与原题不适用 MIT。
+  </footer>
+</main>
+
+</body>
+</html>

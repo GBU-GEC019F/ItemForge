@@ -1,0 +1,116 @@
+[
+  {
+    "fp_id": "FP-GD-2026-01", "year": 2026, "paper": "全国1", "qno": 1, "qtype": "单选",
+    "domain": "统计", "formulas": [],
+    "skeleton": "直接求值", "trap_type": "无", "question_form": "求值",
+    "digest": "样本数据的中位数"
+  },
+  {
+    "fp_id": "FP-GD-2026-02", "year": 2026, "paper": "全国1", "qno": 2, "qtype": "单选",
+    "domain": "向量与复数", "formulas": ["F-VEC-003"],
+    "skeleton": "参数反求", "trap_type": "隐含条件遗漏", "question_form": "求值",
+    "digest": "由不共线向量的线性组合相等反求系数"
+  },
+  {
+    "fp_id": "FP-GD-2026-03", "year": 2026, "paper": "全国1", "qno": 3, "qtype": "单选",
+    "domain": "集合与逻辑", "formulas": ["F-SET-003"],
+    "skeleton": "集合运算", "trap_type": "无", "question_form": "求值",
+    "digest": "三角函数值为元素的集合求交集"
+  },
+  {
+    "fp_id": "FP-GD-2026-04", "year": 2026, "paper": "全国1", "qno": 4, "qtype": "单选",
+    "domain": "导数", "formulas": ["F-DERIV-002"],
+    "skeleton": "直接求值", "trap_type": "无", "question_form": "求方程",
+    "digest": "对数型曲线在指定点处的切线"
+  },
+  {
+    "fp_id": "FP-GD-2026-05", "year": 2026, "paper": "全国1", "qno": 5, "qtype": "单选",
+    "domain": "解析几何", "formulas": ["F-ANAL-011", "F-ANAL-012"],
+    "skeleton": "几何量计算", "trap_type": "无", "question_form": "求值",
+    "digest": "两条抛物线的焦点距离"
+  },
+  {
+    "fp_id": "FP-GD-2026-06", "year": 2026, "paper": "全国1", "qno": 6, "qtype": "单选",
+    "domain": "导数", "formulas": ["F-DERIV-008", "F-DERIV-009"],
+    "skeleton": "参数反求", "trap_type": "端点与开闭", "question_form": "求值",
+    "digest": "由分式函数最大值为 1 反求参数"
+  },
+  {
+    "fp_id": "FP-GD-2026-07", "year": 2026, "paper": "全国1", "qno": 7, "qtype": "单选",
+    "domain": "数列", "formulas": ["F-SEQ-001", "F-SEQ-002"],
+    "skeleton": "数列构造", "trap_type": "分类不全", "question_form": "求值",
+    "digest": "一百零八塔按行分组的等差数列构造"
+  },
+  {
+    "fp_id": "FP-GD-2026-08", "year": 2026, "paper": "全国1", "qno": 8, "qtype": "单选",
+    "domain": "概率", "formulas": ["F-PROB-008"],
+    "skeleton": "分布与期望", "trap_type": "隐含条件遗漏", "question_form": "求值",
+    "digest": "立方体点集中剔除一点后的随机变量期望"
+  },
+  {
+    "fp_id": "FP-GD-2026-09", "year": 2026, "paper": "全国1", "qno": 9, "qtype": "多选",
+    "domain": "向量与复数", "formulas": ["F-VEC-009", "F-VEC-010", "F-VEC-011"],
+    "skeleton": "性质判定", "trap_type": "多选漏选", "question_form": "判断",
+    "digest": "复数的模、共轭、平方与分式实虚性"
+  },
+  {
+    "fp_id": "FP-GD-2026-10", "year": 2026, "paper": "全国1", "qno": 10, "qtype": "多选",
+    "domain": "立体几何", "formulas": ["F-SOLID-012"],
+    "skeleton": "性质判定", "trap_type": "多选漏选", "question_form": "判断",
+    "digest": "二面角模型下的距离与垂直关系判定"
+  },
+  {
+    "fp_id": "FP-GD-2026-11", "year": 2026, "paper": "全国1", "qno": 11, "qtype": "多选",
+    "domain": "解析几何", "formulas": ["F-ANAL-005", "F-ANAL-013"],
+    "skeleton": "性质判定", "trap_type": "分类不全", "question_form": "判断",
+    "digest": "直线与三个圆同时相交的弦长关系"
+  },
+  {
+    "fp_id": "FP-GD-2026-12", "year": 2026, "paper": "全国1", "qno": 12, "qtype": "填空",
+    "domain": "解析几何", "formulas": ["F-ANAL-009"],
+    "skeleton": "直接求值", "trap_type": "无", "question_form": "求值",
+    "digest": "非标准形式双曲线的离心率"
+  },
+  {
+    "fp_id": "FP-GD-2026-13", "year": 2026, "paper": "全国1", "qno": 13, "qtype": "填空",
+    "domain": "三角函数", "formulas": ["F-TRIG-012", "F-FUNC-013"],
+    "skeleton": "参数反求", "trap_type": "分类不全", "question_form": "求值",
+    "digest": "正弦型函数为偶函数且在给定区间递增，反求相位与整数参数"
+  },
+  {
+    "fp_id": "FP-GD-2026-14", "year": 2026, "paper": "全国1", "qno": 14, "qtype": "填空",
+    "domain": "数列", "formulas": ["F-SEQ-004", "F-SEQ-005"],
+    "skeleton": "数列构造", "trap_type": "端点与开闭", "question_form": "求最值",
+    "digest": "部分和条件与连续九项等比的存在性，求公比最大值"
+  },
+  {
+    "fp_id": "FP-GD-2026-15", "year": 2026, "paper": "全国1", "qno": 15, "qtype": "解答",
+    "domain": "立体几何", "formulas": ["F-SOLID-001", "F-SOLID-013"],
+    "skeleton": "几何量计算", "trap_type": "无", "question_form": "证明",
+    "digest": "直三棱柱中线面平行证明与线到面的距离"
+  },
+  {
+    "fp_id": "FP-GD-2026-16", "year": 2026, "paper": "全国1", "qno": 16, "qtype": "解答",
+    "domain": "三角函数", "formulas": ["F-VEC-006", "F-VEC-007"],
+    "skeleton": "解三角形", "trap_type": "无", "question_form": "求值",
+    "digest": "已知两边一角求角，再在平行线与垂线条件下求线段"
+  },
+  {
+    "fp_id": "FP-GD-2026-17", "year": 2026, "paper": "全国1", "qno": 17, "qtype": "解答",
+    "domain": "概率", "formulas": ["F-PROB-004", "F-PROB-010"],
+    "skeleton": "分布与期望", "trap_type": "分类不全", "question_form": "求分布列",
+    "digest": "带停止规则的投篮次数分布列与条件概率"
+  },
+  {
+    "fp_id": "FP-GD-2026-18", "year": 2026, "paper": "全国1", "qno": 18, "qtype": "解答",
+    "domain": "解析几何", "formulas": ["F-ANAL-007", "F-ANAL-008", "F-ANAL-013"],
+    "skeleton": "解析几何综合", "trap_type": "分类不全", "question_form": "求最值",
+    "digest": "椭圆方程、三角形面积比与角的正切最小值"
+  },
+  {
+    "fp_id": "FP-GD-2026-19", "year": 2026, "paper": "全国1", "qno": 19, "qtype": "解答",
+    "domain": "函数", "formulas": ["F-FUNC-009", "F-FUNC-013"],
+    "skeleton": "性质判定", "trap_type": "分类不全", "question_form": "证明",
+    "digest": "由函数值大小定义集合 D，证明集合包含关系"
+  }
+]

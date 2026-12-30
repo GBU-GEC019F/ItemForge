@@ -1,0 +1,35 @@
+{
+  "spec_id": "S-003",
+  "domain": ["数列"],
+  "knowledge_points": ["K-SEQ-012"],
+  "required_formulas": ["F-SEQ-004"],
+  "forbidden_patterns": [
+    "禁止添加 q>0、q=2、各项同号或各项为正等能排除 q=-2 的限定",
+    "禁止补充 a_2 的具体值或相邻两项的符号信息",
+    "禁止把 a_3 改成 0（那会使 q 唯一）",
+    "禁止在题面中提示「答案可能不唯一」"
+  ],
+  "ability": ["系统"],
+  "difficulty_class": "I-c",
+  "entry_structure": "multi_fork",
+  "information_load": {
+    "explicit_conditions": 2,
+    "redundant_conditions": 0
+  },
+  "trap_spec": {
+    "bait": "题面必须给出两条显式条件：C1 a_1=2，C2 a_3=8，并声明 {a_n} 为等比数列。诱使学生由 a_3=a_1·q^2 解出 q^2=4 后只取正根 q=2，直接写唯一答案 a_n=2^n。",
+    "target_students": "开方只取正根、默认公比为正的学生",
+    "expected_wrong_answer": "a_n = 2^n",
+    "correct_path": [
+      "设公比为 q，由 a_3 = a_1·q^2 得 2q^2 = 8，即 q^2 = 4，所以 q = 2 或 q = -2",
+      "q=2 时 a_n = 2·2^{n-1} = 2^n",
+      "q=-2 时 a_n = 2·(-2)^{n-1}",
+      "两支都满足 C1、C2 和等比数列定义，答案不唯一"
+    ]
+  },
+  "difficulty_budget": {
+    "target_token_quantile": 0.6
+  },
+  "format": "解答题",
+  "score": 10
+}

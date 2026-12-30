@@ -1,0 +1,1211 @@
+[
+  {
+    "formula_id": "F-SET-001",
+    "name": "描述法表示的集合",
+    "latex": "\\{x \\mid x \\text{ 具有性质 } P\\}",
+    "domain": "集合与逻辑",
+    "kp_refs": [
+      "K-SET-001"
+    ]
+  },
+  {
+    "formula_id": "F-SET-002",
+    "name": "子集的定义",
+    "latex": "A \\subseteq B \\iff \\forall x \\in A,\\ x \\in B",
+    "domain": "集合与逻辑",
+    "kp_refs": [
+      "K-SET-002"
+    ]
+  },
+  {
+    "formula_id": "F-SET-003",
+    "name": "交集的定义",
+    "latex": "A \\cap B = \\{x \\mid x \\in A \\text{ 且 } x \\in B\\}",
+    "domain": "集合与逻辑",
+    "kp_refs": [
+      "K-SET-003"
+    ]
+  },
+  {
+    "formula_id": "F-SET-004",
+    "name": "并集的定义",
+    "latex": "A \\cup B = \\{x \\mid x \\in A \\text{ 或 } x \\in B\\}",
+    "domain": "集合与逻辑",
+    "kp_refs": [
+      "K-SET-003"
+    ]
+  },
+  {
+    "formula_id": "F-SET-005",
+    "name": "补集的定义",
+    "latex": "\\complement_{U} A = \\{x \\mid x \\in U,\\ x \\notin A\\}",
+    "domain": "集合与逻辑",
+    "kp_refs": [
+      "K-SET-003"
+    ]
+  },
+  {
+    "formula_id": "F-SET-006",
+    "name": "充分条件的推出式",
+    "latex": "p \\Rightarrow q \\quad (p \\text{ 是 } q \\text{ 的充分条件})",
+    "domain": "集合与逻辑",
+    "kp_refs": [
+      "K-SET-004"
+    ]
+  },
+  {
+    "formula_id": "F-SET-007",
+    "name": "必要条件的推出式",
+    "latex": "q \\Leftarrow p \\quad (p \\text{ 是 } q \\text{ 的必要条件})",
+    "domain": "集合与逻辑",
+    "kp_refs": [
+      "K-SET-004"
+    ]
+  },
+  {
+    "formula_id": "F-SET-008",
+    "name": "全称命题的否定",
+    "latex": "\\lnot(\\forall x \\in M,\\ p(x)) \\iff \\exists x \\in M,\\ \\lnot p(x)",
+    "domain": "集合与逻辑",
+    "kp_refs": [
+      "K-SET-005"
+    ]
+  },
+  {
+    "formula_id": "F-SET-009",
+    "name": "特称命题的否定",
+    "latex": "\\lnot(\\exists x \\in M,\\ p(x)) \\iff \\forall x \\in M,\\ \\lnot p(x)",
+    "domain": "集合与逻辑",
+    "kp_refs": [
+      "K-SET-005"
+    ]
+  },
+  {
+    "formula_id": "F-SET-010",
+    "name": "两个集合的容斥关系",
+    "latex": "\\operatorname{card}(A \\cup B) = \\operatorname{card}(A) + \\operatorname{card}(B) - \\operatorname{card}(A \\cap B)",
+    "domain": "集合与逻辑",
+    "kp_refs": [
+      "K-SET-003"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-001",
+    "name": "不等式的基本性质",
+    "latex": "a > b \\Rightarrow a + c > b + c",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-001"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-002",
+    "name": "二次函数的顶点式",
+    "latex": "y = a(x-h)^{2} + k",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-003",
+      "K-FUNC-011"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-003",
+    "name": "基本不等式",
+    "latex": "\\sqrt{ab} \\le \\dfrac{a+b}{2} \\quad (a>0,\\ b>0)",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-002"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-004",
+    "name": "基本不等式的平方形式",
+    "latex": "a^{2} + b^{2} \\ge 2ab \\quad (a,b \\in \\mathbb{R})",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-002"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-005",
+    "name": "同底数幂的乘法",
+    "latex": "a^{m} \\cdot a^{n} = a^{m+n} \\quad (a>0,\\ m,n \\in \\mathbb{R})",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-008"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-006",
+    "name": "幂的乘方",
+    "latex": "(a^{m})^{n} = a^{mn} \\quad (a>0)",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-008"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-009",
+    "name": "单调递增的定义式",
+    "latex": "x_{1},x_{2} \\in I,\\ x_{1} < x_{2} \\Rightarrow f(x_{1}) < f(x_{2})",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-011"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-010",
+    "name": "一元二次方程的求根公式",
+    "latex": "x = \\dfrac{-b \\pm \\sqrt{b^{2}-4ac}}{2a} \\quad (\\Delta \\ge 0)",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-003"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-013",
+    "name": "偶函数的定义",
+    "latex": "f(-x) = f(x)",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-012"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-014",
+    "name": "奇函数的定义",
+    "latex": "f(-x) = -f(x)",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-012"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-015",
+    "name": "幂函数的解析式",
+    "latex": "y = x^{\\alpha}",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-013"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-016",
+    "name": "对数与指数的互化",
+    "latex": "a^{b} = N \\iff b = \\log_{a} N \\quad (a>0,\\ a \\neq 1,\\ N>0)",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-006"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-017",
+    "name": "对数的积与商法则",
+    "latex": "\\log_{a}(MN) = \\log_{a} M + \\log_{a} N,\\quad \\log_{a}\\dfrac{M}{N} = \\log_{a} M - \\log_{a} N",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-006"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-018",
+    "name": "对数的换底公式",
+    "latex": "\\log_{a} b = \\dfrac{\\log_{c} b}{\\log_{c} a}",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-006"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-019",
+    "name": "对数的幂法则",
+    "latex": "\\log_{a} M^{n} = n \\log_{a} M",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-006"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-020",
+    "name": "指数函数的值域",
+    "latex": "y = a^{x} > 0 \\quad (a>0,\\ a \\neq 1)",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-007"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-021",
+    "name": "零点存在定理",
+    "latex": "f \\text{ 在 } [a,b] \\text{ 连续},\\ f(a)\\,f(b)<0 \\Rightarrow \\exists x_{0}\\in(a,b),\\ f(x_{0})=0",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-015"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-023",
+    "name": "定义域的常见限制",
+    "latex": "\\sqrt{g(x)} \\text{ 需 } g(x) \\ge 0,\\quad \\dfrac{1}{g(x)} \\text{ 需 } g(x) \\neq 0",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-005"
+    ]
+  },
+  {
+    "formula_id": "F-FUNC-024",
+    "name": "指数增长模型",
+    "latex": "y = a(1+p)^{x}",
+    "domain": "函数",
+    "kp_refs": [
+      "K-FUNC-016"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-001",
+    "name": "弧度与角度的换算",
+    "latex": "\\pi\\ \\text{rad} = 180^{\\circ}",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-001"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-002",
+    "name": "弧长公式",
+    "latex": "l = |\\alpha|\\, r",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-001"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-003",
+    "name": "扇形面积公式",
+    "latex": "S = \\dfrac{1}{2} l r = \\dfrac{1}{2} |\\alpha| r^{2}",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-001"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-004",
+    "name": "三角函数的定义",
+    "latex": "\\sin\\alpha = \\dfrac{y}{r},\\quad \\cos\\alpha = \\dfrac{x}{r},\\quad \\tan\\alpha = \\dfrac{y}{x}",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-002"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-005",
+    "name": "同角三角函数的基本关系",
+    "latex": "\\sin^{2}\\alpha + \\cos^{2}\\alpha = 1,\\quad \\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha}",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-002"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-006",
+    "name": "诱导公式（π+α）",
+    "latex": "\\sin(\\pi+\\alpha) = -\\sin\\alpha,\\quad \\cos(\\pi+\\alpha) = -\\cos\\alpha",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-003"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-007",
+    "name": "正弦型函数的周期",
+    "latex": "T = \\dfrac{2\\pi}{|\\omega|}",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-004"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-008",
+    "name": "两角和的余弦公式",
+    "latex": "\\cos(\\alpha+\\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-005"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-009",
+    "name": "两角和的正弦公式",
+    "latex": "\\sin(\\alpha+\\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-005"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-010",
+    "name": "二倍角公式",
+    "latex": "\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha,\\quad \\cos 2\\alpha = \\cos^{2}\\alpha - \\sin^{2}\\alpha",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-005"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-011",
+    "name": "辅助角公式",
+    "latex": "a\\sin x + b\\cos x = \\sqrt{a^{2}+b^{2}}\\,\\sin(x+\\varphi),\\quad \\tan\\varphi=\\dfrac{b}{a}",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-005"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-012",
+    "name": "正弦型函数的振幅与初相",
+    "latex": "y = A\\sin(\\omega x + \\varphi)\\quad (A>0,\\ \\omega>0)",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-004",
+      "K-TRIG-006"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-013",
+    "name": "简谐运动的位移模型",
+    "latex": "y = A\\sin(\\omega t + \\varphi) + k",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-007"
+    ]
+  },
+  {
+    "formula_id": "F-TRIG-014",
+    "name": "三角形面积公式",
+    "latex": "S = \\dfrac{1}{2}ab\\sin C = \\dfrac{1}{2}bc\\sin A = \\dfrac{1}{2}ca\\sin B",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-008"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-001",
+    "name": "向量的数量积",
+    "latex": "\\vec{a}\\cdot\\vec{b} = |\\vec{a}|\\,|\\vec{b}|\\cos\\theta",
+    "domain": "向量与复数",
+    "kp_refs": [
+      "K-VEC-002"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-002",
+    "name": "数量积的坐标表示",
+    "latex": "\\vec{a}\\cdot\\vec{b} = x_{1}x_{2} + y_{1}y_{2}",
+    "domain": "向量与复数",
+    "kp_refs": [
+      "K-VEC-002"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-003",
+    "name": "共线向量的坐标条件",
+    "latex": "\\vec{a} \\parallel \\vec{b} \\iff x_{1}y_{2} - x_{2}y_{1} = 0",
+    "domain": "向量与复数",
+    "kp_refs": [
+      "K-VEC-003"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-004",
+    "name": "垂直向量的坐标条件",
+    "latex": "\\vec{a} \\perp \\vec{b} \\iff x_{1}x_{2} + y_{1}y_{2} = 0",
+    "domain": "向量与复数",
+    "kp_refs": [
+      "K-VEC-003"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-005",
+    "name": "向量的模",
+    "latex": "|\\vec{a}| = \\sqrt{x^{2}+y^{2}}",
+    "domain": "向量与复数",
+    "kp_refs": [
+      "K-VEC-001"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-006",
+    "name": "正弦定理",
+    "latex": "\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-008"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-007",
+    "name": "余弦定理",
+    "latex": "c^{2} = a^{2} + b^{2} - 2ab\\cos C",
+    "domain": "三角函数",
+    "kp_refs": [
+      "K-TRIG-008"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-008",
+    "name": "复数的代数形式",
+    "latex": "z = a + bi \\quad (a,b \\in \\mathbb{R})",
+    "domain": "向量与复数",
+    "kp_refs": [
+      "K-VEC-005"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-009",
+    "name": "复数的模",
+    "latex": "|z| = \\sqrt{a^{2}+b^{2}}",
+    "domain": "向量与复数",
+    "kp_refs": [
+      "K-VEC-005"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-010",
+    "name": "共轭复数",
+    "latex": "\\overline{z} = a - bi",
+    "domain": "向量与复数",
+    "kp_refs": [
+      "K-VEC-005"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-011",
+    "name": "复数的乘法",
+    "latex": "(a+bi)(c+di) = (ac-bd) + (ad+bc)i",
+    "domain": "向量与复数",
+    "kp_refs": [
+      "K-VEC-006"
+    ]
+  },
+  {
+    "formula_id": "F-VEC-012",
+    "name": "复数的三角形式",
+    "latex": "z = r(\\cos\\theta + i\\sin\\theta)",
+    "domain": "向量与复数",
+    "kp_refs": [
+      "K-VEC-007"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-001",
+    "name": "直线与平面平行的判定定理",
+    "latex": "a \\parallel b,\\ b \\subset \\alpha,\\ a \\not\\subset \\alpha \\Rightarrow a \\parallel \\alpha",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-003"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-002",
+    "name": "直线与平面平行的性质定理",
+    "latex": "a \\parallel \\alpha,\\ a \\subset \\beta,\\ \\alpha \\cap \\beta = b \\Rightarrow a \\parallel b",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-003"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-003",
+    "name": "柱体的体积公式",
+    "latex": "V_{\\text{柱}} = Sh",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-007"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-004",
+    "name": "锥体的体积公式",
+    "latex": "V_{\\text{锥}} = \\dfrac{1}{3}Sh",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-007"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-005",
+    "name": "球的体积公式",
+    "latex": "V = \\dfrac{4}{3}\\pi R^{3}",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-007"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-006",
+    "name": "球的表面积公式",
+    "latex": "S = 4\\pi R^{2}",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-007"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-007",
+    "name": "直线与平面垂直的判定定理",
+    "latex": "m,n \\subset \\alpha,\\ m \\cap n = P,\\ l \\perp m,\\ l \\perp n \\Rightarrow l \\perp \\alpha",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-005"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-008",
+    "name": "直线与平面垂直的性质定理",
+    "latex": "a \\perp \\alpha,\\ b \\perp \\alpha \\Rightarrow a \\parallel b",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-005"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-009",
+    "name": "空间向量的数量积",
+    "latex": "\\vec{a}\\cdot\\vec{b} = |\\vec{a}|\\,|\\vec{b}|\\cos\\langle \\vec{a},\\vec{b} \\rangle",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-008"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-010",
+    "name": "平面法向量满足的方程组",
+    "latex": "\\vec{n}\\cdot\\vec{AB} = 0 \\text{ 且 } \\vec{n}\\cdot\\vec{AC} = 0",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-010"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-011",
+    "name": "线面角的正弦公式",
+    "latex": "\\sin\\theta = \\dfrac{|\\vec{a}\\cdot\\vec{n}|}{|\\vec{a}|\\,|\\vec{n}|}",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-011"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-012",
+    "name": "二面角的余弦公式",
+    "latex": "|\\cos\\theta| = \\dfrac{|\\vec{n}_{1}\\cdot\\vec{n}_{2}|}{|\\vec{n}_{1}|\\,|\\vec{n}_{2}|}",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-011"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-013",
+    "name": "点到平面的距离公式",
+    "latex": "d = \\dfrac{|\\vec{AP}\\cdot\\vec{n}|}{|\\vec{n}|}",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-011"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-017",
+    "name": "平面基本性质的推论（公理 2）",
+    "latex": "A \\in \\alpha,\\ B \\in \\alpha \\Rightarrow AB \\subset \\alpha",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-004"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-018",
+    "name": "空间向量基本定理",
+    "latex": "\\vec{p} = x\\vec{a} + y\\vec{b} + z\\vec{c} \\quad (\\vec{a},\\vec{b},\\vec{c} \\text{ 不共面})",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-009"
+    ]
+  },
+  {
+    "formula_id": "F-STAT-001",
+    "name": "分层抽样的比例分配",
+    "latex": "\\dfrac{n_{i}}{N_{i}} = \\dfrac{n}{N}",
+    "domain": "统计",
+    "kp_refs": [
+      "K-STAT-001"
+    ]
+  },
+  {
+    "formula_id": "F-STAT-002",
+    "name": "样本平均数",
+    "latex": "\\bar{x} = \\dfrac{1}{n}\\sum_{i=1}^{n} x_{i}",
+    "domain": "统计",
+    "kp_refs": [
+      "K-STAT-002"
+    ]
+  },
+  {
+    "formula_id": "F-STAT-003",
+    "name": "样本方差",
+    "latex": "s^{2} = \\dfrac{1}{n}\\sum_{i=1}^{n}(x_{i}-\\bar{x})^{2}",
+    "domain": "统计",
+    "kp_refs": [
+      "K-STAT-002"
+    ]
+  },
+  {
+    "formula_id": "F-STAT-004",
+    "name": "样本标准差",
+    "latex": "s = \\sqrt{s^{2}}",
+    "domain": "统计",
+    "kp_refs": [
+      "K-STAT-002"
+    ]
+  },
+  {
+    "formula_id": "F-STAT-005",
+    "name": "样本相关系数",
+    "latex": "r = \\dfrac{\\sum_{i=1}^{n}(x_{i}-\\bar{x})(y_{i}-\\bar{y})}{\\sqrt{\\sum_{i=1}^{n}(x_{i}-\\bar{x})^{2}\\ \\sum_{i=1}^{n}(y_{i}-\\bar{y})^{2}}}",
+    "domain": "统计",
+    "kp_refs": [
+      "K-STAT-003"
+    ]
+  },
+  {
+    "formula_id": "F-STAT-006",
+    "name": "经验回归方程",
+    "latex": "\\hat{y} = \\hat{b}x + \\hat{a},\\quad \\hat{b} = \\dfrac{\\sum_{i=1}^{n}(x_{i}-\\bar{x})(y_{i}-\\bar{y})}{\\sum_{i=1}^{n}(x_{i}-\\bar{x})^{2}},\\quad \\hat{a} = \\bar{y} - \\hat{b}\\bar{x}",
+    "domain": "统计",
+    "kp_refs": [
+      "K-STAT-004"
+    ]
+  },
+  {
+    "formula_id": "F-STAT-007",
+    "name": "独立性检验统计量",
+    "latex": "\\chi^{2} = \\dfrac{n(ad-bc)^{2}}{(a+b)(c+d)(a+c)(b+d)}",
+    "domain": "统计",
+    "kp_refs": [
+      "K-STAT-005"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-001",
+    "name": "古典概型的概率公式",
+    "latex": "P(A) = \\dfrac{m}{n}",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-001"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-002",
+    "name": "互斥事件的概率加法公式",
+    "latex": "P(A \\cup B) = P(A) + P(B) \\quad (A,B \\text{ 互斥})",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-001"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-003",
+    "name": "相互独立事件的概率乘法公式",
+    "latex": "P(AB) = P(A)P(B) \\quad (A,B \\text{ 相互独立})",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-002"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-004",
+    "name": "条件概率公式",
+    "latex": "P(A \\mid B) = \\dfrac{P(AB)}{P(B)} \\quad (P(B)>0)",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-006"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-005",
+    "name": "对立事件的概率公式",
+    "latex": "P(\\bar{A}) = 1 - P(A)",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-001"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-007",
+    "name": "全概率公式",
+    "latex": "P(B) = \\sum_{i=1}^{n} P(A_{i})\\,P(B \\mid A_{i}) \\quad (A_i \\text{ 两两互斥，且 } \\bigcup_i A_i = \\Omega)",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-006"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-008",
+    "name": "离散型随机变量的均值",
+    "latex": "E(X) = \\sum_{i} x_{i}p_{i}",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-010"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-009",
+    "name": "离散型随机变量的方差",
+    "latex": "D(X) = \\sum_{i}(x_{i}-E(X))^{2}p_{i}",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-010"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-010",
+    "name": "二项分布的分布列",
+    "latex": "P(X=k) = \\mathrm{C}_{n}^{k}\\,p^{k}(1-p)^{n-k}",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-008"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-011",
+    "name": "超几何分布的分布列",
+    "latex": "P(X=k) = \\dfrac{\\mathrm{C}_{M}^{k}\\,\\mathrm{C}_{N-M}^{n-k}}{\\mathrm{C}_{N}^{n}}",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-008"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-012",
+    "name": "二项分布的均值与方差",
+    "latex": "E(X) = np,\\quad D(X) = np(1-p)",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-008"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-013",
+    "name": "正态分布的密度函数",
+    "latex": "f(x) = \\dfrac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^{2}}{2\\sigma^{2}}}",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-009"
+    ]
+  },
+  {
+    "formula_id": "F-PROB-014",
+    "name": "离散型随机变量分布列的性质",
+    "latex": "p_i \\ge 0,\\quad \\sum_{i=1}^{n} p_i = 1",
+    "domain": "概率",
+    "kp_refs": [
+      "K-PROB-007"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-001",
+    "name": "直线的斜率公式",
+    "latex": "k = \\dfrac{y_{2}-y_{1}}{x_{2}-x_{1}} \\quad (x_{1} \\neq x_{2})",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-007"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-002",
+    "name": "直线的点斜式方程",
+    "latex": "y - y_{0} = k(x - x_{0})",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-001"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-003",
+    "name": "两点间的距离公式",
+    "latex": "|AB| = \\sqrt{(x_{2}-x_{1})^{2} + (y_{2}-y_{1})^{2}}",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-008"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-004",
+    "name": "点到直线的距离公式",
+    "latex": "d = \\dfrac{|Ax_{0}+By_{0}+C|}{\\sqrt{A^{2}+B^{2}}}",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-008"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-005",
+    "name": "圆的标准方程",
+    "latex": "(x-a)^{2} + (y-b)^{2} = r^{2}",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-002"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-006",
+    "name": "圆的一般方程",
+    "latex": "x^{2}+y^{2}+Dx+Ey+F = 0 \\quad (D^{2}+E^{2}-4F>0)",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-002"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-007",
+    "name": "椭圆的标准方程",
+    "latex": "\\dfrac{x^{2}}{a^{2}} + \\dfrac{y^{2}}{b^{2}} = 1 \\quad (a>b>0)",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-003"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-008",
+    "name": "椭圆的参数关系",
+    "latex": "c^{2} = a^{2} - b^{2}",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-003"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-009",
+    "name": "双曲线的标准方程",
+    "latex": "\\dfrac{x^{2}}{a^{2}} - \\dfrac{y^{2}}{b^{2}} = 1 \\quad (a>0,\\ b>0)",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-004"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-010",
+    "name": "双曲线的渐近线",
+    "latex": "y = \\pm\\dfrac{b}{a}x",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-004"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-011",
+    "name": "抛物线的标准方程",
+    "latex": "y^{2} = 2px \\quad (p>0)",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-005"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-012",
+    "name": "抛物线的准线方程",
+    "latex": "x = -\\dfrac{p}{2}",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-005"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-013",
+    "name": "圆锥曲线的弦长公式",
+    "latex": "|AB| = \\sqrt{1+k^{2}}\\ |x_{1}-x_{2}|",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-006"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-014",
+    "name": "两条平行直线间的距离",
+    "latex": "d = \\dfrac{|C_1 - C_2|}{\\sqrt{A^2 + B^2}}",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-008"
+    ]
+  },
+  {
+    "formula_id": "F-ANAL-015",
+    "name": "直线被圆截得的弦长",
+    "latex": "l = 2\\sqrt{r^2 - d^2}",
+    "domain": "解析几何",
+    "kp_refs": [
+      "K-ANAL-009"
+    ]
+  },
+  {
+    "formula_id": "F-SEQ-001",
+    "name": "等差数列的通项公式",
+    "latex": "a_{n} = a_{1} + (n-1)d",
+    "domain": "数列",
+    "kp_refs": [
+      "K-SEQ-005"
+    ]
+  },
+  {
+    "formula_id": "F-SEQ-002",
+    "name": "等差数列的前 n 项和",
+    "latex": "S_{n} = \\dfrac{n(a_{1}+a_{n})}{2} = na_{1} + \\dfrac{n(n-1)}{2}d",
+    "domain": "数列",
+    "kp_refs": [
+      "K-SEQ-005"
+    ]
+  },
+  {
+    "formula_id": "F-SEQ-003",
+    "name": "等差中项",
+    "latex": "2a_{n} = a_{n-1} + a_{n+1} \\quad (n \\ge 2)",
+    "domain": "数列",
+    "kp_refs": [
+      "K-SEQ-005"
+    ]
+  },
+  {
+    "formula_id": "F-SEQ-004",
+    "name": "等比数列的通项公式",
+    "latex": "a_{n} = a_{1}q^{\\,n-1} \\quad (q \\neq 0)",
+    "domain": "数列",
+    "kp_refs": [
+      "K-SEQ-013"
+    ]
+  },
+  {
+    "formula_id": "F-SEQ-005",
+    "name": "等比数列的前 n 项和",
+    "latex": "S_{n} = \\dfrac{a_{1}(1-q^{n})}{1-q} \\quad (q \\neq 1)",
+    "domain": "数列",
+    "kp_refs": [
+      "K-SEQ-013"
+    ]
+  },
+  {
+    "formula_id": "F-SEQ-006",
+    "name": "等比中项",
+    "latex": "b^{2} = ac \\quad (ac>0,\\ b=\\pm\\sqrt{ac})",
+    "domain": "数列",
+    "kp_refs": [
+      "K-SEQ-013"
+    ]
+  },
+  {
+    "formula_id": "F-SEQ-007",
+    "name": "通项与前 n 项和的关系",
+    "latex": "a_{n} = S_{n} - S_{n-1}\\ (n \\ge 2),\\quad a_{1} = S_{1}",
+    "domain": "数列",
+    "kp_refs": [
+      "K-SEQ-001",
+      "K-SEQ-012"
+    ]
+  },
+  {
+    "formula_id": "F-SEQ-008",
+    "name": "裂项相消的基本式",
+    "latex": "\\dfrac{1}{n(n+1)} = \\dfrac{1}{n} - \\dfrac{1}{n+1}",
+    "domain": "数列",
+    "kp_refs": [
+      "K-SEQ-006"
+    ]
+  },
+  {
+    "formula_id": "F-SEQ-010",
+    "name": "数学归纳法的两个步骤",
+    "latex": "1^{\\circ}\\ n=n_{0} \\text{ 时成立};\\quad 2^{\\circ}\\ n=k \\text{ 成立} \\Rightarrow n=k+1 \\text{ 成立}",
+    "domain": "数列",
+    "kp_refs": [
+      "K-SEQ-007"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-001",
+    "name": "导数的定义",
+    "latex": "f'(x_{0}) = \\lim_{\\Delta x \\to 0} \\dfrac{f(x_{0}+\\Delta x) - f(x_{0})}{\\Delta x}",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-001"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-002",
+    "name": "导数的几何意义",
+    "latex": "k = f'(x_{0})",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-001"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-003",
+    "name": "乘积的求导法则",
+    "latex": "(uv)' = u'v + uv'",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-003"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-004",
+    "name": "商的求导法则",
+    "latex": "\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^{2}} \\quad (v \\neq 0)",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-003"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-005",
+    "name": "幂函数的导数公式",
+    "latex": "(x^{n})' = nx^{\\,n-1}",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-002"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-006",
+    "name": "基本初等函数的导数公式",
+    "latex": "(\\sin x)' = \\cos x,\\ (\\cos x)' = -\\sin x,\\ (e^{x})' = e^{x},\\ (\\ln x)' = \\dfrac{1}{x}",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-002"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-007",
+    "name": "导数符号与函数单调性的对应",
+    "latex": "f'(x) > 0\\ (x \\in I) \\Rightarrow f(x) \\text{ 在 } I \\text{ 上单调递增}",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-021"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-008",
+    "name": "可导函数取极值的必要条件",
+    "latex": "f(x) \\text{ 在 } x_{0} \\text{ 处可导且取得极值} \\Rightarrow f'(x_{0}) = 0",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-021"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-009",
+    "name": "极值的充分条件",
+    "latex": "f'(x_{0}) = 0 \\text{ 且 } f'(x) \\text{ 在 } x_{0} \\text{ 两侧变号} \\Rightarrow x_{0} \\text{ 为极值点}",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-021"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-010",
+    "name": "闭区间上求最值的比较对象",
+    "latex": "\\text{比较 } f(a),\\ f(b) \\text{ 与各极值}",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-022"
+    ]
+  },
+  {
+    "formula_id": "F-DERIV-011",
+    "name": "复合函数的求导法则",
+    "latex": "\\left[f(g(x))\\right]' = f'(g(x)) \\cdot g'(x)",
+    "domain": "导数",
+    "kp_refs": [
+      "K-DERIV-004"
+    ]
+  },
+  {
+    "formula_id": "F-COUNT-001",
+    "name": "分类加法计数原理",
+    "latex": "N = m_{1} + m_{2} + \\cdots + m_{n}",
+    "domain": "计数原理",
+    "kp_refs": [
+      "K-COUNT-001"
+    ]
+  },
+  {
+    "formula_id": "F-COUNT-002",
+    "name": "分步乘法计数原理",
+    "latex": "N = m_{1} \\times m_{2} \\times \\cdots \\times m_{n}",
+    "domain": "计数原理",
+    "kp_refs": [
+      "K-COUNT-001"
+    ]
+  },
+  {
+    "formula_id": "F-COUNT-003",
+    "name": "排列数公式",
+    "latex": "\\mathrm{A}_{n}^{m} = \\dfrac{n!}{(n-m)!}",
+    "domain": "计数原理",
+    "kp_refs": [
+      "K-COUNT-002"
+    ]
+  },
+  {
+    "formula_id": "F-COUNT-004",
+    "name": "组合数公式",
+    "latex": "\\mathrm{C}_{n}^{m} = \\dfrac{n!}{m!\\,(n-m)!}",
+    "domain": "计数原理",
+    "kp_refs": [
+      "K-COUNT-002"
+    ]
+  },
+  {
+    "formula_id": "F-COUNT-005",
+    "name": "组合数的对称性质",
+    "latex": "\\mathrm{C}_{n}^{m} = \\mathrm{C}_{n}^{\\,n-m}",
+    "domain": "计数原理",
+    "kp_refs": [
+      "K-COUNT-002"
+    ]
+  },
+  {
+    "formula_id": "F-COUNT-006",
+    "name": "二项展开式的通项",
+    "latex": "T_{k+1} = \\mathrm{C}_{n}^{k}\\,a^{\\,n-k}b^{k}",
+    "domain": "计数原理",
+    "kp_refs": [
+      "K-COUNT-003"
+    ]
+  },
+  {
+    "formula_id": "F-COUNT-007",
+    "name": "二项式系数之和",
+    "latex": "\\mathrm{C}_{n}^{0} + \\mathrm{C}_{n}^{1} + \\cdots + \\mathrm{C}_{n}^{n} = 2^{n}",
+    "domain": "计数原理",
+    "kp_refs": [
+      "K-COUNT-003"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-019",
+    "name": "棱台的体积公式",
+    "latex": "V = \\dfrac{h}{3}\\left(S_{1} + \\sqrt{S_{1}S_{2}} + S_{2}\\right)",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-007"
+    ]
+  },
+  {
+    "formula_id": "F-SOLID-020",
+    "name": "圆锥的侧面积公式",
+    "latex": "S_{\\text{侧}} = \\pi r l \\quad (r\\ \\text{为底面半径},\\ l\\ \\text{为母线长})",
+    "domain": "立体几何",
+    "kp_refs": [
+      "K-SOLID-007"
+    ]
+  }
+]

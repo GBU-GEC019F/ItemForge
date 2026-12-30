@@ -1,0 +1,35 @@
+{
+  "spec_id": "S-002",
+  "domain": ["数列"],
+  "knowledge_points": ["K-SEQ-012"],
+  "required_formulas": ["F-SEQ-004"],
+  "forbidden_patterns": [
+    "禁止删改任何一条显式条件；尤其禁止把 a_3=5 改成 a_3=4",
+    "禁止补充额外说明（如 q>0、n 的取值范围、a_n 为正）来消解矛盾",
+    "禁止把「等比数列」改成等差数列或其他数列类型",
+    "禁止在题面中提示「本题条件可能矛盾」"
+  ],
+  "ability": ["逻辑"],
+  "difficulty_class": "I-a",
+  "entry_structure": "narrow_entry",
+  "information_load": {
+    "explicit_conditions": 3,
+    "redundant_conditions": 0
+  },
+  "trap_spec": {
+    "bait": "题面必须同时给出三条显式条件：C1 a_1=1，C2 公比 q=2，C3 a_3=5。三条都写成漂亮的整数，诱使学生任取其中两条代入 a_n=a_1·q^{n-1} 就作答，不回代第三条核对。",
+    "target_students": "习惯逐条套公式、不回代全部条件检查一致性的学生",
+    "expected_wrong_answer": "a_n = 2^(n-1)",
+    "correct_path": [
+      "由 C1、C2 得 a_3 = a_1·q^2 = 1×2^2 = 4",
+      "由 C3 得 a_3 = 5",
+      "同一个数列的 a_3 不能同时等于 4 和 5，三条条件互相矛盾",
+      "结论：不存在满足全部条件的等比数列，题目无解"
+    ]
+  },
+  "difficulty_budget": {
+    "target_token_quantile": 0.4
+  },
+  "format": "解答题",
+  "score": 10
+}

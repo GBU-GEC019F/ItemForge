@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ItemForge 出题规格（Spec）",
+  "description": "规格由 A 人工填写，程序只读不写。字段定义以 docs/architecture.md §3.2（规格 Spec）与 §5.1（两类难题）为准，不额外增加字段。走错路会违反哪条条件不在规格里写，由 A5 把错误答案代回题目实测。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_id",
+    "domain",
+    "knowledge_points",
+    "required_formulas",
+    "forbidden_patterns",
+    "ability",
+    "difficulty_class",
+    "entry_structure",
+    "information_load",
+    "trap_spec",
+    "format",
+    "score"
+  ],
+  "properties": {
+    "spec_id": {
+      "type": "string",
+      "pattern": "^S-[0-9]{3,4}$",
+      "description": "规格编号，形如 S-001。run.py 由此派生题目编号（S-001 → Q-001）。"
+    },
+    "domain": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "所属领域，例如 [\"数列\"]。必须与 data/knowledge.json 中的 domain 一致。"
+    },
+    "knowledge_points": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^K-[A-Z]+-[0-9]{3}$"
+      },
+      "description": "考查的知识点编号，取值必须在 data/knowledge.json 里存在，例如 [\"K-SEQ-012\"]。"
+    },
+    "required_formulas": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^F-[A-Z]+-[0-9]{3}$"
+      },
+      "description": "必须用到的公式编号，精确到形式，取值必须在 data/formulas.json 里存在。没有则填空数组。"
+    },
+    "forbidden_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "禁用模板黑名单，逐条显式列出。没有特别要禁的可以留空数组。坏题规格也用它锁死「不许修补」的动作，把缺陷固定在要求里。"
+    },
+    "ability": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "直觉",
+          "逻辑",
+          "系统",
+          "抽象",
+          "迁移",
+          "反直觉"
+        ]
+      },
+      "description": "能力标签，只能取固定词表：直觉 / 逻辑 / 系统 / 抽象 / 迁移 / 反直觉。"
+    },
+    "difficulty_class": {
+      "type": "string",
+      "enum": [
+        "I-a",
+        "I-b",
+        "I-c",
+        "II"
+      ],
+      "description": "难题类型，见 §5.1：I 类信息少、深推理（I-a 窄入口 / I-b 多入口 / I-c 多岔路）；II 类信息多、综合。"
+    },
+    "entry_structure": {
+      "type": "string",
+      "enum": [
+        "narrow_entry",
+        "multi_entry",
+        "multi_fork"
+      ],
+      "description": "入口结构，与 I 类子型对应：narrow_entry → I-a，multi_entry → I-b，multi_fork → I-c。II 类按题面实际入口结构选。"
+    },
+    "information_load": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "explicit_conditions",
+        "redundant_conditions"
+      ],
+      "properties": {
+        "explicit_conditions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "题面显式给出的条件条数。I 类要求 ≤ 3，II 类要求 ≥ 5。"
+        },
+        "redundant_conditions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "其中冗余或干扰条件的条数。II 类至少 1 条。"
+        }
+      },
+      "description": "信息量：题目有几条条件、其中几条是冗余或干扰。"
+    },
+    "trap_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bait",
+        "target_students",
+        "expected_wrong_answer",
+        "correct_path"
+      ],
+      "properties": {
+        "bait": {
+          "type": "string",
+          "minLength": 1,
+          "description": "诱饵：题面怎样把学生引向错误路径。坏题规格可在这一条里写死必须出现的条件及数值，让缺陷可复现。"
+        },
+        "target_students": {
+          "type": "string",
+          "minLength": 1,
+          "description": "这个陷阱瞄准哪类学生。"
+        },
+        "expected_wrong_answer": {
+          "type": "string",
+          "description": "预期错答，用于计算捕获率。选填；没有明确错答时写空串，由出题模型按 bait/target_students 自拟错答写入 item.trap_check.wrong_answer，捕获率以它计算；两者都空才记 null。"
+        },
+        "correct_path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "解题思路 / 预期正确路径，选填。写大致的解题方向、方法要点即可，不必逐步展开；留空数组时由出题模型自行设计完整解法并写进参考解，填了则参考解必须沿此思路走通。坏题规格可在这里写出矛盾无解，或写出多支都成立的答案，使缺陷成为明确要求。"
+        }
+      },
+      "description": "陷阱的完整定义：诱饵、目标学生、预期错答、正确路径。"
+    },
+    "difficulty_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_token_quantile": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.7,
+          "description": "目标难度分位，相对刻度，不是绝对难度分。界面不填，缺省由后端补 0.7；MVP 不做难度分档，此值目前不参与任何判定。"
+        }
+      },
+      "description": "目标难度分位，供 A1 调参。整段可省略，缺省值见 target_token_quantile 的 default。"
+    },
+    "format": {
+      "type": "string",
+      "minLength": 1,
+      "description": "题目形式，例如「解答题」「填空题」「选择题」。"
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "题目分值。"
+    }
+  }
+}

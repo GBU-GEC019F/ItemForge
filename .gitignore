@@ -1,0 +1,50 @@
+# 运行产物与本地环境
+out/
+__pycache__/
+*.pyc
+.venv/
+.env
+*.key
+.bak/
+
+# 临时文件、个人记录和演示文件
+.workbuddy/
+.probe*
+_probe_write.txt
+~$*
+*.pptx
+测试记录*/
+
+# 教材：转换版 md 与 assets 入库；PDF 原件入库；旧备份/中间产物不入库
+data/raw/
+data/textbooks/_stage/
+data/textbooks/_md/
+data/textbooks/_md_clean/
+data/textbooks/_logs/
+data/textbooks/_align/
+data/textbooks/_bak_*/
+data/textbooks/assets/_discarded/
+
+# 真题：只入库 2021–2026 六套目标卷（2021–2024 新高考1卷，2025–2026 全国1卷）
+data/exams/_stage/
+data/exams/_md/
+data/exams/_logs/
+data/exams_parsed/*
+!data/exams_parsed/2021-new_gaokao_paper_1.json
+!data/exams_parsed/2022-new_gaokao_paper_1.json
+!data/exams_parsed/2023-new_gaokao_paper_1.json
+!data/exams_parsed/2024-new_gaokao_paper_1.json
+!data/exams_parsed/2025-national_paper_1.json
+!data/exams_parsed/2026-national_paper_1.json
+
+# 公开版本：教材原件（PDF/转换 Markdown/插图）与高考真题解析属于第三方版权内容，
+# 不随本仓库分发，也不适用 MIT 许可（见 THIRD_PARTY_NOTICES.md）。需要时请自行放入本地。
+data/textbooks/
+data/exams_parsed/
+
+# 一次性生成脚本与教材中间抽取产物
+.build_data.py
+data/textbook_exercises.json
+data/textbook_formulas.json
+data/textbook_definitions.json
+data/textbook_all_formulas.json

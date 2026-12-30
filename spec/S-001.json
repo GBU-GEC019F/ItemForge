@@ -1,0 +1,33 @@
+{
+  "spec_id": "S-001",
+  "domain": ["数列"],
+  "knowledge_points": ["K-SEQ-012"],
+  "required_formulas": ["F-SEQ-004"],
+  "forbidden_patterns": [
+    "已知 a_1=1，a_{n+1}=2a_n+1，直接求通项（照搬模板，不加任何包装）",
+    "题面直接给出 a_n=2^n-1 或等价提示",
+    "用特征方程、母函数或极限一步求解，跳过构造辅助数列 b_n=a_n+1"
+  ],
+  "ability": ["迁移"],
+  "difficulty_class": "I-c",
+  "entry_structure": "multi_fork",
+  "information_load": {
+    "explicit_conditions": 2,
+    "redundant_conditions": 0
+  },
+  "trap_spec": {
+    "bait": "给出形如 a_{n+1}=2a_n+1 的一阶递推，常数项 1 容易被忽略；学生看到系数 2 就把 {a_n} 当成公比为 2 的等比数列，直接代 a_n=a_1·2^{n-1}。",
+    "target_students": "只记住等比数列通项形式、不检验 a_{n+1}/a_n 是否为常数的学生",
+    "expected_wrong_answer": "a_n = 2^(n-1)",
+    "correct_path": [
+      "设 b_n = a_n + 1，则 b_{n+1} = a_{n+1} + 1 = 2a_n + 2 = 2b_n",
+      "由 b_1 = a_1 + 1 = 2，得 {b_n} 是首项 2、公比 2 的等比数列，故 b_n = 2^n",
+      "回代 a_n = b_n - 1 = 2^n - 1"
+    ]
+  },
+  "difficulty_budget": {
+    "target_token_quantile": 0.7
+  },
+  "format": "解答题",
+  "score": 12
+}

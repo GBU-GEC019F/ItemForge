@@ -1,0 +1,54 @@
+# 模型池配置。owner: B。
+#
+# 这份文件是**默认值**，不是真理：前端选完三个角色后，后端把当次生效的配置
+# 快照写到 out/<item_id>/config.yaml，不改仓库里这一份（仓库文件被每次运行覆写
+# 会让 git 永远不干净）。命令行不带覆盖参数时就用下面的 defaults。
+# 例外：available 会在 /connection/check 通过后按端点实际返回的模型重写（保留注释）。
+#
+# pool_version 不写在这里，由整份生效配置哈希派生，见 modules/contracts.py。
+
+version: 2
+
+# 端点当前可用的模型。前端下拉只从这里取，避免手打错名。
+available:
+  - deepseek-flash
+  - deepseek-v4-pro
+
+# 三个角色的默认组合。effort 取 low / medium / high / null，null 表示不发送该参数。
+defaults:
+  generate:
+    model: deepseek-flash
+    effort: high
+  solve:
+  - model: deepseek-flash
+    effort: low
+  - model: deepseek-v4-pro
+    effort: low
+  review:
+    model: deepseek-v4-pro
+    effort: high
+
+api:
+  base_url: https://ailab.gbu.edu.cn/v1
+  # 按顺序取第一个存在的环境变量；也可以写进仓库根目录 .env
+  api_key_env: [OPENAI_API_KEY, GBU_AILAB_API_KEY]
+  # 单次请求的兜底上限；真正的时间预算由 budget.wall_clock_s 传下去（端点不会自己停）
+  timeout_s: 600
+  # 只对「连接错误 / 超时」重发；4xx 一律不重发。
+  # §2 禁止的是「题目不合格自动重拟」，与 HTTP 层重发不是一回事。
+  request_retries: 1
+  # 传输固定走 /v1/responses（流式）：gpt-6-* 只支持 openai-response 协议，
+  # chat/completions 直接 400。所以这里没有可选项，别加「按模型分流」。
+
+# 盲解预算按档位分配。low 档不是「模型不会做」，是「预算给小了」，
+# 所以超预算要单独统计（SolveReport.truncated），不能并进 unsolved。
+# 注意：该端点**不执行** max_output_tokens（实测给 8 仍吐 500 token），
+# 所以 max_tokens 是事后判据（tokens_out 超了记 truncated），wall_clock_s 才是真截断。
+budget:
+  default: { max_steps: 15, max_tool_calls: 5, max_tokens: 8000,  wall_clock_s: 240 }
+  low:     { max_tokens: 4000,  wall_clock_s: 180 }
+  medium:  { max_tokens: 8000,  wall_clock_s: 240 }
+  high:    { max_tokens: 32000, wall_clock_s: 600 }
+  # 评审角色专用覆盖（可选）：独立解与回代两阶段各占一份预算，单列一档
+  # 避免被 high 档挤占；缺省时沿用 effort 对应档位。
+  review:  { max_tokens: 48000, wall_clock_s: 900 }

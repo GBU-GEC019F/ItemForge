@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>{{KATEX_CSS}}</style>
+<style>
+  :root {
+    /* 色系与 web/index.html 一致：暖纸 #F2EFE8 · 雾白 #F2F3F7 · 薄荷 #ECF5F3 · 青柠 #ECF1D4 · 石色 #EBE8E2 · 墨绿黑 #1E211C */
+    --paper: #f2efe8;
+    --fog: #f2f3f7;
+    --mint: #ecf5f3;
+    --lime: #ecf1d4;
+    --stone: #ebe8e2;
+    --ink: #1e211c;
+    --ink-2: #2c3129;
+    --card: #fdfdfa;
+    --cream: #fbf9f2;
+    --muted: #565d52;
+    --line: rgba(30, 33, 28, .14);
+    --line-strong: rgba(30, 33, 28, .32);
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --radius: 12px;
+    --shadow: 0 1px 0 rgba(30, 33, 28, .04), 0 18px 36px -28px rgba(30, 33, 28, .45);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 15px/1.8 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(820px 520px at 6% -4%, var(--mint) 0%, transparent 62%),
+      radial-gradient(760px 480px at 100% 2%, var(--lime) 0%, transparent 58%),
+      radial-gradient(900px 620px at 50% 108%, var(--stone) 0%, transparent 66%),
+      var(--paper);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--lime); color: var(--ink); }
+
+  /* 页头：墨绿黑长条 + 底部青柠线（与工作台一致） */
+  .doc-head { background: var(--ink); border-bottom: 4px solid var(--lime); }
+  .doc-head .brand {
+    max-width: 1120px; margin: 0 auto; padding: 18px 28px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .mark {
+    flex: none; width: 40px; height: 40px; border-radius: 8px;
+    background: var(--lime); color: var(--ink); border: 1.5px solid var(--ink);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 19px; line-height: 1;
+  }
+  .doc-head h1 {
+    margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 700;
+    letter-spacing: .03em; color: #f5f2eb;
+  }
+  .doc-head h1 .latin { font-style: italic; font-weight: 500; }
+  .doc-head p { margin: 3px 0 0; color: rgba(242, 239, 232, .72); font-size: 12px; letter-spacing: .02em; }
+  .stamp {
+    margin-left: auto; flex: none;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
+    color: var(--lime); border: 1px solid var(--lime); border-radius: 4px; padding: 6px 11px;
+    white-space: nowrap;
+  }
+
+  .doc { max-width: 1120px; margin: 0 auto; padding: 30px 28px 28px; }
+
+  /* 题目卡片：竖向排布 */
+  .question {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 26px 22px;
+    margin-bottom: 24px;
+  }
+  .q-head {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 13px; margin-bottom: 18px;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .q-num { font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: .02em; }
+  .q-spec {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; color: var(--muted);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px;
+  }
+  .q-order { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--muted); }
+  .q-stamp {
+    margin-left: auto;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .08em;
+    color: var(--ink); background: var(--mint); border: 1px solid var(--line-strong);
+    border-radius: 999px; padding: 3px 10px;
+  }
+
+  /* 左右分栏：题目 + 图 ｜ 答案 */
+  .q-grid { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); }
+  .q-left { padding-right: 26px; border-right: 1px dashed var(--line-strong); min-width: 0; }
+  .q-right { padding-left: 26px; min-width: 0; }
+  @media (max-width: 860px) {
+    .q-grid { grid-template-columns: minmax(0, 1fr); }
+    .q-left { padding: 0 0 18px; border-right: 0; border-bottom: 1px dashed var(--line-strong); margin-bottom: 18px; }
+    .q-right { padding: 0; }
+    .doc-head .brand { padding: 14px 18px; }
+    .doc { padding: 20px 16px; }
+    .question { padding: 18px 16px; }
+  }
+
+  .col-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .col-title {
+    display: flex; align-items: center; gap: 8px; margin: 0;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .12em; color: var(--muted);
+  }
+  .col-title::before {
+    content: ""; width: 11px; height: 11px; border-radius: 3px;
+    background: var(--lime); border: 1.5px solid var(--ink); flex: none;
+  }
+
+  .btn-mini {
+    font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .03em;
+    color: var(--ink); background: var(--cream); border: 1px solid var(--line-strong);
+    border-radius: 6px; padding: 4px 10px; cursor: pointer;
+    transition: background-color .12s, border-color .12s;
+  }
+  .btn-mini:hover { background: var(--lime); border-color: var(--ink); }
+  .btn-mini:active { transform: translateY(1px); }
+  .btn-mini:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .col-head .btn-mini { margin-left: auto; }
+  .col-head .btn-mini + .btn-mini { margin-left: 0; }
+  .btn-mini[hidden], .answer-body[hidden] { display: none !important; }
+
+  /* Markdown 渲染区域 */
+  .md { font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
+  .md p { margin: 0 0 10px; }
+  .md p:last-child { margin-bottom: 0; }
+  .md h1, .md h2, .md h3, .md h4 { font-family: var(--serif); margin: 16px 0 8px; line-height: 1.35; }
+  .md ul, .md ol { margin: 8px 0 10px; padding-left: 22px; }
+  .md li { margin: 4px 0; }
+  .md code {
+    font-family: var(--mono); font-size: .88em;
+    background: var(--stone); border-radius: 4px; padding: 1px 5px;
+  }
+  .md pre {
+    margin: 10px 0; padding: 12px 14px; border-radius: 8px;
+    background: var(--paper); border: 1px solid var(--line); overflow: auto;
+  }
+  .md pre code { background: transparent; padding: 0; font-size: 12.5px; }
+  .md blockquote {
+    margin: 10px 0; padding: 4px 14px; border-left: 3px solid var(--lime); color: var(--muted);
+  }
+  .md table { border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  .md th, .md td { border: 1px solid var(--line-strong); padding: 6px 11px; text-align: left; }
+  .md th { background: var(--paper); font-weight: 700; }
+  .md hr { border: 0; border-top: 1px dashed var(--line-strong); margin: 14px 0; }
+  .md a { color: var(--ink); text-decoration-color: var(--line-strong); }
+  .md .muted, .muted { color: var(--muted); }
+
+  /* 题目 / 答案排版 */
+  .statement { font-size: 15.5px; }
+  .answer {
+    background: var(--cream); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px;
+  }
+  ol.steps {
+    margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step;
+  }
+  ol.steps li {
+    counter-increment: step; position: relative;
+    padding: 0 0 12px 34px; margin: 0;
+    font-size: 14px; line-height: 1.75;
+  }
+  ol.steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute; left: 0; top: 1px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .02em;
+    color: var(--ink); background: var(--lime); border: 1px solid var(--line-strong);
+    border-radius: 4px; padding: 2px 5px;
+  }
+  ol.steps li:last-child { padding-bottom: 0; }
+
+  /* 图 */
+  figure.fig {
+    margin: 16px 0 0; padding: 12px 12px 10px;
+    background: var(--cream); border: 1px solid var(--line); border-radius: 8px;
+  }
+  .fig-svg svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  figure.fig figcaption {
+    display: flex; gap: 8px; align-items: baseline; margin-top: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+  .fig-no {
+    flex: none; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .06em;
+    color: var(--ink); background: var(--lime); border: 1px solid var(--line-strong);
+    border-radius: 4px; padding: 1px 6px;
+  }
+  .fig-tools { display: flex; gap: 8px; margin-top: 8px; }
+
+  /* 非通过 / 无判定说明 */
+  .notice {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 28px 30px;
+  }
+  .notice-title { margin: 0 0 10px; font-family: var(--serif); font-size: 22px; font-weight: 700; }
+
+  .doc-foot {
+    margin-top: 8px; padding-bottom: 30px; text-align: center;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: var(--muted);
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px);
+    opacity: 0; pointer-events: none; z-index: 99;
+    background: var(--ink); color: #f4f1ea; border-left: 3px solid var(--lime);
+    border-radius: 7px; padding: 9px 16px; font-size: 13px;
+    transition: opacity .18s, transform .18s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* KaTeX 公式：与工作台结果区同款排版。
+   * 超长行内公式由脚本加 .math-wide，变成块级并在框内横向滚动，绝不冲出分栏/卡片。 */
+  .math { white-space: nowrap; }
+  .math.display, .math.math-wide {
+    display: block; max-width: 100%; margin: 8px 0; padding: 2px 0;
+    overflow-x: auto; overflow-y: hidden; white-space: normal;
+    scrollbar-width: thin;
+  }
+  .md .katex, ol.steps .katex { font-size: 1.06em; }
+  .md .katex-display, ol.steps .katex-display { margin: 8px 0; }
+  .md .math.raw, ol.steps .math.raw { font-family: var(--mono); font-size: .92em; color: var(--muted); }
+  .md .math.raw.math-wide, ol.steps .math.raw.math-wide { display: block; white-space: pre-wrap; }
+
+  @media print {
+    body { background: #fff; }
+    .doc-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .question, .notice { box-shadow: none; break-inside: avoid; }
+    .btn-mini, .toast { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="doc-head">
+  <div class="brand">
+    <span class="mark">题</span>
+    <div>
+      <h1>炼题工坊 <span class="latin">ItemForge</span></h1>
+      <p>{{META}}</p>
+    </div>
+    <span class="stamp">{{STAMP}}</span>
+  </div>
+</header>
+
+<main class="doc">
+{{CONTENT}}
+<p class="doc-foot">由 ItemForge 自动生成 · 答案与判定仅供参考，请人工复核</p>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>{{KATEX_JS}}</script>
+<script>
+window.__EXPORT__ = {{DATA_JSON}};
+(function () {
+  var toastEl = document.getElementById("toast");
+  var timer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.setAttribute("readonly", "");
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { toast("已复制" + label); },
+        function () { toast(fallbackCopy(text) ? "已复制" + label : "复制失败"); }
+      );
+    } else {
+      toast(fallbackCopy(text) ? "已复制" + label : "复制失败");
+    }
+  }
+  function svgToPng(svgEl) {
+    return new Promise(function (resolve, reject) {
+      var svg = new XMLSerializer().serializeToString(svgEl);
+      if (svg.indexOf("xmlns") < 0) {
+        svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+      var blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var box = svgEl.getBoundingClientRect();
+          var w = Math.max(1, Math.round((box.width || img.naturalWidth || 640) * 2));
+          var h = Math.max(1, Math.round((box.height || img.naturalHeight || 420) * 2));
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          canvas.toBlob(function (png) {
+            if (png) resolve(png); else reject(new Error("toBlob failed"));
+          }, "image/png");
+        } catch (e) {
+          URL.revokeObjectURL(url);
+          reject(e);
+        }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error("svg load failed"));
+      };
+      img.src = url;
+    });
+  }
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+  function copyFigure(idx, figIdx) {
+    var data = (window.__EXPORT__ && window.__EXPORT__.items || [])[idx];
+    var fig = data && data.figures && data.figures[figIdx];
+    var svgEl = document.querySelector('figure.fig[data-idx="' + idx + '"][data-fig="' + figIdx + '"] svg');
+    if (!fig || !svgEl) { toast("没有可复制的图像"); return; }
+    var name = ((data && data.item_id) || "figure") + "-fig" + (figIdx + 1) + ".png";
+    function downloadPng(png) {
+      downloadBlob(png, name);
+      toast("图像剪贴板不可用，已改为下载 PNG");
+    }
+    svgToPng(svgEl).then(function (png) {
+      if (!(navigator.clipboard && window.ClipboardItem)) {
+        downloadPng(png);
+        return;
+      }
+      try {
+        navigator.clipboard.write([new ClipboardItem({ "image/png": png })])
+          .then(function () { toast("已复制图像"); })
+          .catch(function () { downloadPng(png); });
+      } catch (e) {
+        downloadPng(png);
+      }
+    }).catch(function () {
+      toast("图像生成失败，无法下载 PNG");
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    var toggle = ev.target.closest ? ev.target.closest("[data-toggle-answer]") : null;
+    if (toggle) {
+      var tIdx = Number(toggle.getAttribute("data-idx") || 0);
+      var body = document.getElementById("answer-body-" + tIdx);
+      if (!body) return;
+      var show = body.hasAttribute("hidden");
+      if (show) {
+        body.removeAttribute("hidden");
+        constrainWideMath();
+      } else {
+        body.setAttribute("hidden", "");
+      }
+      toggle.textContent = show ? "隐藏答案" : "显示答案";
+      toggle.setAttribute("aria-expanded", show ? "true" : "false");
+      var copyBtn = document.querySelector('[data-copy="answer"][data-idx="' + tIdx + '"]');
+      if (copyBtn) {
+        if (show) copyBtn.removeAttribute("hidden");
+        else copyBtn.setAttribute("hidden", "");
+      }
+      return;
+    }
+    var btn = ev.target.closest ? ev.target.closest("[data-copy]") : null;
+    if (!btn) return;
+    var kind = btn.getAttribute("data-copy");
+    var idx = Number(btn.getAttribute("data-idx") || 0);
+    var item = ((window.__EXPORT__ && window.__EXPORT__.items) || [])[idx] || {};
+    if (kind === "statement") copyText(item.statement || "", "题目");
+    else if (kind === "answer") copyText(item.answer || "", "答案");
+    else if (kind === "figure") copyFigure(idx, Number(btn.getAttribute("data-fig") || 0));
+  });
+
+  /* ---------- 公式渲染：与 web/index.html 同款切分规则 ----------
+   * 题面/答案/步骤里的 LaTeX（\(...\)、$...$、\[...\]、$$...$$，以及漏写定界符的裸公式片段）
+   * 交给内联 KaTeX 渲染；失败保留原文，不影响阅读与复制。 */
+  var BARE_TRIGGER = /\\[a-zA-Z]+|[\^_]\{/g;
+  function isMathChar(ch) {
+    return /[A-Za-z0-9\s\\{}\[\]()^_+\-*/=<>.,!|']/.test(ch);
+  }
+  function splitBareLatex(text) {
+    var spans = [];
+    BARE_TRIGGER.lastIndex = 0;
+    var m;
+    while ((m = BARE_TRIGGER.exec(text))) {
+      var start = m.index;
+      var end = m.index + m[0].length;
+      if (spans.length && start < spans[spans.length - 1][1]) continue;
+      while (start > 0 && isMathChar(text[start - 1])) start--;
+      var depth = 0;
+      for (var k = start; k < end; k++) {
+        if (text[k] === "{") depth++;
+        else if (text[k] === "}") depth--;
+      }
+      while (end < text.length) {
+        var ch = text[end];
+        if (depth > 0) {
+          if (ch === "{") depth++;
+          else if (ch === "}") depth--;
+          end++;
+          continue;
+        }
+        if (!isMathChar(ch)) break;
+        end++;
+      }
+      while (end > start && /[\s.;,!]/.test(text[end - 1])) end--;
+      while (start < end && /\s/.test(text[start])) start++;
+      if (end > start) spans.push([start, end]);
+      BARE_TRIGGER.lastIndex = Math.max(end, m.index + 1);
+    }
+    return spans;
+  }
+  function tokenizeRich(text) {
+    var tokens = [];
+    var buf = "";
+    function flush() { if (buf) { tokens.push({ type: "text", value: buf }); buf = ""; } }
+    function pushMath(value, display) {
+      if (value && value.trim()) {
+        flush();
+        tokens.push({ type: "math", value: value.trim(), display: !!display });
+      } else {
+        buf += value;
+      }
+    }
+    var i = 0;
+    while (i < text.length) {
+      if (text.startsWith("$$", i)) {
+        var e1 = text.indexOf("$$", i + 2);
+        if (e1 > i + 1) { pushMath(text.slice(i + 2, e1), true); i = e1 + 2; continue; }
+      }
+      if (text.startsWith("\\[", i)) {
+        var e2 = text.indexOf("\\]", i + 2);
+        if (e2 > i + 1) { pushMath(text.slice(i + 2, e2), true); i = e2 + 2; continue; }
+      }
+      if (text.startsWith("\\(", i)) {
+        var e3 = text.indexOf("\\)", i + 2);
+        if (e3 > i + 1) { pushMath(text.slice(i + 2, e3), false); i = e3 + 2; continue; }
+      }
+      if (text[i] === "$" && text[i - 1] !== "\\") {
+        var e4 = text.indexOf("$", i + 1);
+        if (e4 > i + 1) {
+          var inner = text.slice(i + 1, e4);
+          if (!/\n/.test(inner) && !/^\s/.test(inner) && !/\s$/.test(inner)) {
+            pushMath(inner, false);
+            i = e4 + 1;
+            continue;
+          }
+        }
+      }
+      buf += text[i];
+      i++;
+    }
+    flush();
+    return tokens;
+  }
+  function makeMath(latex, display) {
+    var span = document.createElement("span");
+    span.className = "math" + (display ? " display" : "");
+    if (window.katex && latex) {
+      try {
+        span.innerHTML = window.katex.renderToString(latex, {
+          throwOnError: false, displayMode: !!display, strict: "ignore"
+        });
+        return span;
+      } catch (e) { /* 落到原文显示 */ }
+    }
+    span.className = "math raw" + (display ? " display" : "");
+    span.textContent = display ? "$$" + latex + "$$" : latex;
+    return span;
+  }
+  function renderMathIn(root) {
+    if (!root || !window.katex) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      if (!text || !/\\[a-zA-Z]+|[\^_]\{|\$/.test(text)) return;
+      var parent = node.parentElement;
+      if (parent && (parent.closest(".katex") || parent.closest("code") || parent.closest("pre"))) return;
+      var frag = document.createDocumentFragment();
+      var changed = false;
+      tokenizeRich(text).forEach(function (tok) {
+        if (tok.type === "math") {
+          frag.appendChild(makeMath(tok.value, tok.display));
+          changed = true;
+          return;
+        }
+        var spans = splitBareLatex(tok.value);
+        var cursor = 0;
+        spans.forEach(function (pair) {
+          if (pair[0] > cursor) frag.appendChild(document.createTextNode(tok.value.slice(cursor, pair[0])));
+          frag.appendChild(makeMath(tok.value.slice(pair[0], pair[1]), false));
+          cursor = pair[1];
+          changed = true;
+        });
+        if (cursor < tok.value.length) frag.appendChild(document.createTextNode(tok.value.slice(cursor)));
+      });
+      if (changed && parent) parent.replaceChild(frag, node);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".md, ol.steps"), renderMathIn);
+
+  /* ---------- 超长行内公式兜底：不冲出分栏 ----------
+   * 默认行内公式保持行内；如果单个公式宽度超过所在文本块，就加 .math-wide 变成块级，
+   * 在自己的框内横向滚动（以及正常换行往下写）。独立公式 .display 本就块级滚动，跳过。 */
+  function mathHost(el) {
+    var p = el.parentElement;
+    while (p && p !== document.body) {
+      var d = window.getComputedStyle(p).display;
+      if (d && d !== "inline" && d !== "contents") return p;
+      p = p.parentElement;
+    }
+    return null;
+  }
+  function constrainWideMath() {
+    var nodes = document.querySelectorAll(".md .math, ol.steps .math");
+    Array.prototype.forEach.call(nodes, function (el) { el.classList.remove("math-wide"); });
+    Array.prototype.forEach.call(nodes, function (el) {
+      if (el.classList.contains("display")) return;
+      var host = mathHost(el);
+      if (!host) return;
+      var cs = window.getComputedStyle(host);
+      var avail = host.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      if (avail > 0 && el.getBoundingClientRect().width > avail + 1) {
+        el.classList.add("math-wide");
+      }
+    });
+  }
+  constrainWideMath();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(constrainWideMath);
+  }
+  window.addEventListener("load", constrainWideMath);
+  var mathFitTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(mathFitTimer);
+    mathFitTimer = setTimeout(constrainWideMath, 150);
+  });
+})();
+</script>
+</body>
+</html>

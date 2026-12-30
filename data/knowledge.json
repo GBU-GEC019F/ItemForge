@@ -1,0 +1,1093 @@
+[
+  {
+    "kp_id": "K-SET-001",
+    "name": "集合的概念与表示",
+    "domain": "集合与逻辑",
+    "chapter": "必修第一册 · 第一章 集合与常用逻辑用语",
+    "formulas": [
+      "F-SET-001"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SET-002",
+    "name": "集合间的基本关系",
+    "domain": "集合与逻辑",
+    "chapter": "必修第一册 · 第一章 集合与常用逻辑用语",
+    "formulas": [
+      "F-SET-002"
+    ],
+    "prerequisites": [
+      "K-SET-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SET-003",
+    "name": "集合的基本运算",
+    "domain": "集合与逻辑",
+    "chapter": "必修第一册 · 第一章 集合与常用逻辑用语",
+    "formulas": [
+      "F-SET-003",
+      "F-SET-004",
+      "F-SET-005",
+      "F-SET-010"
+    ],
+    "prerequisites": [
+      "K-SET-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SET-004",
+    "name": "充分条件与必要条件",
+    "domain": "集合与逻辑",
+    "chapter": "必修第一册 · 第一章 集合与常用逻辑用语",
+    "formulas": [
+      "F-SET-006",
+      "F-SET-007"
+    ],
+    "prerequisites": [
+      "K-SET-003"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SET-005",
+    "name": "全称量词与存在量词",
+    "domain": "集合与逻辑",
+    "chapter": "必修第一册 · 第一章 集合与常用逻辑用语",
+    "formulas": [
+      "F-SET-008",
+      "F-SET-009"
+    ],
+    "prerequisites": [
+      "K-SET-004"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-001",
+    "name": "等式性质与不等式性质",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第二章 一元二次函数、方程和不等式",
+    "formulas": [
+      "F-FUNC-001"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-002",
+    "name": "基本不等式",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第二章 一元二次函数、方程和不等式",
+    "formulas": [
+      "F-FUNC-003",
+      "F-FUNC-004"
+    ],
+    "prerequisites": [
+      "K-FUNC-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-003",
+    "name": "二次函数与一元二次方程、不等式",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第二章 一元二次函数、方程和不等式",
+    "formulas": [
+      "F-FUNC-002",
+      "F-FUNC-010"
+    ],
+    "prerequisites": [
+      "K-FUNC-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-004",
+    "name": "函数的概念及其表示",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第三章 函数的概念与性质",
+    "formulas": [],
+    "prerequisites": [
+      "K-FUNC-003"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-005",
+    "name": "函数的定义域与值域",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第三章 函数的概念与性质",
+    "formulas": [
+      "F-FUNC-023"
+    ],
+    "prerequisites": [
+      "K-FUNC-004"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-011",
+    "name": "函数的单调性与最值",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第三章 函数的概念与性质",
+    "formulas": [
+      "F-FUNC-002",
+      "F-FUNC-009"
+    ],
+    "prerequisites": [
+      "K-FUNC-005"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-012",
+    "name": "函数的奇偶性",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第三章 函数的概念与性质",
+    "formulas": [
+      "F-FUNC-013",
+      "F-FUNC-014"
+    ],
+    "prerequisites": [
+      "K-FUNC-005"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-013",
+    "name": "幂函数",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第三章 函数的概念与性质",
+    "formulas": [
+      "F-FUNC-015"
+    ],
+    "prerequisites": [
+      "K-FUNC-004"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-017",
+    "name": "函数的应用（一）",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第三章 函数的概念与性质",
+    "formulas": [],
+    "prerequisites": [
+      "K-FUNC-003",
+      "K-FUNC-004"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-008",
+    "name": "指数运算与指数函数",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第四章 指数函数与对数函数",
+    "formulas": [
+      "F-FUNC-005",
+      "F-FUNC-006"
+    ],
+    "prerequisites": [
+      "K-FUNC-013"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-006",
+    "name": "对数运算与对数函数",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第四章 指数函数与对数函数",
+    "formulas": [
+      "F-FUNC-016",
+      "F-FUNC-017",
+      "F-FUNC-018",
+      "F-FUNC-019"
+    ],
+    "prerequisites": [
+      "K-FUNC-008"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-007",
+    "name": "指数函数与对数函数的图象与性质",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第四章 指数函数与对数函数",
+    "formulas": [
+      "F-FUNC-020"
+    ],
+    "prerequisites": [
+      "K-FUNC-006"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-015",
+    "name": "函数的零点与二分法",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第四章 指数函数与对数函数",
+    "formulas": [
+      "F-FUNC-021"
+    ],
+    "prerequisites": [
+      "K-FUNC-003",
+      "K-FUNC-004",
+      "K-FUNC-011"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-FUNC-016",
+    "name": "函数模型及其应用",
+    "domain": "函数",
+    "chapter": "必修第一册 · 第四章 指数函数与对数函数",
+    "formulas": [
+      "F-FUNC-024"
+    ],
+    "prerequisites": [
+      "K-FUNC-007"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-TRIG-001",
+    "name": "任意角与弧度制",
+    "domain": "三角函数",
+    "chapter": "必修第一册 · 第五章 三角函数",
+    "formulas": [
+      "F-TRIG-001",
+      "F-TRIG-002",
+      "F-TRIG-003"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-TRIG-002",
+    "name": "三角函数的概念",
+    "domain": "三角函数",
+    "chapter": "必修第一册 · 第五章 三角函数",
+    "formulas": [
+      "F-TRIG-004",
+      "F-TRIG-005"
+    ],
+    "prerequisites": [
+      "K-TRIG-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-TRIG-003",
+    "name": "诱导公式",
+    "domain": "三角函数",
+    "chapter": "必修第一册 · 第五章 三角函数",
+    "formulas": [
+      "F-TRIG-006"
+    ],
+    "prerequisites": [
+      "K-TRIG-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-TRIG-004",
+    "name": "三角函数的图象与性质",
+    "domain": "三角函数",
+    "chapter": "必修第一册 · 第五章 三角函数",
+    "formulas": [
+      "F-TRIG-007",
+      "F-TRIG-012"
+    ],
+    "prerequisites": [
+      "K-TRIG-003"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-TRIG-005",
+    "name": "三角恒等变换",
+    "domain": "三角函数",
+    "chapter": "必修第一册 · 第五章 三角函数",
+    "formulas": [
+      "F-TRIG-008",
+      "F-TRIG-009",
+      "F-TRIG-010",
+      "F-TRIG-011"
+    ],
+    "prerequisites": [
+      "K-TRIG-003"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-TRIG-006",
+    "name": "函数 y=Asin(ωx+φ)",
+    "domain": "三角函数",
+    "chapter": "必修第一册 · 第五章 三角函数",
+    "formulas": [
+      "F-TRIG-012"
+    ],
+    "prerequisites": [
+      "K-TRIG-004",
+      "K-TRIG-005"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-TRIG-007",
+    "name": "三角函数的应用",
+    "domain": "三角函数",
+    "chapter": "必修第一册 · 第五章 三角函数",
+    "formulas": [
+      "F-TRIG-013"
+    ],
+    "prerequisites": [
+      "K-TRIG-006"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-VEC-001",
+    "name": "平面向量的概念",
+    "domain": "向量与复数",
+    "chapter": "必修第二册 · 第六章 平面向量及其应用",
+    "formulas": [
+      "F-VEC-005"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-VEC-002",
+    "name": "平面向量的运算",
+    "domain": "向量与复数",
+    "chapter": "必修第二册 · 第六章 平面向量及其应用",
+    "formulas": [
+      "F-VEC-001",
+      "F-VEC-002"
+    ],
+    "prerequisites": [
+      "K-VEC-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-VEC-003",
+    "name": "平面向量基本定理及坐标表示",
+    "domain": "向量与复数",
+    "chapter": "必修第二册 · 第六章 平面向量及其应用",
+    "formulas": [
+      "F-VEC-003",
+      "F-VEC-004"
+    ],
+    "prerequisites": [
+      "K-VEC-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-VEC-004",
+    "name": "平面向量的应用",
+    "domain": "向量与复数",
+    "chapter": "必修第二册 · 第六章 平面向量及其应用",
+    "formulas": [],
+    "prerequisites": [
+      "K-VEC-003"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-TRIG-008",
+    "name": "解三角形",
+    "domain": "三角函数",
+    "chapter": "必修第二册 · 第六章 平面向量及其应用",
+    "formulas": [
+      "F-VEC-006",
+      "F-VEC-007",
+      "F-TRIG-014"
+    ],
+    "prerequisites": [
+      "K-TRIG-002",
+      "K-VEC-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-VEC-005",
+    "name": "复数的概念",
+    "domain": "向量与复数",
+    "chapter": "必修第二册 · 第七章 复数",
+    "formulas": [
+      "F-VEC-008",
+      "F-VEC-009",
+      "F-VEC-010"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-VEC-006",
+    "name": "复数的四则运算",
+    "domain": "向量与复数",
+    "chapter": "必修第二册 · 第七章 复数",
+    "formulas": [
+      "F-VEC-011"
+    ],
+    "prerequisites": [
+      "K-VEC-005"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-VEC-007",
+    "name": "复数的三角表示",
+    "domain": "向量与复数",
+    "chapter": "必修第二册 · 第七章 复数",
+    "formulas": [
+      "F-VEC-012"
+    ],
+    "prerequisites": [
+      "K-VEC-006"
+    ],
+    "in_scope": false
+  },
+  {
+    "kp_id": "K-SOLID-001",
+    "name": "基本立体图形与直观图",
+    "domain": "立体几何",
+    "chapter": "必修第二册 · 第八章 立体几何初步",
+    "formulas": [],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SOLID-007",
+    "name": "简单几何体的表面积与体积",
+    "domain": "立体几何",
+    "chapter": "必修第二册 · 第八章 立体几何初步",
+    "formulas": [
+      "F-SOLID-003",
+      "F-SOLID-004",
+      "F-SOLID-005",
+      "F-SOLID-006",
+      "F-SOLID-019",
+      "F-SOLID-020"
+    ],
+    "prerequisites": [
+      "K-SOLID-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SOLID-004",
+    "name": "空间点、直线、平面之间的位置关系",
+    "domain": "立体几何",
+    "chapter": "必修第二册 · 第八章 立体几何初步",
+    "formulas": [
+      "F-SOLID-017"
+    ],
+    "prerequisites": [
+      "K-SOLID-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SOLID-003",
+    "name": "空间中直线、平面的平行关系",
+    "domain": "立体几何",
+    "chapter": "必修第二册 · 第八章 立体几何初步",
+    "formulas": [
+      "F-SOLID-001",
+      "F-SOLID-002"
+    ],
+    "prerequisites": [
+      "K-SOLID-004"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SOLID-005",
+    "name": "空间中直线、平面的垂直关系",
+    "domain": "立体几何",
+    "chapter": "必修第二册 · 第八章 立体几何初步",
+    "formulas": [
+      "F-SOLID-007",
+      "F-SOLID-008"
+    ],
+    "prerequisites": [
+      "K-SOLID-003"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-STAT-001",
+    "name": "随机抽样",
+    "domain": "统计",
+    "chapter": "必修第二册 · 第九章 统计",
+    "formulas": [
+      "F-STAT-001"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-STAT-002",
+    "name": "用样本估计总体",
+    "domain": "统计",
+    "chapter": "必修第二册 · 第九章 统计",
+    "formulas": [
+      "F-STAT-002",
+      "F-STAT-003",
+      "F-STAT-004"
+    ],
+    "prerequisites": [
+      "K-STAT-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-PROB-001",
+    "name": "古典概型与概率的基本性质",
+    "domain": "概率",
+    "chapter": "必修第二册 · 第十章 概率",
+    "formulas": [
+      "F-PROB-001",
+      "F-PROB-002",
+      "F-PROB-005"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-PROB-002",
+    "name": "事件的相互独立性",
+    "domain": "概率",
+    "chapter": "必修第二册 · 第十章 概率",
+    "formulas": [
+      "F-PROB-003"
+    ],
+    "prerequisites": [
+      "K-PROB-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-PROB-003",
+    "name": "频率与概率",
+    "domain": "概率",
+    "chapter": "必修第二册 · 第十章 概率",
+    "formulas": [],
+    "prerequisites": [
+      "K-PROB-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SOLID-008",
+    "name": "空间向量及其运算",
+    "domain": "立体几何",
+    "chapter": "选择性必修第一册 · 第一章 空间向量与立体几何",
+    "formulas": [
+      "F-SOLID-009"
+    ],
+    "prerequisites": [
+      "K-VEC-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SOLID-009",
+    "name": "空间向量基本定理与坐标表示",
+    "domain": "立体几何",
+    "chapter": "选择性必修第一册 · 第一章 空间向量与立体几何",
+    "formulas": [
+      "F-SOLID-018"
+    ],
+    "prerequisites": [
+      "K-SOLID-008"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SOLID-010",
+    "name": "用空间向量研究直线、平面的位置关系",
+    "domain": "立体几何",
+    "chapter": "选择性必修第一册 · 第一章 空间向量与立体几何",
+    "formulas": [
+      "F-SOLID-010"
+    ],
+    "prerequisites": [
+      "K-SOLID-009"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SOLID-011",
+    "name": "用空间向量研究距离与夹角",
+    "domain": "立体几何",
+    "chapter": "选择性必修第一册 · 第一章 空间向量与立体几何",
+    "formulas": [
+      "F-SOLID-011",
+      "F-SOLID-012",
+      "F-SOLID-013"
+    ],
+    "prerequisites": [
+      "K-SOLID-010"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-ANAL-007",
+    "name": "直线的倾斜角与斜率",
+    "domain": "解析几何",
+    "chapter": "选择性必修第一册 · 第二章 直线和圆的方程",
+    "formulas": [
+      "F-ANAL-001"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-ANAL-001",
+    "name": "直线的方程",
+    "domain": "解析几何",
+    "chapter": "选择性必修第一册 · 第二章 直线和圆的方程",
+    "formulas": [
+      "F-ANAL-002"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-ANAL-008",
+    "name": "直线的交点坐标与距离公式",
+    "domain": "解析几何",
+    "chapter": "选择性必修第一册 · 第二章 直线和圆的方程",
+    "formulas": [
+      "F-ANAL-003",
+      "F-ANAL-004",
+      "F-ANAL-014"
+    ],
+    "prerequisites": [
+      "K-ANAL-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-ANAL-002",
+    "name": "圆的方程",
+    "domain": "解析几何",
+    "chapter": "选择性必修第一册 · 第二章 直线和圆的方程",
+    "formulas": [
+      "F-ANAL-005",
+      "F-ANAL-006"
+    ],
+    "prerequisites": [
+      "K-ANAL-008"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-ANAL-009",
+    "name": "直线与圆、圆与圆的位置关系",
+    "domain": "解析几何",
+    "chapter": "选择性必修第一册 · 第二章 直线和圆的方程",
+    "formulas": [
+      "F-ANAL-015"
+    ],
+    "prerequisites": [
+      "K-ANAL-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-ANAL-003",
+    "name": "椭圆",
+    "domain": "解析几何",
+    "chapter": "选择性必修第一册 · 第三章 圆锥曲线的方程",
+    "formulas": [
+      "F-ANAL-007",
+      "F-ANAL-008"
+    ],
+    "prerequisites": [
+      "K-ANAL-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-ANAL-004",
+    "name": "双曲线",
+    "domain": "解析几何",
+    "chapter": "选择性必修第一册 · 第三章 圆锥曲线的方程",
+    "formulas": [
+      "F-ANAL-009",
+      "F-ANAL-010"
+    ],
+    "prerequisites": [
+      "K-ANAL-003"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-ANAL-005",
+    "name": "抛物线",
+    "domain": "解析几何",
+    "chapter": "选择性必修第一册 · 第三章 圆锥曲线的方程",
+    "formulas": [
+      "F-ANAL-011",
+      "F-ANAL-012"
+    ],
+    "prerequisites": [
+      "K-ANAL-003"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-ANAL-006",
+    "name": "直线与圆锥曲线的位置关系",
+    "domain": "解析几何",
+    "chapter": "选择性必修第一册 · 第三章 圆锥曲线的方程",
+    "formulas": [
+      "F-ANAL-013"
+    ],
+    "prerequisites": [
+      "K-ANAL-004",
+      "K-ANAL-005"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SEQ-001",
+    "name": "数列的概念",
+    "domain": "数列",
+    "chapter": "选择性必修第二册 · 第四章 数列",
+    "formulas": [
+      "F-SEQ-007"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SEQ-005",
+    "name": "等差数列",
+    "domain": "数列",
+    "chapter": "选择性必修第二册 · 第四章 数列",
+    "formulas": [
+      "F-SEQ-001",
+      "F-SEQ-002",
+      "F-SEQ-003"
+    ],
+    "prerequisites": [
+      "K-SEQ-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SEQ-013",
+    "name": "等比数列",
+    "domain": "数列",
+    "chapter": "选择性必修第二册 · 第四章 数列",
+    "formulas": [
+      "F-SEQ-004",
+      "F-SEQ-005",
+      "F-SEQ-006"
+    ],
+    "prerequisites": [
+      "K-SEQ-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SEQ-012",
+    "name": "由递推关系求通项",
+    "domain": "数列",
+    "chapter": "选择性必修第二册 · 第四章 数列",
+    "formulas": [
+      "F-SEQ-007"
+    ],
+    "prerequisites": [
+      "K-SEQ-005",
+      "K-SEQ-013"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SEQ-006",
+    "name": "数列求和",
+    "domain": "数列",
+    "chapter": "选择性必修第二册 · 第四章 数列",
+    "formulas": [
+      "F-SEQ-008"
+    ],
+    "prerequisites": [
+      "K-SEQ-005",
+      "K-SEQ-013"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-SEQ-007",
+    "name": "数学归纳法",
+    "domain": "数列",
+    "chapter": "选择性必修第二册 · 第四章 数列",
+    "formulas": [
+      "F-SEQ-010"
+    ],
+    "prerequisites": [
+      "K-SEQ-005",
+      "K-SEQ-013"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-DERIV-001",
+    "name": "导数的概念及其几何意义",
+    "domain": "导数",
+    "chapter": "选择性必修第二册 · 第五章 一元函数的导数及其应用",
+    "formulas": [
+      "F-DERIV-001",
+      "F-DERIV-002"
+    ],
+    "prerequisites": [
+      "K-FUNC-004"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-DERIV-002",
+    "name": "基本初等函数的导数公式",
+    "domain": "导数",
+    "chapter": "选择性必修第二册 · 第五章 一元函数的导数及其应用",
+    "formulas": [
+      "F-DERIV-005",
+      "F-DERIV-006"
+    ],
+    "prerequisites": [
+      "K-DERIV-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-DERIV-003",
+    "name": "导数的四则运算法则",
+    "domain": "导数",
+    "chapter": "选择性必修第二册 · 第五章 一元函数的导数及其应用",
+    "formulas": [
+      "F-DERIV-003",
+      "F-DERIV-004"
+    ],
+    "prerequisites": [
+      "K-DERIV-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-DERIV-004",
+    "name": "简单复合函数的导数",
+    "domain": "导数",
+    "chapter": "选择性必修第二册 · 第五章 一元函数的导数及其应用",
+    "formulas": [
+      "F-DERIV-011"
+    ],
+    "prerequisites": [
+      "K-DERIV-002",
+      "K-DERIV-003"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-DERIV-021",
+    "name": "利用导数研究函数的单调性与极值",
+    "domain": "导数",
+    "chapter": "选择性必修第二册 · 第五章 一元函数的导数及其应用",
+    "formulas": [
+      "F-DERIV-007",
+      "F-DERIV-008",
+      "F-DERIV-009"
+    ],
+    "prerequisites": [
+      "K-DERIV-003",
+      "K-DERIV-004"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-DERIV-022",
+    "name": "利用导数研究函数的最值",
+    "domain": "导数",
+    "chapter": "选择性必修第二册 · 第五章 一元函数的导数及其应用",
+    "formulas": [
+      "F-DERIV-010"
+    ],
+    "prerequisites": [
+      "K-DERIV-021"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-DERIV-023",
+    "name": "导数的实际应用",
+    "domain": "导数",
+    "chapter": "选择性必修第二册 · 第五章 一元函数的导数及其应用",
+    "formulas": [],
+    "prerequisites": [
+      "K-DERIV-022"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-COUNT-001",
+    "name": "分类加法与分步乘法计数原理",
+    "domain": "计数原理",
+    "chapter": "选择性必修第三册 · 第六章 计数原理",
+    "formulas": [
+      "F-COUNT-001",
+      "F-COUNT-002"
+    ],
+    "prerequisites": [],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-COUNT-002",
+    "name": "排列与组合",
+    "domain": "计数原理",
+    "chapter": "选择性必修第三册 · 第六章 计数原理",
+    "formulas": [
+      "F-COUNT-003",
+      "F-COUNT-004",
+      "F-COUNT-005"
+    ],
+    "prerequisites": [
+      "K-COUNT-001"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-COUNT-003",
+    "name": "二项式定理",
+    "domain": "计数原理",
+    "chapter": "选择性必修第三册 · 第六章 计数原理",
+    "formulas": [
+      "F-COUNT-006",
+      "F-COUNT-007"
+    ],
+    "prerequisites": [
+      "K-COUNT-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-PROB-006",
+    "name": "条件概率与全概率公式",
+    "domain": "概率",
+    "chapter": "选择性必修第三册 · 第七章 随机变量及其分布",
+    "formulas": [
+      "F-PROB-004",
+      "F-PROB-007"
+    ],
+    "prerequisites": [
+      "K-PROB-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-PROB-007",
+    "name": "离散型随机变量及其分布列",
+    "domain": "概率",
+    "chapter": "选择性必修第三册 · 第七章 随机变量及其分布",
+    "formulas": [
+      "F-PROB-014"
+    ],
+    "prerequisites": [
+      "K-PROB-006"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-PROB-010",
+    "name": "离散型随机变量的数字特征",
+    "domain": "概率",
+    "chapter": "选择性必修第三册 · 第七章 随机变量及其分布",
+    "formulas": [
+      "F-PROB-008",
+      "F-PROB-009"
+    ],
+    "prerequisites": [
+      "K-PROB-007"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-PROB-008",
+    "name": "二项分布与超几何分布",
+    "domain": "概率",
+    "chapter": "选择性必修第三册 · 第七章 随机变量及其分布",
+    "formulas": [
+      "F-PROB-010",
+      "F-PROB-011",
+      "F-PROB-012"
+    ],
+    "prerequisites": [
+      "K-PROB-007",
+      "K-COUNT-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-PROB-009",
+    "name": "正态分布",
+    "domain": "概率",
+    "chapter": "选择性必修第三册 · 第七章 随机变量及其分布",
+    "formulas": [
+      "F-PROB-013"
+    ],
+    "prerequisites": [
+      "K-PROB-007"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-STAT-003",
+    "name": "成对数据的统计相关性",
+    "domain": "统计",
+    "chapter": "选择性必修第三册 · 第八章 成对数据的统计分析",
+    "formulas": [
+      "F-STAT-005"
+    ],
+    "prerequisites": [
+      "K-STAT-002"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-STAT-004",
+    "name": "一元线性回归模型",
+    "domain": "统计",
+    "chapter": "选择性必修第三册 · 第八章 成对数据的统计分析",
+    "formulas": [
+      "F-STAT-006"
+    ],
+    "prerequisites": [
+      "K-STAT-003"
+    ],
+    "in_scope": true
+  },
+  {
+    "kp_id": "K-STAT-005",
+    "name": "列联表与独立性检验",
+    "domain": "统计",
+    "chapter": "选择性必修第三册 · 第八章 成对数据的统计分析",
+    "formulas": [
+      "F-STAT-007"
+    ],
+    "prerequisites": [
+      "K-STAT-002"
+    ],
+    "in_scope": true
+  }
+]
