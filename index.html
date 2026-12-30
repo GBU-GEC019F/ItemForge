@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>炼题工坊 ItemForge · 使用走查</title>
+<title>炼题工坊 ItemForge · 使用走查与界面演示</title>
 <style>
   :root {
     --bg: #f3f5f9;
@@ -150,6 +150,29 @@
     color: var(--blue-deep); font-weight: 600; font-size: 14px;
   }
   .btn.ghost { background: transparent; border-color: var(--line); color: var(--ink-2); }
+
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .panel { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--paper); }
+  .panel h3 { display: flex; align-items: center; gap: 8px; }
+  .panel ul { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; color: var(--ink-2); }
+  .panel li { margin: 4px 0; }
+  .panel.bad { border-color: rgba(229, 72, 77, .28); background: rgba(229, 72, 77, .04); }
+  .panel.good { border-color: rgba(77, 107, 254, .25); background: var(--blue-soft); }
+  .x { color: #d93a40; font-weight: 700; }
+  .check { color: #0b7d59; font-weight: 700; }
+  .shot { margin: 14px 0 4px; }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    border-radius: 12px; border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(23, 30, 60, .06);
+  }
+  .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .demo-box {
+    background: #fff; border: 1px dashed rgba(77, 107, 254, .4);
+    border-radius: 12px; padding: 10px 14px; margin-top: 10px; font-size: 14px;
+  }
+  .demo-box table { margin-top: 4px; font-size: 13.5px; }
+  .demo-box th, .demo-box td { padding: 5px 8px; }
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
   @media (max-width: 640px) {
     .nav { padding: 10px 16px; }
@@ -157,6 +180,7 @@
     .wrap { padding: 0 16px 60px; }
     .steps > li { padding: 18px 16px 18px 16px; }
     .steps > li::before { position: static; margin-bottom: 10px; }
+    .why-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -166,6 +190,7 @@
   <div class="brand">炼题工坊 <span>ItemForge</span></div>
   <div class="links">
     <a href="#what">项目</a>
+    <a href="#why">为什么不能在线</a>
     <a href="#walkthrough">使用走查</a>
     <a href="#run">本地运行</a>
     <a href="#license">许可</a>
@@ -215,9 +240,41 @@
     </div>
   </section>
 
+  <section id="why">
+    <h2>为什么不能在 GitHub Pages 上直接在线使用</h2>
+    <p>GitHub Pages 是一个<b>纯静态文件托管服务</b>：它只把仓库里的 HTML、CSS、JS、图片原样发给浏览器，不会运行 Python，也不能替你保存文件或调用模型 API。而 ItemForge 的核心全在 Python 后端里，所以这个页面只能当项目主页和走查，不能当在线 demo。</p>
+    <div class="why-grid">
+      <div class="panel good">
+        <h3><span class="check">✓</span>Pages 能做的</h3>
+        <ul>
+          <li>托管本页这个静态项目主页与使用走查</li>
+          <li>展示界面截图、流程图、许可与团队信息</li>
+          <li>链接到源码仓库和 README，供人克隆下来本地运行</li>
+        </ul>
+      </div>
+      <div class="panel bad">
+        <h3><span class="x">✗</span>Pages 做不到的</h3>
+        <ul>
+          <li>运行 <code>web/app.py</code>（FastAPI 后端）和 <code>modules/</code> 里的出题 / 盲解 / 评审流水线</li>
+          <li>响应 <code>/connection/check</code>、<code>/run</code>、<code>/status/&lt;id&gt;</code>、<code>/export/&lt;id&gt;</code> 等接口——在这个页面上点「开始使用」或「提交」只会得到 404 或 <code>Failed to fetch</code></li>
+          <li>把任务产物写到 <code>out/</code>、把历史记录写进 SQLite（<code>out/itemforge.db</code>）</li>
+          <li>用使用者自备的 API Key 去调用模型端点（把 Key 写进页面静态文件会泄露；浏览器直连端点还会受跨域限制）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>实际的工作方式</h3>
+      <p>把仓库克隆到本机 → 建虚拟环境、安装 <code>requirements.txt</code> → 运行 <code>web/app.py</code> 启动 FastAPI 后端 → 浏览器打开 <code>http://127.0.0.1:8000/</code>。这时页面和接口在同一个进程里，你在连接配置页填<b>你自己的</b> OpenAI 兼容端点 URL 和 API Key（只保存在浏览器 localStorage，不落盘、不进仓库），才能走完「出题 → 盲解 → 评审 → 判定 → 导出」。下面的走查就是按这个本地运行流程写的。</p>
+      <div class="links">
+        <a class="btn ghost" href="README.md">README（本地运行命令）</a>
+        <a class="btn ghost" href="#run">跳到本地运行与离线验证</a>
+      </div>
+    </div>
+  </section>
+
   <section id="walkthrough">
-    <h2>使用走查</h2>
-    <p>以下步骤对应运行 <code>python web\app.py</code> 后在浏览器打开 <code>http://127.0.0.1:8000/</code> 的真实界面。</p>
+    <h2>使用走查（从启动到导出）</h2>
+    <p>以下步骤对应运行 <code>python web\app.py</code> 后在浏览器打开 <code>http://127.0.0.1:8000/</code> 的流程。配图取自仓库自带设计原型页 <a href="docs/frontend-redesign.html">docs/frontend-redesign.html</a> 的渲染结果：知识点、公式读自本仓库真实的 <code>data/knowledge.json</code> / <code>data/formulas.json</code>，模型列表与判定结果使用了<b>演示用模拟数据</b>（不是真实模型输出）；本机实际界面以启动后的 <code>web/index.html</code> 为准。</p>
     <ol class="steps">
 
       <li>
@@ -243,28 +300,55 @@
       <li>
         <h3>第 ① 步：出题要求</h3>
         <ul>
-          <li>示例：知识点选「集合的基本运算」（<code>K-SET-003</code>），题型「单选题」，分值 <code>5</code>，难度类型 <code>I-a</code>（入口窄），条件形式 <code>narrow_entry</code>。</li>
-          <li>填写「这题难在哪」「学生会怎么想错」；「想错的人会算出什么」「正确解题思路」可留空。</li>
-          <li>页面右侧实时生成「出题简报」，并提示可能不会被 AI 触发的诱饵词。</li>
+          <li>选知识点（可多选）、题型与分值、这题难在哪一类（入口窄 / 路数多 / 岔路多 / 信息杂）。</li>
+          <li>填陷阱三问：「这题难在哪」「学生会怎么想错」「想错的人会算出什么」。</li>
+          <li>写「正确解法步骤」（至少两步）；「更多限制」里的必用公式、条件条数、禁用题型可留空。</li>
+          <li>右侧实时生成「出题简报」，四项检查全绿显示「已齐备」后才能进入下一步。</li>
         </ul>
+        <div class="demo-box">
+          <b>演示用输入（可照着填）</b>
+          <table>
+            <tbody>
+              <tr><th>知识点</th><td>集合的基本运算（<code>K-SET-003</code>）</td></tr>
+              <tr><th>题型 / 分值</th><td>选择题 · 5 分</td></tr>
+              <tr><th>难度类型</th><td>入口窄（<code>I-a</code>）</td></tr>
+              <tr><th>这题难在哪</th><td>把交集当成并集，或者忘记端点 2 取不到，误选 (1, 2]。</td></tr>
+              <tr><th>学生会怎么想错</th><td>只背了集合运算口诀、不检查端点开闭的高一学生</td></tr>
+              <tr><th>想错的人会算出什么</th><td>B. (1, 2]</td></tr>
+              <tr><th>正确解法步骤</th><td>解 x²−3x+2&lt;0 得 1&lt;x&lt;2，所以 A=(1,2)；B=(1,+∞)，在数轴上取交集得 A∩B=(1,2)；对照选项，选 A</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="shot">
+          <img src="docs/screens/step1.png" alt="第 ① 步「出题要求」界面：知识点选集合的基本运算，填完陷阱三问与三步解法，右侧出题简报显示已齐备" loading="lazy">
+          <figcaption>第 ① 步界面示意：按上表填完后，右侧「出题简报」四项检查全部打勾、显示「已齐备」，点「下一步 · 排列模型」。</figcaption>
+        </figure>
       </li>
 
       <li>
         <h3>第 ② 步：模型阵容</h3>
         <ul>
-          <li>保持默认即可：出题 <code>deepseek-flash</code> high；盲做池 <code>deepseek-flash</code> low + <code>deepseek-v4-pro</code> low；评审 <code>deepseek-v4-pro</code> high。</li>
+          <li>保持默认即可：出题 <code>deepseek-flash</code> 高；盲做池 <code>deepseek-flash</code> 低 + <code>deepseek-v4-pro</code> 低；评审 <code>deepseek-v4-pro</code> 高。</li>
           <li>硬规则：盲做池 2–4 个且 <code>(模型, 档位)</code> 两两不重复；出题模型与评审模型不能是同一个。</li>
-          <li>阵容越单薄，结果区的局限提示越明显（例如池内全是同一模型）。</li>
+          <li>阵容越单薄，结果区的局限提示越明显（例如只有两个模型时会提示不能说「多个模型错在同一处」）。</li>
         </ul>
+        <figure class="shot">
+          <img src="docs/screens/step2.png" alt="第 ② 步「模型阵容」界面：出题 deepseek-flash 高，盲做池 deepseek-flash 低与 deepseek-v4-pro 低，评审 deepseek-v4-pro 高，右侧阵容检查显示可开始" loading="lazy">
+          <figcaption>第 ② 步界面示意：三个角色各司其职，右侧「阵容检查」三条规则全部通过后，点「开始出题并复核」。</figcaption>
+        </figure>
       </li>
 
       <li>
         <h3>第 ③ 步：运行与判定</h3>
         <ul>
-          <li>点提交后按「出题 → 盲解 → 评审」展示进度（高预算推理模型可能跑数分钟到十几分钟）。</li>
+          <li>点提交后按「出题 → 盲解 → 评审」展示进度（右侧运行状态逐步打勾；页面每 2 秒轮询 <code>/status/&lt;id&gt;</code>；高预算推理模型可能跑数分钟到十几分钟）。</li>
           <li>判定结果看角色：<span class="tag ok">pass</span> 通过可导出；<span class="tag blue">usable</span> 题目正确但未达标（如 <code>too_easy</code> / <code>too_hard</code> / <code>trap_dead</code> / <code>broken_out_of_scope</code> / <code>subquestions_unrelated</code>）也可导出并标明原因；<span class="tag warn">falseDemo</span> 真错题（<code>broken_contradiction</code> / <code>broken_ambiguous</code>）不导出，只返回说明页。</li>
           <li>题面级 / 范围级的坏题会自动带着评审意见重出，最多 3 轮。</li>
         </ul>
+        <figure class="shot">
+          <img src="docs/screens/step3.png" alt="第 ③ 步「运行与判定」界面：右侧运行状态显示出题、盲做、评审全部完成，左侧判定结果卡显示 Q-001 判定通过，列出一条错答与条件①冲突、一条答案满足全部条件，陷阱抓到人的比例 50%，右侧有导出通过的题目按钮" loading="lazy">
+          <figcaption>第 ③ 步界面示意（演示用模拟数据）：三步跑完后展示判定「通过」、题面与条件、评审反馈、错答回代冲突、陷阱捕获率，右侧出现「导出通过的题目」按钮。</figcaption>
+        </figure>
       </li>
 
       <li>
@@ -278,9 +362,9 @@
     </ol>
 
     <div class="card" style="margin-top:16px">
-      <h3>界面预览（设计阶段静态稿）</h3>
-      <p>下图为仓库自带设计稿 <a href="docs/frontend-redesign.html">docs/frontend-redesign.html</a> 的第一屏（出题要求步骤）。它<b>不连接后端</b>，仅展示界面布局与美术风格，真实操作以本机启动后的页面为准。</p>
-      <img src="docs/interface-preview.png" alt="ItemForge 出题要求界面（设计稿）截图" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin-top:12px">
+      <h3>关于配图</h3>
+      <p>上述三张截图由仓库自带的设计原型页 <a href="docs/frontend-redesign.html">docs/frontend-redesign.html</a> 渲染：知识点与公式读自本仓库真实的 <code>data/knowledge.json</code> / <code>data/formulas.json</code>，模型列表与判定结果使用了<b>演示用模拟数据</b>（非真实模型输出），目的是把界面状态走完整。你本机启动 <code>web/app.py</code> 后的界面以 <code>web/index.html</code> 为准，操作步骤与判定含义一致。</p>
+      <p class="muted">也可以直接打开设计原型页在浏览器里点着看布局（它同样不连接后端）。</p>
     </div>
   </section>
 
