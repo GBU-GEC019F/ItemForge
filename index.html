@@ -5,460 +5,465 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>炼题工坊 ItemForge · 使用走查与界面演示</title>
 <style>
-  /* 设计语言沿用 ItemForge 界面：墨色 / 白 / 淡蓝玻璃体系（见 docs/frontend-redesign.html） */
+  /* 设计语言取自实际运行界面 web/index.html：
+     色系：暖纸 #F2EFE8 · 雾白 #F2F3F7 · 薄荷 #ECF5F3 · 青柠 #ECF1D4 · 石色 #EBE8E2 · 墨绿黑 #1E211C
+     风格：植物标本册 / 编辑手账 —— 墨色顶栏 + 暖纸底 + 青柠标记 + 索引卡编号 */
   :root {
-    --bg: #f3f5f9;
-    --bg-deep: #edf0f6;
-    --paper: #ffffff;
-    --glass: rgba(255, 255, 255, .72);
-    --glass-strong: rgba(255, 255, 255, .9);
-    --ink: #171923;
-    --ink-2: #333a4c;
-    --muted: #7b8497;
-    --muted-2: #a4abbf;
-    --line: rgba(23, 30, 60, .08);
-    --line-2: rgba(23, 30, 60, .14);
-    --blue: #4d6bfe;
-    --blue-deep: #3c57ea;
-    --blue-ink: #2b46d4;
-    --blue-soft: rgba(77, 107, 254, .08);
-    --blue-soft-2: rgba(77, 107, 254, .15);
-    --blue-line: rgba(77, 107, 254, .32);
-    --ok: #0eaa76;
-    --ok-ink: #0b8f64;
-    --ok-soft: rgba(14, 170, 118, .1);
-    --ok-line: rgba(14, 170, 118, .3);
-    --warn: #d08736;
-    --warn-ink: #a4621d;
-    --warn-soft: rgba(208, 135, 54, .1);
-    --warn-line: rgba(208, 135, 54, .32);
-    --err: #e5484d;
-    --err-ink: #d93a40;
-    --err-soft: rgba(229, 72, 77, .09);
-    --err-line: rgba(229, 72, 77, .3);
-    --r-sm: 10px;
-    --r: 13px;
-    --r-lg: 17px;
-    --r-xl: 22px;
-    --r-pill: 999px;
-    --shadow-xs: 0 1px 2px rgba(16, 24, 60, .05);
-    --shadow-sm: 0 1px 2px rgba(16, 24, 60, .04), 0 5px 16px rgba(52, 68, 140, .07);
-    --shadow-md: 0 2px 5px rgba(16, 24, 60, .05), 0 16px 38px rgba(52, 68, 140, .13);
-    --glow: 0 6px 20px rgba(77, 107, 254, .3);
-    --ease: cubic-bezier(.16, 1, .3, 1);
+    --paper: #f2efe8;
+    --fog: #f2f3f7;
+    --mint: #ecf5f3;
+    --lime: #ecf1d4;
+    --stone: #ebe8e2;
+    --ink: #1e211c;
+    --ink-2: #2c3129;
+    --card: #fdfdfa;
+    --cream: #fbf9f2;
+    --muted: #565d52;
+    --line: rgba(30, 33, 28, .14);
+    --line-strong: rgba(30, 33, 28, .32);
+    --ok: #23553a;
+    --ok-soft: #e7f2ea;
+    --ok-line: #b7d3c0;
+    --bad: #9a3b29;
+    --bad-soft: #f6e7e1;
+    --bad-line: #dcb9ad;
+    --warn: #6b520f;
+    --warn-soft: #f4eed4;
+    --warn-line: #d8cb93;
+    --radius: 10px;
+    --shadow: 0 1px 0 rgba(30, 33, 28, .04), 0 16px 32px -26px rgba(30, 33, 28, .45);
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", SimSun, Georgia, serif;
+    --gbu-logo: url("data:image/png;base64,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");
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     min-height: 100vh;
-    background: var(--bg);
     color: var(--ink);
-    font-family: Inter, -apple-system, 'SF Pro Text', 'Segoe UI', 'PingFang SC',
-      'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
-    font-size: 15px;
-    line-height: 1.75;
+    font: 15px/1.7 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
     background:
-      radial-gradient(52% 44% at 12% -6%, rgba(77, 107, 254, .09), transparent 62%),
-      radial-gradient(46% 40% at 96% 12%, rgba(122, 140, 255, .07), transparent 60%),
-      radial-gradient(60% 46% at 50% 118%, rgba(77, 107, 254, .06), transparent 64%),
-      linear-gradient(180deg, #f5f7fb, var(--bg) 46%);
+      radial-gradient(820px 520px at 6% -4%, var(--mint) 0%, transparent 62%),
+      radial-gradient(760px 480px at 100% 2%, var(--lime) 0%, transparent 58%),
+      radial-gradient(900px 620px at 50% 108%, var(--stone) 0%, transparent 66%),
+      var(--paper);
+    background-attachment: fixed;
   }
-  ::selection { background: rgba(77, 107, 254, .22); }
-  ::-webkit-scrollbar { width: 9px; height: 9px; }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(90, 104, 140, .26);
-    border-radius: var(--r-pill);
-    border: 2.5px solid transparent;
-    background-clip: padding-box;
-  }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(90, 104, 140, .44); background-clip: padding-box; border: 2.5px solid transparent; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  a { color: var(--blue-ink); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  ::selection { background: var(--lime); color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+  a.link { color: var(--ink); border-bottom: 1px solid var(--line-strong); }
+  a.link:hover { background: var(--lime); border-bottom-color: var(--ink); }
+  code, pre { font-family: var(--mono); }
   code {
-    background: rgba(90, 104, 140, .09);
-    padding: 1.5px 6px;
-    border-radius: 6px;
-    font-size: .9em;
+    font-size: 12px;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    background: rgba(30, 33, 28, .07);
     color: var(--ink-2);
   }
   pre {
-    background: linear-gradient(180deg, #182036, #141a2b);
-    color: #e7ebf5;
+    margin: 10px 0;
     padding: 16px 18px;
-    border-radius: var(--r-lg);
+    border-radius: var(--radius);
+    border: 1px solid rgba(30, 33, 28, .9);
+    background: var(--ink);
+    color: #f5f2eb;
+    font-size: 12.5px;
+    line-height: 1.75;
     overflow-x: auto;
-    font-size: 13px;
-    line-height: 1.7;
-    margin: 12px 0;
-    border: 1px solid rgba(255, 255, 255, .06);
-    box-shadow: var(--shadow-sm);
   }
-  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
 
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  /* ───────── 顶栏（浮动玻璃胶囊） ───────── */
+  /* ───────── 顶栏：墨绿黑吸顶 + 青柠底线（同实际界面） ───────── */
   .app-topnav {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    top: 0; left: 0; right: 0;
     z-index: 30;
+    padding: 10px 24px;
+    background: var(--ink);
+    border-bottom: 3px solid var(--lime);
+  }
+  .topnav-inner {
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 12px 30px;
-    background: rgba(255, 255, 255, .74);
-    border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(20px) saturate(165%);
-    -webkit-backdrop-filter: blur(20px) saturate(165%);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 6px 26px rgba(30, 42, 100, .05);
+    max-width: 1120px;
+    margin: 0 auto;
+    min-width: 0;
   }
-  .brand { display: flex; align-items: center; gap: 10px; flex: none; text-decoration: none; }
-  .brand:hover { text-decoration: none; }
-  .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg, #5f7cff, var(--blue) 52%, #4059f2);
-    color: #fff;
-    font-size: 16px;
-    font-weight: 760;
-    box-shadow: 0 2px 6px rgba(77, 107, 254, .28), 0 8px 20px rgba(77, 107, 254, .18),
-      inset 0 1px 0 rgba(255, 255, 255, .35);
+  .brand { display: inline-flex; align-items: center; gap: 11px; flex: none; min-width: 0; }
+  .logo {
+    flex: none;
+    display: inline-block;
+    height: 40px;
+    aspect-ratio: 254 / 360;
+    background-color: #f5f2eb;
+    -webkit-mask: var(--gbu-logo) center / contain no-repeat;
+    mask: var(--gbu-logo) center / contain no-repeat;
   }
-  .brand-name { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
-  .brand-name strong { font-size: 17px; font-weight: 760; color: var(--ink); letter-spacing: -.3px; line-height: 1.2; }
-  .brand-name span { font-size: 11px; font-weight: 600; color: var(--blue-ink); }
-
+  .brand-name { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+  .brand-name strong { font-size: 18px; font-weight: 700; letter-spacing: .04em; color: #f5f2eb; }
+  .brand-name span {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--lime);
+  }
   .topnav-items {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 3px;
     margin: 0 auto;
-    padding: 3px;
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, .5);
-    border-radius: var(--r-pill);
+    padding: 4px 5px;
+    border: 1px solid rgba(245, 242, 235, .16);
+    border-radius: 999px;
+    background: rgba(245, 242, 235, .05);
   }
   .topnav-item {
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
+    gap: 6px;
     padding: 6px 13px;
-    border-radius: var(--r-pill);
     border: 1px solid transparent;
-    color: var(--muted);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(245, 242, 235, .78);
     font-size: 12.5px;
     font-weight: 500;
     white-space: nowrap;
-    transition: background var(--speed, .18s) ease, color .18s ease;
+    cursor: pointer;
+    transition: background .16s ease, color .16s ease;
   }
-  .topnav-item:hover { background: var(--blue-soft); color: var(--blue-ink); text-decoration: none; }
-  .topnav-item.active {
-    color: var(--blue-ink);
-    background: linear-gradient(135deg, rgba(77, 107, 254, .14), rgba(77, 107, 254, .07));
-    border-color: var(--blue-line);
-    font-weight: 620;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 2px 8px rgba(77, 107, 254, .12);
-  }
+  .topnav-item:hover { background: rgba(236, 241, 212, .12); color: #f5f2eb; }
+  .topnav-item.active { background: var(--lime); border-color: var(--lime); color: var(--ink); font-weight: 700; }
+  .topnav-right { display: flex; align-items: center; gap: 10px; flex: none; }
   .status-chip {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 12px;
-    border: 1px solid var(--line);
-    border-radius: var(--r-pill);
-    background: rgba(255, 255, 255, .55);
-    font-size: 11.5px;
+    gap: 6px;
+    padding: 5px 11px;
+    border: 1px solid rgba(245, 242, 235, .22);
+    border-radius: 999px;
+    background: rgba(245, 242, 235, .05);
+    font-family: var(--mono);
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: .04em;
+    letter-spacing: .06em;
+    color: rgba(245, 242, 235, .68);
+    white-space: nowrap;
+  }
+  .tiny-dot { width: 6px; height: 6px; border-radius: 50%; background: #79c696; box-shadow: 0 0 0 3px rgba(121, 198, 150, .18); }
+
+  .main-content { max-width: 1120px; margin: 0 auto; padding: 104px 24px 72px; }
+
+  /* ───────── 首屏 ───────── */
+  .page-heading { padding: 10px 0 6px; animation: fade-up .45s cubic-bezier(.16, 1, .3, 1) backwards; }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .eyebrow.on-dark { color: var(--lime); }
+  h1 {
+    margin-top: 8px;
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: .01em;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+  h1 .dot { color: var(--ink); background: var(--lime); border-radius: 3px; padding: 0 4px; }
+  .lede { margin-top: 10px; max-width: 720px; font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.7;
     color: var(--muted);
     white-space: nowrap;
   }
-  .status-chip .tiny-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(14, 170, 118, .14); }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-line); }
+  .tag.bad { color: var(--bad); background: var(--bad-soft); border-color: var(--bad-line); }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-line); }
+  .tag.blue { color: var(--ink-2); background: var(--mint); border-color: var(--ok-line); }
+  .tag.lime { color: var(--ink); background: var(--lime); border-color: rgba(30, 33, 28, .18); }
 
-  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 28px 90px; }
-
-  /* ───────── 首屏 ───────── */
-  .hero { padding: 54px 0 22px; animation: fade-up .5s var(--ease) backwards; }
-  .eyebrow { font-size: 10.5px; font-weight: 700; color: var(--blue); letter-spacing: 2px; text-transform: uppercase; }
-  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 18px; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 11.5px; font-weight: 600;
-    padding: 4px 11px;
-    border-radius: var(--r-pill);
-    background: rgba(255, 255, 255, .72);
-    border: 1px solid var(--line);
-    color: var(--ink-2);
-    backdrop-filter: blur(10px);
-  }
-  .badge.blue { background: var(--blue-soft); border-color: var(--blue-line); color: var(--blue-ink); }
-  .badge.ok { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok-ink); }
-  h1 {
-    font-size: clamp(34px, 5.4vw, 50px);
-    font-weight: 760;
-    line-height: 1.2;
-    letter-spacing: -1.4px;
-    margin: 0 0 14px;
-    background: linear-gradient(115deg, var(--ink) 30%, var(--blue-ink));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  h1 .dot { color: var(--blue); -webkit-text-fill-color: var(--blue); }
-  .lede { font-size: 17px; color: var(--ink-2); margin: 0 0 20px; max-width: 760px; line-height: 1.8; }
-  .flow { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 0 0 20px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; font-family: var(--mono); font-size: 11px; }
   .flow .step-chip {
-    background: rgba(255, 255, 255, .72);
+    padding: 4px 10px;
     border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
     color: var(--ink-2);
-    border-radius: var(--r-pill);
-    padding: 5px 12px;
-    font-size: 12.5px;
     font-weight: 600;
-    box-shadow: var(--shadow-xs);
+    letter-spacing: .02em;
   }
-  .flow .step-chip.hl { background: var(--blue-soft); border-color: var(--blue-line); color: var(--blue-ink); }
-  .flow .arrow { color: var(--muted-2); font-size: 12px; }
+  .flow .step-chip.hl { background: var(--lime); border-color: rgba(30, 33, 28, .18); color: var(--ink); }
+  .flow .arrow { color: var(--muted); }
+
   .callout {
     display: flex;
     gap: 12px;
     align-items: flex-start;
-    background: rgba(255, 255, 255, .68);
-    border: 1px solid var(--warn-line);
-    border-left: 3px solid var(--warn);
-    border-radius: var(--r-lg);
+    margin-top: 20px;
     padding: 14px 18px;
-    font-size: 13.5px;
+    border: 1px solid var(--warn-line);
+    border-left: 4px solid var(--warn);
+    border-radius: var(--radius);
+    background: rgba(253, 253, 250, .82);
+    box-shadow: var(--shadow);
+    font-size: 13px;
     color: var(--ink-2);
-    backdrop-filter: blur(14px);
-    box-shadow: var(--shadow-xs);
+    line-height: 1.75;
   }
-  .callout b { color: var(--warn-ink); }
+  .callout b { color: var(--ink); }
 
   /* ───────── 通用块 ───────── */
-  section { margin-top: 46px; }
-  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
-  .sec-head .step-count, .pill-meta {
-    flex: none;
-    padding: 6px 12px;
-    border: 1px solid var(--line);
-    border-radius: var(--r-pill);
-    background: rgba(255, 255, 255, .55);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .05em;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
+  section { margin-top: 48px; }
+  .page-heading-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 14px;
   }
   h2 {
-    font-size: 26px;
-    font-weight: 740;
-    line-height: 1.35;
-    letter-spacing: -.6px;
-    margin: 6px 0 0;
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 700;
+    letter-spacing: .01em;
+    line-height: 1.32;
     color: var(--ink);
   }
-  h2 .dot { color: var(--blue); }
-  h3 { font-size: 15.5px; font-weight: 700; margin: 0 0 6px; letter-spacing: -.2px; }
-  p { margin: 8px 0; color: var(--ink-2); }
-  .muted { color: var(--muted); font-size: 13px; }
+  h2 .dot { color: var(--ink); background: var(--lime); border-radius: 3px; padding: 0 3px; }
+  h3 { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: .02em; color: var(--ink); }
+  p { margin: 8px 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.8; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .step-count {
+    flex: none;
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
 
   .card {
-    background: var(--glass);
-    border: 1px solid var(--line);
-    border-radius: var(--r-xl);
     padding: 20px 22px;
-    margin: 14px 0;
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, .8);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    margin: 12px 0;
   }
+  .group-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .group-head .tag { margin-left: auto; }
+  .icon-box {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    background: var(--lime);
+    border: 1px solid rgba(30, 33, 28, .18);
+    border-radius: 6px;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .group-head h3 { white-space: nowrap; }
 
   .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .tile {
-    background: var(--glass);
-    border: 1px solid var(--line);
-    border-radius: var(--r-xl);
     padding: 18px 20px;
-    backdrop-filter: blur(16px);
-    box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255, 255, 255, .8);
-    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
   }
-  .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-  .tile .tile-no {
-    display: inline-grid; place-items: center;
-    width: 26px; height: 26px; border-radius: 8px;
-    background: var(--blue-soft); border: 1px solid var(--blue-line);
-    color: var(--blue-ink); font-size: 12px; font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .tile p { font-size: 13.5px; margin: 6px 0 0; line-height: 1.75; }
+  .tile:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(30, 33, 28, .04), 0 22px 40px -24px rgba(30, 33, 28, .5); }
+  .tile .group-head { margin-bottom: 8px; }
+  .tile p { margin: 0; font-size: 13px; color: var(--muted); }
 
   /* ───────── 为什么不能在线 ───────── */
-  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
   .panel {
-    border-radius: var(--r-xl);
     padding: 18px 20px;
-    background: var(--glass);
     border: 1px solid var(--line);
-    backdrop-filter: blur(16px);
-    box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255, 255, 255, .8);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
   }
-  .panel.good { border-color: var(--blue-line); background: linear-gradient(160deg, rgba(77, 107, 254, .09), rgba(255, 255, 255, .72) 60%); }
-  .panel.bad { border-color: var(--err-line); background: linear-gradient(160deg, rgba(229, 72, 77, .07), rgba(255, 255, 255, .72) 60%); }
-  .panel h3 { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
+  .panel.good { background: linear-gradient(160deg, var(--mint), var(--card) 65%); border-color: var(--ok-line); }
+  .panel.bad { background: linear-gradient(160deg, var(--bad-soft), var(--card) 65%); border-color: var(--bad-line); }
+  .panel .group-head { margin-bottom: 8px; }
+  .panel.good .mark { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
+  .panel.bad .mark { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-line); }
   .panel .mark {
-    display: inline-grid; place-items: center; width: 22px; height: 22px;
-    border-radius: 7px; font-size: 12px; font-weight: 800;
+    flex: none; display: inline-grid; place-items: center;
+    width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 6px;
+    font-size: 11px; font-weight: 700;
   }
-  .panel.good .mark { background: var(--ok-soft); color: var(--ok-ink); border: 1px solid var(--ok-line); }
-  .panel.bad .mark { background: var(--err-soft); color: var(--err-ink); border: 1px solid var(--err-line); }
-  .panel ul { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--ink-2); }
-  .panel li { position: relative; padding-left: 18px; margin: 7px 0; line-height: 1.7; }
+  .panel ul { margin: 8px 0 0; padding: 0; list-style: none; }
+  .panel li {
+    position: relative; padding-left: 16px; margin: 7px 0;
+    font-size: 13px; line-height: 1.75; color: var(--ink-2);
+  }
   .panel li::before {
     content: ''; position: absolute; left: 3px; top: 9px;
     width: 5px; height: 5px; border-radius: 50%;
   }
   .panel.good li::before { background: var(--ok); }
-  .panel.bad li::before { background: var(--err); }
-  .panel.bad code { background: rgba(229, 72, 77, .08); color: var(--err-ink); }
+  .panel.bad li::before { background: var(--bad); }
+  .panel.bad code { background: var(--bad-soft); color: var(--bad); }
 
   /* ───────── 走查步骤 ───────── */
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: s; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
   .steps > li {
     position: relative;
-    background: var(--glass);
+    padding: 20px 22px;
     border: 1px solid var(--line);
-    border-radius: var(--r-xl);
-    padding: 22px 24px 22px 78px;
-    backdrop-filter: blur(18px) saturate(150%);
-    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, .8);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
   }
-  .steps > li::before {
-    counter-increment: s;
-    content: counter(s);
-    position: absolute; left: 24px; top: 22px;
-    width: 36px; height: 36px; border-radius: 11px;
-    background: linear-gradient(135deg, #5f7cff, var(--blue) 52%, #4059f2);
-    color: #fff; font-weight: 760; font-size: 15px;
-    display: grid; place-items: center;
-    box-shadow: 0 2px 6px rgba(77, 107, 254, .28), 0 8px 20px rgba(77, 107, 254, .18),
-      inset 0 1px 0 rgba(255, 255, 255, .35);
+  .steps .step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .steps .step-head h3 { font-size: 15px; }
+  .steps .step-head .step-no {
+    flex: none;
+    display: inline-grid; place-items: center;
+    width: 25px; height: 25px;
+    background: var(--lime);
+    border: 1px solid rgba(30, 33, 28, .18);
+    border-radius: 6px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--ink);
   }
-  .steps h3 { font-size: 17px; font-weight: 720; margin-bottom: 8px; letter-spacing: -.3px; }
-  .steps p { font-size: 14px; }
-  .steps ul { margin: 6px 0 0; padding-left: 0; list-style: none; color: var(--ink-2); font-size: 14px; }
-  .steps ul li { position: relative; padding-left: 16px; margin: 6px 0; line-height: 1.75; }
+  .steps .step-head .tag { margin-left: auto; }
+  .steps p { font-size: 13.5px; }
+  .steps ul { margin: 4px 0 0; padding: 0; list-style: none; }
+  .steps ul li { position: relative; padding-left: 16px; margin: 6px 0; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
   .steps ul li::before {
-    content: ''; position: absolute; left: 3px; top: 9px;
-    width: 5px; height: 5px; border-radius: 50%; background: var(--blue); opacity: .7;
+    content: ''; position: absolute; left: 3px; top: 10px;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--ink); opacity: .55;
   }
-  .tag {
-    display: inline-flex; align-items: center;
-    font-size: 11.5px; font-weight: 600;
-    padding: 1px 9px; border-radius: var(--r-pill);
-    margin-right: 3px; border: 1px solid transparent;
-  }
-  .tag.ok { background: var(--ok-soft); color: var(--ok-ink); border-color: var(--ok-line); }
-  .tag.warn { background: var(--warn-soft); color: var(--warn-ink); border-color: var(--warn-line); }
-  .tag.blue { background: var(--blue-soft); color: var(--blue-ink); border-color: var(--blue-line); }
 
   .demo-box {
-    background: rgba(255, 255, 255, .8);
-    border: 1px dashed var(--blue-line);
-    border-radius: var(--r-lg);
-    padding: 12px 16px;
     margin: 12px 0 4px;
-    font-size: 13.5px;
+    padding: 12px 16px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--cream);
+    font-size: 13px;
   }
-  .demo-box > b { color: var(--blue-ink); font-size: 12px; letter-spacing: .04em; }
-  .demo-box table { margin-top: 6px; font-size: 13px; }
-  .demo-box th { width: 148px; white-space: nowrap; }
-  .demo-box th, .demo-box td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .demo-box > b {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .demo-box table { margin-top: 4px; font-size: 12.5px; }
+  .demo-box th { width: 132px; white-space: nowrap; background: none; font-weight: 600; }
+  .demo-box th, .demo-box td { padding: 5px 8px; border-bottom: 1px solid var(--line); }
   .demo-box tr:last-child th, .demo-box tr:last-child td { border-bottom: none; }
 
-  .shot { margin: 16px 0 2px; }
+  .shot { margin: 14px 0 2px; }
   .shot img {
     display: block; width: 100%; height: auto;
-    border-radius: var(--r-lg);
-    border: 1px solid var(--line-2);
-    box-shadow: var(--shadow-md);
-    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 1px 0 rgba(30, 33, 28, .04), 0 22px 42px -26px rgba(30, 33, 28, .5);
+    background: var(--paper);
   }
   .shot figcaption {
-    font-size: 12.5px; color: var(--muted); margin-top: 9px;
-    padding-left: 12px; border-left: 2px solid var(--blue-line); line-height: 1.7;
+    margin-top: 8px;
+    padding-left: 10px;
+    border-left: 3px solid var(--lime);
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.75;
   }
 
   /* ───────── 表格 ───────── */
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
   th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--ink); background: rgba(90, 104, 140, .055); font-weight: 600; }
-  td { color: var(--ink-2); }
+  th { font-size: 12px; font-weight: 700; color: var(--ink); background: rgba(30, 33, 28, .04); }
+  td { color: var(--ink-2); line-height: 1.75; }
   tr:last-child td, tr:last-child th { border-bottom: none; }
   #license td:first-child, #license th:first-child { white-space: nowrap; }
 
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  button.btn { font: inherit; cursor: pointer; }
   .btn {
     display: inline-flex; align-items: center; gap: 6px;
-    padding: 9px 16px; border-radius: var(--r-pill);
-    border: 1px solid transparent;
-    background: linear-gradient(135deg, #5f7cff, var(--blue) 52%, #4059f2);
-    color: #fff; font-weight: 600; font-size: 13px;
-    box-shadow: 0 2px 6px rgba(77, 107, 254, .28), 0 10px 26px rgba(77, 107, 254, .18);
-    transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+    padding: 9px 16px;
+    border: 1px solid var(--ink);
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: .02em;
+    transition: background .16s ease, transform .16s ease;
   }
-  .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(77, 107, 254, .3), 0 14px 32px rgba(77, 107, 254, .22); }
-  .btn.ghost {
-    background: var(--blue-soft);
-    border-color: var(--blue-line);
-    color: var(--blue-ink);
-    box-shadow: none;
-  }
-  .btn.ghost:hover { background: var(--blue-soft-2); box-shadow: none; }
+  .btn:hover { background: var(--ink-2); transform: translateY(-1px); }
+  .btn.ghost { background: var(--card); border-color: var(--line-strong); color: var(--ink); }
+  .btn.ghost:hover { background: var(--lime); }
 
   footer {
-    margin-top: 56px;
-    padding-top: 18px;
+    margin-top: 52px;
+    padding-top: 16px;
     border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 12.5px;
     display: flex;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .04em;
   }
 
-  @media (max-width: 860px) {
-    .app-topnav { padding: 10px 16px; gap: 10px; flex-wrap: wrap; }
+  @media (max-width: 900px) {
+    .app-topnav { padding: 8px 14px; }
+    .topnav-inner { flex-wrap: wrap; gap: 8px 12px; }
     .topnav-items { order: 3; width: 100%; margin: 0; overflow-x: auto; justify-content: flex-start; }
-    .status-chip { margin-left: auto; }
+    .topnav-right { margin-left: auto; }
+    .main-content { padding: 128px 16px 56px; }
   }
   @media (max-width: 640px) {
-    .wrap { padding: 0 16px 64px; }
     .why-grid { grid-template-columns: 1fr; }
-    .steps > li { padding: 18px 16px 18px 16px; }
-    .steps > li::before { position: static; margin-bottom: 10px; }
-    h2 { font-size: 22px; }
     .brand-name span { display: none; }
+    .status-chip { display: none; }
+    .page-heading-row { align-items: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
@@ -468,31 +473,35 @@
 </head>
 <body>
 
-<nav class="app-topnav">
-  <a class="brand" href="#top" aria-label="回到顶部">
-    <span class="brand-mark">题</span>
-    <span class="brand-name"><strong>炼题工坊</strong><span>ItemForge</span></span>
-  </a>
-  <div class="topnav-items">
-    <a class="topnav-item" href="#what">项目</a>
-    <a class="topnav-item" href="#why">为什么不能在线</a>
-    <a class="topnav-item" href="#walkthrough">使用走查</a>
-    <a class="topnav-item" href="#run">本地运行</a>
-    <a class="topnav-item" href="#license">许可</a>
-  </div>
-  <span class="status-chip"><span class="tiny-dot"></span>代码 MIT · 文档站</span>
-</nav>
-
-<main class="wrap" id="top">
-  <header class="hero">
-    <div class="eyebrow">G16 closeAI · GBU GEC019F · Fall 2026</div>
-    <div class="badges">
-      <span class="badge blue">课程期末项目</span>
-      <span class="badge">项目主页 &amp; 使用走查</span>
-      <span class="badge ok">代码 MIT</span>
+<header class="app-topnav" id="appHeader">
+  <div class="topnav-inner">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="logo" aria-hidden="true"></span>
+      <span class="brand-name"><strong>炼题工坊</strong><span>ItemForge</span></span>
+    </a>
+    <nav class="topnav-items" aria-label="页面导航">
+      <a class="topnav-item" href="#what"><span>项目</span></a>
+      <a class="topnav-item" href="#why"><span>为什么不能在线</span></a>
+      <a class="topnav-item" href="#walkthrough"><span>使用走查</span></a>
+      <a class="topnav-item" href="#run"><span>本地运行</span></a>
+      <a class="topnav-item" href="#license"><span>许可</span></a>
+    </nav>
+    <div class="topnav-right">
+      <span class="status-chip"><span class="tiny-dot"></span>代码 MIT · 文档站</span>
     </div>
+  </div>
+</header>
+
+<main class="main-content" id="top">
+  <div class="page-heading">
+    <div class="eyebrow">G16 closeAI · GBU GEC019F · Fall 2026</div>
     <h1>炼题工坊 ItemForge<span class="dot">。</span></h1>
     <p class="lede">给一份人工填写的出题要求，生成一道高中数学题；让多个模型只看题面独立盲做；评审再独立解一遍、把答案代回条件，最后给出判定和证据。</p>
+    <div class="tags">
+      <span class="tag lime">课程期末项目</span>
+      <span class="tag">项目主页 &amp; 使用走查</span>
+      <span class="tag ok">代码 MIT</span>
+    </div>
     <div class="flow" aria-label="流程">
       <span class="step-chip hl">出题要求</span><span class="arrow">→</span>
       <span class="step-chip">约束</span><span class="arrow">→</span>
@@ -504,46 +513,43 @@
     <div class="callout">
       <div><b>本页是 GitHub Pages 上的项目主页与使用走查，不是在线 demo。</b><br>ItemForge 需要 Python 后端（FastAPI）连接你自备的 OpenAI 兼容端点和 API Key，无法静态构建成纯前端应用；完整操作请在本机启动服务后按下面的走查进行。</div>
     </div>
-  </header>
+  </div>
 
   <section id="what">
-    <div class="sec-head">
+    <div class="page-heading-row">
       <div>
-        <div class="eyebrow">What it does</div>
+        <div class="eyebrow">WHAT IT DOES</div>
         <h2>它解决什么问题<span class="dot">。</span></h2>
       </div>
       <span class="step-count">出题 → 盲解 → 评审</span>
     </div>
     <div class="grid3">
       <div class="tile">
-        <span class="tile-no">01</span>
-        <h3>按规格命题</h3>
+        <div class="group-head"><span class="icon-box">01</span><h3>按规格命题</h3></div>
         <p>人工填写知识点、题型分值、难度类型、陷阱设计等出题要求，系统整理成约束，再让模型写成完整题目与规范解答。</p>
       </div>
       <div class="tile">
-        <span class="tile-no">02</span>
-        <h3>多模型盲做</h3>
+        <div class="group-head"><span class="icon-box">02</span><h3>多模型盲做</h3></div>
         <p>2–4 个「模型 + 推理档位」组合只看题面独立作答，记录首反应、解题路径、消耗与被截断情况，不泄露参考答案。</p>
       </div>
       <div class="tile">
-        <span class="tile-no">03</span>
-        <h3>独立评审与回代</h3>
+        <div class="group-head"><span class="icon-box">03</span><h3>独立评审与回代</h3></div>
         <p>评审模型独立解一遍，再把盲做错答代回题目条件，指出违反哪条条件，给出八分类判定与证据；坏题自动重出最多 3 轮。</p>
       </div>
     </div>
   </section>
 
   <section id="why">
-    <div class="sec-head">
+    <div class="page-heading-row">
       <div>
-        <div class="eyebrow">Why not online</div>
+        <div class="eyebrow">WHY NOT ONLINE</div>
         <h2>为什么不能在 GitHub Pages 上直接在线使用<span class="dot">。</span></h2>
       </div>
     </div>
     <p>GitHub Pages 是一个<b>纯静态文件托管服务</b>：它只把仓库里的 HTML、CSS、JS、图片原样发给浏览器，不会运行 Python，也不能替你保存文件或调用模型 API。而 ItemForge 的核心全在 Python 后端里，所以这个页面只能当项目主页和走查，不能当在线 demo。</p>
     <div class="why-grid">
       <div class="panel good">
-        <h3><span class="mark">✓</span>Pages 能做的</h3>
+        <div class="group-head"><span class="mark">✓</span><h3>Pages 能做的</h3></div>
         <ul>
           <li>托管本页这个静态项目主页与使用走查</li>
           <li>展示界面截图、流程图、许可与团队信息</li>
@@ -551,7 +557,7 @@
         </ul>
       </div>
       <div class="panel bad">
-        <h3><span class="mark">✗</span>Pages 做不到的</h3>
+        <div class="group-head"><span class="mark">✗</span><h3>Pages 做不到的</h3></div>
         <ul>
           <li>运行 <code>web/app.py</code>（FastAPI 后端）和 <code>modules/</code> 里的出题 / 盲解 / 评审流水线</li>
           <li>响应 <code>/connection/check</code>、<code>/run</code>、<code>/status/&lt;id&gt;</code>、<code>/export/&lt;id&gt;</code> 等接口——在这个页面上点「开始使用」或「提交」只会得到 404 或 <code>Failed to fetch</code></li>
@@ -561,10 +567,10 @@
       </div>
     </div>
     <div class="card">
-      <h3>实际的工作方式</h3>
+      <div class="group-head"><span class="icon-box">→</span><h3>实际的工作方式</h3><span class="tag">本地运行</span></div>
       <p>把仓库克隆到本机 → 建虚拟环境、安装 <code>requirements.txt</code> → 运行 <code>web/app.py</code> 启动 FastAPI 后端 → 浏览器打开 <code>http://127.0.0.1:8000/</code>。这时页面和接口在同一个进程里，你在连接配置页填<b>你自己的</b> OpenAI 兼容端点 URL 和 API Key（只保存在浏览器 localStorage，不落盘、不进仓库），才能走完「出题 → 盲解 → 评审 → 判定 → 导出」。下面的走查就是按这个本地运行流程写的。</p>
       <div class="links">
-        <a class="btn" href="https://github.com/GBU-GEC019F/ItemForge" id="repo-link-why">GitHub 源码仓库</a>
+        <a class="btn" href="https://github.com/GBU-GEC019F/ItemForge">GitHub 源码仓库</a>
         <a class="btn ghost" href="README.md">README（本地运行命令）</a>
         <a class="btn ghost" href="#run">跳到本地运行与离线验证</a>
       </div>
@@ -572,20 +578,20 @@
   </section>
 
   <section id="walkthrough">
-    <div class="sec-head">
+    <div class="page-heading-row">
       <div>
-        <div class="eyebrow">Walkthrough</div>
+        <div class="eyebrow">WALKTHROUGH</div>
         <h2>使用走查 · 从启动到导出<span class="dot">。</span></h2>
       </div>
       <span class="step-count">6 步 · 附界面截图</span>
     </div>
-    <p>以下步骤对应运行 <code>python web\app.py</code> 后在浏览器打开 <code>http://127.0.0.1:8000/</code> 的流程。配图取自仓库自带设计原型页 <a href="docs/frontend-redesign.html">docs/frontend-redesign.html</a> 的渲染结果：知识点、公式读自本仓库真实的 <code>data/knowledge.json</code> / <code>data/formulas.json</code>，模型列表与判定结果使用了<b>演示用模拟数据</b>（不是真实模型输出）；本机实际界面以启动后的 <code>web/index.html</code> 为准。</p>
+    <p>以下步骤对应运行 <code>python web\app.py</code> 后在浏览器打开 <code>http://127.0.0.1:8000/</code> 的真实界面。配图为本机实际启动后截取的界面：连接配置页与第 ①② 步是真实运行画面（知识点 81 条、公式表与默认模型阵容均来自仓库真实数据）；第 ③ 步的题目与判定为<b>演示用模拟数据</b>（截取时未连接真实模型），界面与真实运行完全一致。</p>
 
     <ol class="steps">
 
       <li>
-        <h3>启动本地服务</h3>
-        <p>在仓库根目录建虚拟环境、安装依赖并启动 Web 界面（Windows PowerShell 示例，其他系统见 <a href="README.md">README</a>）。</p>
+        <div class="step-head"><span class="step-no">01</span><h3>启动本地服务</h3><span class="tag">PowerShell 示例</span></div>
+        <p>在仓库根目录建虚拟环境、安装依赖并启动 Web 界面（其他系统见 <a class="link" href="README.md">README</a>）。</p>
 <pre><code>python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe web\app.py
@@ -594,22 +600,25 @@
       </li>
 
       <li>
-        <h3>连接配置页：填端点与 Key</h3>
+        <div class="step-head"><span class="step-no">02</span><h3>连接配置页：填端点与 Key</h3></div>
         <ul>
           <li>端点 URL 填 <code>https://ailab.gbu.edu.cn/v1</code>（或你自己的 OpenAI 兼容端点）。</li>
-          <li>API Key 填<b>你自己的</b>密钥；点「开始使用」会调一次 <code>/models</code> 验证连通性，<b>不消耗推理额度</b>。</li>
+          <li>API Key 填<b>你自己的</b>密钥；点「开始使用」会验证端点连通性并读取模型列表，<b>不消耗推理额度</b>。</li>
           <li>Key 只保存在当前浏览器（localStorage），随请求发给本地服务，不写进服务器文件也不回显。</li>
-          <li>验证通过后自动同步端点可用的模型列表到 <code>config/models.yaml</code> 的 <code>available</code>。</li>
         </ul>
+        <figure class="shot">
+          <img src="docs/screens/connect.png" alt="连接配置页真实界面截图：暖纸底卡片，GBU 标志，炼题工坊 ItemForge 标题，端点 URL 与 API Key 输入框，开始使用按钮" loading="lazy">
+          <figcaption>连接配置页实拍：填上端点 URL 和掩码显示的 API Key，点「开始使用」后进入主界面（截图为真实启动 <code>web\app.py</code> 后的页面）。</figcaption>
+        </figure>
       </li>
 
       <li>
-        <h3>第 ① 步：出题要求</h3>
+        <div class="step-head"><span class="step-no">03</span><h3>第 ① 步：出题要求</h3><span class="tag">STEP 01 · DEFINE</span></div>
         <ul>
-          <li>选知识点（可多选）、题型与分值、这题难在哪一类（入口窄 / 路数多 / 岔路多 / 信息杂）。</li>
+          <li>选知识点（可多选，最多 5 个）、题型与分值、这题难在哪一类（入口窄 / 方法多 / 错法多 / 信息杂）。</li>
           <li>填陷阱三问：「这题难在哪」「学生会怎么想错」「想错的人会算出什么」。</li>
-          <li>写「正确解法步骤」（至少两步）；「更多限制」里的必用公式、条件条数、禁用题型可留空。</li>
-          <li>右侧实时生成「出题简报」，四项检查全绿显示「已齐备」后才能进入下一步。</li>
+          <li>写「正确解题思路」（可选）；「更多限制」里的必用公式、条件条数、不要出现哪类题可留空。</li>
+          <li>右侧实时生成「出题简报」，三项检查（至少选一个知识点 / 填好诱饵与目标学生 / 题型与分值有效）全绿显示「已齐备」后才能进入下一步。</li>
         </ul>
         <div class="demo-box">
           <b>演示用输入（可照着填）</b>
@@ -617,85 +626,85 @@
             <tbody>
               <tr><th>知识点</th><td>集合的基本运算（<code>K-SET-003</code>）</td></tr>
               <tr><th>题型 / 分值</th><td>选择题 · 5 分</td></tr>
-              <tr><th>难度类型</th><td>入口窄（<code>I-a</code>）</td></tr>
+              <tr><th>这题难在哪类</th><td>入口窄（<code>I-a</code>）</td></tr>
               <tr><th>这题难在哪</th><td>把交集当成并集，或者忘记端点 2 取不到，误选 (1, 2]。</td></tr>
               <tr><th>学生会怎么想错</th><td>只背了集合运算口诀、不检查端点开闭的高一学生</td></tr>
               <tr><th>想错的人会算出什么</th><td>B. (1, 2]</td></tr>
-              <tr><th>正确解法步骤</th><td>解 x²−3x+2&lt;0 得 1&lt;x&lt;2，所以 A=(1,2)；B=(1,+∞)，在数轴上取交集得 A∩B=(1,2)；对照选项，选 A</td></tr>
+              <tr><th>正确解题思路</th><td>解 x²−3x+2&lt;0 得 1&lt;x&lt;2，所以 A=(1,2)；B=(1,+∞)，在数轴上取交集得 A∩B=(1,2)；对照选项，选 A</td></tr>
             </tbody>
           </table>
         </div>
         <figure class="shot">
-          <img src="docs/screens/step1.png" alt="第 ① 步「出题要求」界面：知识点选集合的基本运算，填完陷阱三问与三步解法，右侧出题简报显示已齐备" loading="lazy">
-          <figcaption>第 ① 步界面示意：按上表填完后，右侧「出题简报」四项检查全部打勾、显示「已齐备」，点「下一步 · 排列模型」。</figcaption>
+          <img src="docs/screens/step1.png" alt="第 ① 步「出题要求」真实界面截图：墨色顶栏下是定义这道题的要求页面，填好知识点、题型分值、入口窄、陷阱设计与解题路径，右侧出题简报显示已齐备" loading="lazy">
+          <figcaption>第 ① 步界面实拍：按上表填完后，右侧「出题简报」三项检查打勾、状态「已齐备」，点「下一步 · 排列模型」。</figcaption>
         </figure>
       </li>
 
       <li>
-        <h3>第 ② 步：模型阵容</h3>
+        <div class="step-head"><span class="step-no">04</span><h3>第 ② 步：模型阵容</h3><span class="tag">STEP 02 · LINEUP</span></div>
         <ul>
           <li>保持默认即可：出题 <code>deepseek-flash</code> 高；盲做池 <code>deepseek-flash</code> 低 + <code>deepseek-v4-pro</code> 低；评审 <code>deepseek-v4-pro</code> 高。</li>
           <li>硬规则：盲做池 2–4 个且 <code>(模型, 档位)</code> 两两不重复；出题模型与评审模型不能是同一个。</li>
           <li>阵容越单薄，结果区的局限提示越明显（例如只有两个模型时会提示不能说「多个模型错在同一处」）。</li>
         </ul>
         <figure class="shot">
-          <img src="docs/screens/step2.png" alt="第 ② 步「模型阵容」界面：出题 deepseek-flash 高，盲做池 deepseek-flash 低与 deepseek-v4-pro 低，评审 deepseek-v4-pro 高，右侧阵容检查显示可开始" loading="lazy">
-          <figcaption>第 ② 步界面示意：三个角色各司其职，右侧「阵容检查」三条规则全部通过后，点「开始出题并复核」。</figcaption>
+          <img src="docs/screens/step2.png" alt="第 ② 步「模型阵容」真实界面截图：出题 deepseek-flash 高，盲做池 deepseek-flash 低与 deepseek-v4-pro 低，评审 deepseek-v4-pro 高，右侧阵容检查显示可开始" loading="lazy">
+          <figcaption>第 ② 步界面实拍：三个角色各司其职，右侧「阵容检查」三条规则全部通过、状态「可开始」后，点「开始出题并复核」。</figcaption>
         </figure>
       </li>
 
       <li>
-        <h3>第 ③ 步：运行与判定</h3>
+        <div class="step-head"><span class="step-no">05</span><h3>第 ③ 步：运行与判定</h3><span class="tag">STEP 03 · VERDICT</span></div>
         <ul>
           <li>点提交后按「出题 → 盲解 → 评审」展示进度（右侧运行状态逐步打勾；页面每 2 秒轮询 <code>/status/&lt;id&gt;</code>；高预算推理模型可能跑数分钟到十几分钟）。</li>
-          <li>判定结果看角色：<span class="tag ok">pass</span> 通过可导出；<span class="tag blue">usable</span> 题目正确但未达标（如 <code>too_easy</code> / <code>too_hard</code> / <code>trap_dead</code> / <code>broken_out_of_scope</code> / <code>subquestions_unrelated</code>）也可导出并标明原因；<span class="tag warn">falseDemo</span> 真错题（<code>broken_contradiction</code> / <code>broken_ambiguous</code>）不导出，只返回说明页。</li>
+          <li>判定结果卡的角色标签：<span class="tag ok">final · 通过</span> 通过可导出；<span class="tag warn">usable · 可下载</span> 题目正确但未达标（如 <code>too_easy</code> / <code>too_hard</code> / <code>trap_dead</code> / <code>broken_out_of_scope</code> / <code>subquestions_unrelated</code>）也可导出并标明原因；<span class="tag bad">falseDemo · 错题</span> 真错题（<code>broken_contradiction</code> / <code>broken_ambiguous</code>）不导出，只返回说明页。</li>
           <li>题面级 / 范围级的坏题会自动带着评审意见重出，最多 3 轮。</li>
         </ul>
         <figure class="shot">
-          <img src="docs/screens/step3.png" alt="第 ③ 步「运行与判定」界面：右侧运行状态显示出题、盲做、评审全部完成，左侧判定结果卡显示 Q-001 判定通过，列出一条错答与条件①冲突、一条答案满足全部条件，陷阱抓到人的比例 50%，右侧有导出通过的题目按钮" loading="lazy">
-          <figcaption>第 ③ 步界面示意（演示用模拟数据）：三步跑完后展示判定「通过」、题面与条件、评审反馈、错答回代冲突、陷阱捕获率，右侧出现「导出通过的题目」按钮。</figcaption>
+          <img src="docs/screens/step3.png" alt="第 ③ 步「运行与判定」真实界面截图：右侧运行状态出题、盲做、评审全部完成，左侧判定结果卡 Q-001 标签 final · 通过，列出一条错答与条件①冲突、一条答案满足全部条件，陷阱抓到人的比例 50%，右侧有下载 HTML 与引用为反面案例重新出题按钮" loading="lazy">
+          <figcaption>第 ③ 步界面实拍（题目与判定为演示用模拟数据）：运行结束后右侧三步打勾、状态「已完成」；结果卡展示判定「通过」、题面与条件、评审反馈、错答与条件冲突、题目承认的答案、陷阱抓到人的比例，右侧出现「下载 HTML」。</figcaption>
         </figure>
       </li>
 
       <li>
-        <h3>查看证据并导出</h3>
+        <div class="step-head"><span class="step-no">06</span><h3>查看证据并导出</h3></div>
         <ul>
           <li>结果卡展示判定类别与依据：评审独立解、盲做错答代回了哪条条件、陷阱捕获率与自愈率。</li>
           <li>可下载的题点「下载 HTML」得到单文件答案卡：公式用 KaTeX 排版，答案区默认隐藏并可切换显示/隐藏，另带「引用为反面案例重新出题」。</li>
-          <li>每次任务的产物在 <code>out/_tasks/&lt;task_id&gt;/</code>，历史索引在 <code>out/itemforge.db</code>，都可离线复查。</li>
+          <li>每次任务的产物在 <code>out/_tasks/&lt;task_id&gt;/</code>，历史索引在 <code>out/itemforge.db</code>，点顶栏「历史」可找回或下载。</li>
         </ul>
       </li>
     </ol>
 
     <div class="card" style="margin-top:16px">
-      <h3>关于配图</h3>
-      <p>上述三张截图由仓库自带的设计原型页 <a href="docs/frontend-redesign.html">docs/frontend-redesign.html</a> 渲染：知识点与公式读自本仓库真实的 <code>data/knowledge.json</code> / <code>data/formulas.json</code>，模型列表与判定结果使用了<b>演示用模拟数据</b>（非真实模型输出），目的是把界面状态走完整。你本机启动 <code>web/app.py</code> 后的界面以 <code>web/index.html</code> 为准，操作步骤与判定含义一致。</p>
-      <p class="muted">也可以直接打开设计原型页在浏览器里点着看布局（它同样不连接后端）。</p>
+      <div class="group-head"><span class="icon-box">图</span><h3>关于配图</h3><span class="tag">界面实拍</span></div>
+      <p>连接配置页与第 ①② 步是本地实际启动 <code>web\app.py</code> 后的真实界面截图（本机安装依赖后启动，知识点读自 <code>data/knowledge.json</code>，模型下拉来自 <code>config/models.yaml</code>）。第 ③ 步截的是同一套真实界面，但截取时没有配置模型 API Key，运行结果（题目 Q-001、判定通过、50% 捕获率）是用演示数据模拟返回的，仅用于展示判定结果区的样子，<b>不是真实模型输出</b>。</p>
     </div>
   </section>
 
   <section id="run">
-    <div class="sec-head">
+    <div class="page-heading-row">
       <div>
-        <div class="eyebrow">Run locally</div>
+        <div class="eyebrow">RUN LOCALLY</div>
         <h2>本地运行与离线验证<span class="dot">。</span></h2>
       </div>
+      <span class="step-count">Python 3.12+</span>
     </div>
     <div class="card">
-      <p>需要 Python 3.12+。除 Web 路线外，也可以用命令行直接跑一份规格，或做不调用模型的离线测试。</p>
+      <p>除 Web 路线外，也可以用命令行直接跑一份规格，或做不调用模型的离线测试。</p>
 <pre><code># 单道规格一次跑完（生成 → 盲解 → 评审）
 .\.venv\Scripts\python.exe run.py --spec spec\S-001.json --step all
 
 # 离线测试：不调用模型、不需要 API Key
 .\.venv\Scripts\python.exe -m unittest discover -s tests</code></pre>
-      <p>示例与人工基线材料见 <a href="examples/README.md">examples/</a>；接口、不变式与判定规则见 <a href="AGENTS.md">AGENTS.md</a> 和 <a href="docs/architecture.md">docs/architecture.md</a>。</p>
+      <p>示例与人工基线材料见 <a class="link" href="examples/README.md">examples/</a>；接口、不变式与判定规则见 <a class="link" href="AGENTS.md">AGENTS.md</a> 和 <a class="link" href="docs/architecture.md">docs/architecture.md</a>。</p>
     </div>
   </section>
 
   <section id="license">
-    <div class="sec-head">
+    <div class="page-heading-row">
       <div>
-        <div class="eyebrow">License</div>
+        <div class="eyebrow">LICENSE</div>
         <h2>许可与第三方声明<span class="dot">。</span></h2>
       </div>
       <span class="step-count">代码 MIT</span>
@@ -707,7 +716,7 @@
           <tr>
             <td>代码与文档</td>
             <td><code>run.py</code>、<code>web/</code>、<code>modules/</code>、<code>tools/</code>、<code>tests/</code>、<code>prompts/</code>、<code>config/</code>、<code>spec/</code>、团队原创文档与示例</td>
-            <td><a href="LICENSE">MIT</a></td>
+            <td><a class="link" href="LICENSE">MIT</a></td>
           </tr>
           <tr>
             <td>团队整理的派生数据</td>
@@ -726,32 +735,31 @@
           </tr>
         </tbody>
       </table>
-      <p class="muted" style="margin-top:12px">完整声明见 <a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>。</p>
+      <p class="muted" style="margin-top:10px">完整声明见 <a class="link" href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>。</p>
     </div>
   </section>
 
   <section id="team">
-    <div class="sec-head">
+    <div class="page-heading-row">
       <div>
-        <div class="eyebrow">Team</div>
+        <div class="eyebrow">TEAM</div>
         <h2>团队与分工<span class="dot">。</span></h2>
       </div>
       <span class="step-count">G16 closeAI</span>
     </div>
     <div class="card">
       <p>课程：Building Agentic AI Products with Vibe Coding（GBU GEC019F，Fall 2026）。项目组：<b>G16 closeAI</b>。个人开发仓库为 <code>berhbro/ItemForge</code>，本仓库是经小组确认后公开的发布版。</p>
-      <p>组内五人分工：A 规格与前端界面 · B 调度、模型调用与公共层 · C 约束与出题（含数据底） · D 盲解与评审 · E 文档、示例与验证。详细任务卡与 AI 使用披露见 <a href="docs/五人分工与AI提示词.md">docs/五人分工与AI提示词.md</a>、<a href="examples/baseline.md">examples/baseline.md</a>。</p>
+      <p>组内五人分工：A 规格与前端界面 · B 调度、模型调用与公共层 · C 约束与出题（含数据底） · D 盲解与评审 · E 文档、示例与验证。详细任务卡与 AI 使用披露见 <a class="link" href="docs/五人分工与AI提示词.md">docs/五人分工与AI提示词.md</a>、<a class="link" href="examples/baseline.md">examples/baseline.md</a>。</p>
       <div class="links">
-        <a class="btn" href="https://github.com/GBU-GEC019F/ItemForge" id="repo-link-2">GitHub 源码仓库</a>
+        <a class="btn" href="https://github.com/GBU-GEC019F/ItemForge">GitHub 源码仓库</a>
         <a class="btn ghost" href="README.md">README（运行说明）</a>
-        <a class="btn ghost" href="docs/frontend-redesign.html">界面设计稿</a>
       </div>
     </div>
   </section>
 
   <footer>
     <span>炼题工坊 ItemForge · G16 closeAI · GBU GEC019F Fall 2026</span>
-    <span>代码 MIT，教材与原题不适用 MIT</span>
+    <span>代码 MIT · 教材与原题不适用 MIT</span>
   </footer>
 </main>
 
