@@ -5,235 +5,528 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>炼题工坊 ItemForge · 使用走查与界面演示</title>
 <style>
+  /* 设计语言沿用 ItemForge 界面：墨色 / 白 / 淡蓝玻璃体系（见 docs/frontend-redesign.html） */
   :root {
     --bg: #f3f5f9;
+    --bg-deep: #edf0f6;
     --paper: #ffffff;
+    --glass: rgba(255, 255, 255, .72);
+    --glass-strong: rgba(255, 255, 255, .9);
     --ink: #171923;
     --ink-2: #333a4c;
-    --muted: #6f7889;
-    --line: rgba(23, 30, 60, .1);
+    --muted: #7b8497;
+    --muted-2: #a4abbf;
+    --line: rgba(23, 30, 60, .08);
+    --line-2: rgba(23, 30, 60, .14);
     --blue: #4d6bfe;
     --blue-deep: #3c57ea;
+    --blue-ink: #2b46d4;
     --blue-soft: rgba(77, 107, 254, .08);
+    --blue-soft-2: rgba(77, 107, 254, .15);
+    --blue-line: rgba(77, 107, 254, .32);
     --ok: #0eaa76;
+    --ok-ink: #0b8f64;
     --ok-soft: rgba(14, 170, 118, .1);
-    --warn: #b26a1d;
-    --warn-soft: rgba(208, 135, 54, .12);
+    --ok-line: rgba(14, 170, 118, .3);
+    --warn: #d08736;
+    --warn-ink: #a4621d;
+    --warn-soft: rgba(208, 135, 54, .1);
+    --warn-line: rgba(208, 135, 54, .32);
+    --err: #e5484d;
+    --err-ink: #d93a40;
+    --err-soft: rgba(229, 72, 77, .09);
+    --err-line: rgba(229, 72, 77, .3);
+    --r-sm: 10px;
+    --r: 13px;
+    --r-lg: 17px;
+    --r-xl: 22px;
+    --r-pill: 999px;
+    --shadow-xs: 0 1px 2px rgba(16, 24, 60, .05);
+    --shadow-sm: 0 1px 2px rgba(16, 24, 60, .04), 0 5px 16px rgba(52, 68, 140, .07);
+    --shadow-md: 0 2px 5px rgba(16, 24, 60, .05), 0 16px 38px rgba(52, 68, 140, .13);
+    --glow: 0 6px 20px rgba(77, 107, 254, .3);
+    --ease: cubic-bezier(.16, 1, .3, 1);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
+    min-height: 100vh;
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-    line-height: 1.7;
-    font-size: 16px;
+    font-family: Inter, -apple-system, 'SF Pro Text', 'Segoe UI', 'PingFang SC',
+      'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  a { color: var(--blue-deep); text-decoration: none; }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(52% 44% at 12% -6%, rgba(77, 107, 254, .09), transparent 62%),
+      radial-gradient(46% 40% at 96% 12%, rgba(122, 140, 255, .07), transparent 60%),
+      radial-gradient(60% 46% at 50% 118%, rgba(77, 107, 254, .06), transparent 64%),
+      linear-gradient(180deg, #f5f7fb, var(--bg) 46%);
+  }
+  ::selection { background: rgba(77, 107, 254, .22); }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(90, 104, 140, .26);
+    border-radius: var(--r-pill);
+    border: 2.5px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(90, 104, 140, .44); background-clip: padding-box; border: 2.5px solid transparent; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  a { color: var(--blue-ink); text-decoration: none; }
   a:hover { text-decoration: underline; }
   code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  code { background: rgba(23,30,60,.06); padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+  code {
+    background: rgba(90, 104, 140, .09);
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    font-size: .9em;
+    color: var(--ink-2);
+  }
   pre {
-    background: #141a2b;
+    background: linear-gradient(180deg, #182036, #141a2b);
     color: #e7ebf5;
     padding: 16px 18px;
-    border-radius: 12px;
+    border-radius: var(--r-lg);
     overflow-x: auto;
-    font-size: 13.5px;
-    line-height: 1.65;
+    font-size: 13px;
+    line-height: 1.7;
     margin: 12px 0;
+    border: 1px solid rgba(255, 255, 255, .06);
+    box-shadow: var(--shadow-sm);
   }
-  pre code { background: none; padding: 0; font-size: inherit; }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
 
-  .nav {
-    position: sticky; top: 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 12px 28px;
-    background: rgba(243, 245, 249, .86);
-    backdrop-filter: blur(10px);
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ───────── 顶栏（浮动玻璃胶囊） ───────── */
+  .app-topnav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 30px;
+    background: rgba(255, 255, 255, .74);
     border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 6px 26px rgba(30, 42, 100, .05);
   }
-  .nav .brand { font-weight: 700; letter-spacing: .02em; }
-  .nav .brand span { color: var(--blue-deep); }
-  .nav .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
-  .nav .links a { color: var(--ink-2); }
+  .brand { display: flex; align-items: center; gap: 10px; flex: none; text-decoration: none; }
+  .brand:hover { text-decoration: none; }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #5f7cff, var(--blue) 52%, #4059f2);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 760;
+    box-shadow: 0 2px 6px rgba(77, 107, 254, .28), 0 8px 20px rgba(77, 107, 254, .18),
+      inset 0 1px 0 rgba(255, 255, 255, .35);
+  }
+  .brand-name { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+  .brand-name strong { font-size: 17px; font-weight: 760; color: var(--ink); letter-spacing: -.3px; line-height: 1.2; }
+  .brand-name span { font-size: 11px; font-weight: 600; color: var(--blue-ink); }
 
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px 80px; }
+  .topnav-items {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 auto;
+    padding: 3px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .5);
+    border-radius: var(--r-pill);
+  }
+  .topnav-item {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 6px 13px;
+    border-radius: var(--r-pill);
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background var(--speed, .18s) ease, color .18s ease;
+  }
+  .topnav-item:hover { background: var(--blue-soft); color: var(--blue-ink); text-decoration: none; }
+  .topnav-item.active {
+    color: var(--blue-ink);
+    background: linear-gradient(135deg, rgba(77, 107, 254, .14), rgba(77, 107, 254, .07));
+    border-color: var(--blue-line);
+    font-weight: 620;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 2px 8px rgba(77, 107, 254, .12);
+  }
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, .55);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .status-chip .tiny-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(14, 170, 118, .14); }
 
-  .hero { padding: 56px 0 28px; }
-  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 28px 90px; }
+
+  /* ───────── 首屏 ───────── */
+  .hero { padding: 54px 0 22px; animation: fade-up .5s var(--ease) backwards; }
+  .eyebrow { font-size: 10.5px; font-weight: 700; color: var(--blue); letter-spacing: 2px; text-transform: uppercase; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 18px; }
   .badge {
-    font-size: 12.5px; padding: 3px 10px; border-radius: 999px;
-    background: var(--paper); border: 1px solid var(--line); color: var(--ink-2);
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 600;
+    padding: 4px 11px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, .72);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    backdrop-filter: blur(10px);
   }
-  .badge.blue { background: var(--blue-soft); border-color: rgba(77,107,254,.25); color: var(--blue-deep); }
-  .badge.ok { background: var(--ok-soft); border-color: rgba(14,170,118,.25); color: #0b7d59; }
-  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; }
-  .lede { font-size: 18px; color: var(--ink-2); margin: 0 0 22px; max-width: 760px; }
-
+  .badge.blue { background: var(--blue-soft); border-color: var(--blue-line); color: var(--blue-ink); }
+  .badge.ok { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok-ink); }
+  h1 {
+    font-size: clamp(34px, 5.4vw, 50px);
+    font-weight: 760;
+    line-height: 1.2;
+    letter-spacing: -1.4px;
+    margin: 0 0 14px;
+    background: linear-gradient(115deg, var(--ink) 30%, var(--blue-ink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  h1 .dot { color: var(--blue); -webkit-text-fill-color: var(--blue); }
+  .lede { font-size: 17px; color: var(--ink-2); margin: 0 0 20px; max-width: 760px; line-height: 1.8; }
+  .flow { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 0 0 20px; }
+  .flow .step-chip {
+    background: rgba(255, 255, 255, .72);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    border-radius: var(--r-pill);
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-xs);
+  }
+  .flow .step-chip.hl { background: var(--blue-soft); border-color: var(--blue-line); color: var(--blue-ink); }
+  .flow .arrow { color: var(--muted-2); font-size: 12px; }
   .callout {
-    background: var(--warn-soft);
-    border: 1px solid rgba(208, 135, 54, .3);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 14.5px;
-    color: #6f4a17;
-    margin: 18px 0 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, .68);
+    border: 1px solid var(--warn-line);
+    border-left: 3px solid var(--warn);
+    border-radius: var(--r-lg);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-xs);
   }
-  .callout b { color: #5a3a0f; }
+  .callout b { color: var(--warn-ink); }
+
+  /* ───────── 通用块 ───────── */
+  section { margin-top: 46px; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .sec-head .step-count, .pill-meta {
+    flex: none;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, .55);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  h2 {
+    font-size: 26px;
+    font-weight: 740;
+    line-height: 1.35;
+    letter-spacing: -.6px;
+    margin: 6px 0 0;
+    color: var(--ink);
+  }
+  h2 .dot { color: var(--blue); }
+  h3 { font-size: 15.5px; font-weight: 700; margin: 0 0 6px; letter-spacing: -.2px; }
+  p { margin: 8px 0; color: var(--ink-2); }
+  .muted { color: var(--muted); font-size: 13px; }
 
   .card {
-    background: var(--paper);
+    background: var(--glass);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px 24px;
-    margin: 16px 0;
-    box-shadow: 0 1px 2px rgba(23,30,60,.04);
+    border-radius: var(--r-xl);
+    padding: 20px 22px;
+    margin: 14px 0;
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, .8);
   }
-  h2 { font-size: 24px; margin: 44px 0 12px; letter-spacing: -.01em; }
-  h3 { font-size: 17px; margin: 0 0 6px; }
-  p { margin: 8px 0; color: var(--ink-2); }
-  .muted { color: var(--muted); font-size: 14px; }
 
-  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 4px; }
-  .flow .step {
-    background: var(--blue-soft);
-    border: 1px solid rgba(77,107,254,.22);
-    color: var(--blue-deep);
-    border-radius: 9px;
-    padding: 6px 11px;
-    font-size: 14px;
-    font-weight: 600;
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .tile {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    padding: 18px 20px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255, 255, 255, .8);
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
   }
-  .flow .arrow { color: var(--muted); font-size: 13px; }
+  .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  .tile .tile-no {
+    display: inline-grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 8px;
+    background: var(--blue-soft); border: 1px solid var(--blue-line);
+    color: var(--blue-ink); font-size: 12px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tile p { font-size: 13.5px; margin: 6px 0 0; line-height: 1.75; }
 
-  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 6px; }
-  .tile { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-  .tile p { font-size: 14.5px; margin: 6px 0 0; }
+  /* ───────── 为什么不能在线 ───────── */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+  .panel {
+    border-radius: var(--r-xl);
+    padding: 18px 20px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255, 255, 255, .8);
+  }
+  .panel.good { border-color: var(--blue-line); background: linear-gradient(160deg, rgba(77, 107, 254, .09), rgba(255, 255, 255, .72) 60%); }
+  .panel.bad { border-color: var(--err-line); background: linear-gradient(160deg, rgba(229, 72, 77, .07), rgba(255, 255, 255, .72) 60%); }
+  .panel h3 { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
+  .panel .mark {
+    display: inline-grid; place-items: center; width: 22px; height: 22px;
+    border-radius: 7px; font-size: 12px; font-weight: 800;
+  }
+  .panel.good .mark { background: var(--ok-soft); color: var(--ok-ink); border: 1px solid var(--ok-line); }
+  .panel.bad .mark { background: var(--err-soft); color: var(--err-ink); border: 1px solid var(--err-line); }
+  .panel ul { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--ink-2); }
+  .panel li { position: relative; padding-left: 18px; margin: 7px 0; line-height: 1.7; }
+  .panel li::before {
+    content: ''; position: absolute; left: 3px; top: 9px;
+    width: 5px; height: 5px; border-radius: 50%;
+  }
+  .panel.good li::before { background: var(--ok); }
+  .panel.bad li::before { background: var(--err); }
+  .panel.bad code { background: rgba(229, 72, 77, .08); color: var(--err-ink); }
 
-  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  /* ───────── 走查步骤 ───────── */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: s; }
   .steps > li {
     position: relative;
-    background: var(--paper);
+    background: var(--glass);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 20px 22px 20px 68px;
+    border-radius: var(--r-xl);
+    padding: 22px 24px 22px 78px;
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, .8);
   }
   .steps > li::before {
     counter-increment: s;
     content: counter(s);
-    position: absolute; left: 20px; top: 20px;
-    width: 32px; height: 32px; border-radius: 50%;
-    background: var(--blue); color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 15px;
+    position: absolute; left: 24px; top: 22px;
+    width: 36px; height: 36px; border-radius: 11px;
+    background: linear-gradient(135deg, #5f7cff, var(--blue) 52%, #4059f2);
+    color: #fff; font-weight: 760; font-size: 15px;
+    display: grid; place-items: center;
+    box-shadow: 0 2px 6px rgba(77, 107, 254, .28), 0 8px 20px rgba(77, 107, 254, .18),
+      inset 0 1px 0 rgba(255, 255, 255, .35);
   }
-  .steps h3 { font-size: 17px; }
-  .steps p, .steps li p { font-size: 15px; }
-  .steps ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; }
-  .steps ul li { margin: 4px 0; }
-  .tag { display: inline-block; font-size: 12.5px; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
-  .tag.ok { background: var(--ok-soft); color: #0b7d59; }
-  .tag.warn { background: var(--warn-soft); color: #8a5316; }
-  .tag.blue { background: var(--blue-soft); color: var(--blue-deep); }
-
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 8px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--ink); background: rgba(23,30,60,.03); }
-  td { color: var(--ink-2); }
-
-  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-  .btn {
-    display: inline-block; padding: 8px 14px; border-radius: 10px;
-    border: 1px solid rgba(77,107,254,.3); background: var(--blue-soft);
-    color: var(--blue-deep); font-weight: 600; font-size: 14px;
+  .steps h3 { font-size: 17px; font-weight: 720; margin-bottom: 8px; letter-spacing: -.3px; }
+  .steps p { font-size: 14px; }
+  .steps ul { margin: 6px 0 0; padding-left: 0; list-style: none; color: var(--ink-2); font-size: 14px; }
+  .steps ul li { position: relative; padding-left: 16px; margin: 6px 0; line-height: 1.75; }
+  .steps ul li::before {
+    content: ''; position: absolute; left: 3px; top: 9px;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--blue); opacity: .7;
   }
-  .btn.ghost { background: transparent; border-color: var(--line); color: var(--ink-2); }
+  .tag {
+    display: inline-flex; align-items: center;
+    font-size: 11.5px; font-weight: 600;
+    padding: 1px 9px; border-radius: var(--r-pill);
+    margin-right: 3px; border: 1px solid transparent;
+  }
+  .tag.ok { background: var(--ok-soft); color: var(--ok-ink); border-color: var(--ok-line); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn-ink); border-color: var(--warn-line); }
+  .tag.blue { background: var(--blue-soft); color: var(--blue-ink); border-color: var(--blue-line); }
 
-  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-  .panel { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--paper); }
-  .panel h3 { display: flex; align-items: center; gap: 8px; }
-  .panel ul { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; color: var(--ink-2); }
-  .panel li { margin: 4px 0; }
-  .panel.bad { border-color: rgba(229, 72, 77, .28); background: rgba(229, 72, 77, .04); }
-  .panel.good { border-color: rgba(77, 107, 254, .25); background: var(--blue-soft); }
-  .x { color: #d93a40; font-weight: 700; }
-  .check { color: #0b7d59; font-weight: 700; }
-  .shot { margin: 14px 0 4px; }
+  .demo-box {
+    background: rgba(255, 255, 255, .8);
+    border: 1px dashed var(--blue-line);
+    border-radius: var(--r-lg);
+    padding: 12px 16px;
+    margin: 12px 0 4px;
+    font-size: 13.5px;
+  }
+  .demo-box > b { color: var(--blue-ink); font-size: 12px; letter-spacing: .04em; }
+  .demo-box table { margin-top: 6px; font-size: 13px; }
+  .demo-box th { width: 148px; white-space: nowrap; }
+  .demo-box th, .demo-box td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .demo-box tr:last-child th, .demo-box tr:last-child td { border-bottom: none; }
+
+  .shot { margin: 16px 0 2px; }
   .shot img {
     display: block; width: 100%; height: auto;
-    border-radius: 12px; border: 1px solid var(--line);
-    box-shadow: 0 6px 20px rgba(23, 30, 60, .06);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line-2);
+    box-shadow: var(--shadow-md);
+    background: #fff;
   }
-  .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
-  .demo-box {
-    background: #fff; border: 1px dashed rgba(77, 107, 254, .4);
-    border-radius: 12px; padding: 10px 14px; margin-top: 10px; font-size: 14px;
+  .shot figcaption {
+    font-size: 12.5px; color: var(--muted); margin-top: 9px;
+    padding-left: 12px; border-left: 2px solid var(--blue-line); line-height: 1.7;
   }
-  .demo-box table { margin-top: 4px; font-size: 13.5px; }
-  .demo-box th, .demo-box td { padding: 5px 8px; }
-  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+
+  /* ───────── 表格 ───────── */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink); background: rgba(90, 104, 140, .055); font-weight: 600; }
+  td { color: var(--ink-2); }
+  tr:last-child td, tr:last-child th { border-bottom: none; }
+  #license td:first-child, #license th:first-child { white-space: nowrap; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 16px; border-radius: var(--r-pill);
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, #5f7cff, var(--blue) 52%, #4059f2);
+    color: #fff; font-weight: 600; font-size: 13px;
+    box-shadow: 0 2px 6px rgba(77, 107, 254, .28), 0 10px 26px rgba(77, 107, 254, .18);
+    transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(77, 107, 254, .3), 0 14px 32px rgba(77, 107, 254, .22); }
+  .btn.ghost {
+    background: var(--blue-soft);
+    border-color: var(--blue-line);
+    color: var(--blue-ink);
+    box-shadow: none;
+  }
+  .btn.ghost:hover { background: var(--blue-soft-2); box-shadow: none; }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 860px) {
+    .app-topnav { padding: 10px 16px; gap: 10px; flex-wrap: wrap; }
+    .topnav-items { order: 3; width: 100%; margin: 0; overflow-x: auto; justify-content: flex-start; }
+    .status-chip { margin-left: auto; }
+  }
   @media (max-width: 640px) {
-    .nav { padding: 10px 16px; }
-    .nav .links { gap: 12px; font-size: 13px; }
-    .wrap { padding: 0 16px 60px; }
+    .wrap { padding: 0 16px 64px; }
+    .why-grid { grid-template-columns: 1fr; }
     .steps > li { padding: 18px 16px 18px 16px; }
     .steps > li::before { position: static; margin-bottom: 10px; }
-    .why-grid { grid-template-columns: 1fr; }
+    h2 { font-size: 22px; }
+    .brand-name span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <div class="brand">炼题工坊 <span>ItemForge</span></div>
-  <div class="links">
-    <a href="#what">项目</a>
-    <a href="#why">为什么不能在线</a>
-    <a href="#walkthrough">使用走查</a>
-    <a href="#run">本地运行</a>
-    <a href="#license">许可</a>
-    <a href="https://github.com/GBU-GEC019F/ItemForge" id="repo-link">源码</a>
+<nav class="app-topnav">
+  <a class="brand" href="#top" aria-label="回到顶部">
+    <span class="brand-mark">题</span>
+    <span class="brand-name"><strong>炼题工坊</strong><span>ItemForge</span></span>
+  </a>
+  <div class="topnav-items">
+    <a class="topnav-item" href="#what">项目</a>
+    <a class="topnav-item" href="#why">为什么不能在线</a>
+    <a class="topnav-item" href="#walkthrough">使用走查</a>
+    <a class="topnav-item" href="#run">本地运行</a>
+    <a class="topnav-item" href="#license">许可</a>
   </div>
+  <span class="status-chip"><span class="tiny-dot"></span>代码 MIT · 文档站</span>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="top">
   <header class="hero">
+    <div class="eyebrow">G16 closeAI · GBU GEC019F · Fall 2026</div>
     <div class="badges">
-      <span class="badge blue">G16 closeAI</span>
-      <span class="badge">GBU GEC019F · Fall 2026</span>
-      <span class="badge">课程期末项目</span>
+      <span class="badge blue">课程期末项目</span>
+      <span class="badge">项目主页 &amp; 使用走查</span>
       <span class="badge ok">代码 MIT</span>
     </div>
-    <h1>炼题工坊 ItemForge</h1>
+    <h1>炼题工坊 ItemForge<span class="dot">。</span></h1>
     <p class="lede">给一份人工填写的出题要求，生成一道高中数学题；让多个模型只看题面独立盲做；评审再独立解一遍、把答案代回条件，最后给出判定和证据。</p>
     <div class="flow" aria-label="流程">
-      <span class="step">出题要求</span><span class="arrow">→</span>
-      <span class="step">约束</span><span class="arrow">→</span>
-      <span class="step">出题</span><span class="arrow">→</span>
-      <span class="step">盲解</span><span class="arrow">→</span>
-      <span class="step">独立评审与回代</span><span class="arrow">→</span>
-      <span class="step">题目 · 判定 · 日志</span>
+      <span class="step-chip hl">出题要求</span><span class="arrow">→</span>
+      <span class="step-chip">约束</span><span class="arrow">→</span>
+      <span class="step-chip">出题</span><span class="arrow">→</span>
+      <span class="step-chip">盲解</span><span class="arrow">→</span>
+      <span class="step-chip">独立评审与回代</span><span class="arrow">→</span>
+      <span class="step-chip">题目 · 判定 · 日志</span>
     </div>
     <div class="callout">
-      <b>本页是 GitHub Pages 上的项目主页与使用走查，不是在线 demo。</b>
-      ItemForge 需要 Python 后端（FastAPI）连接你自备的 OpenAI 兼容端点和 API Key，无法静态构建成纯前端应用；完整操作请在本机启动服务后按下面的走查进行。
+      <div><b>本页是 GitHub Pages 上的项目主页与使用走查，不是在线 demo。</b><br>ItemForge 需要 Python 后端（FastAPI）连接你自备的 OpenAI 兼容端点和 API Key，无法静态构建成纯前端应用；完整操作请在本机启动服务后按下面的走查进行。</div>
     </div>
   </header>
 
   <section id="what">
-    <h2>它解决什么问题</h2>
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">What it does</div>
+        <h2>它解决什么问题<span class="dot">。</span></h2>
+      </div>
+      <span class="step-count">出题 → 盲解 → 评审</span>
+    </div>
     <div class="grid3">
       <div class="tile">
+        <span class="tile-no">01</span>
         <h3>按规格命题</h3>
         <p>人工填写知识点、题型分值、难度类型、陷阱设计等出题要求，系统整理成约束，再让模型写成完整题目与规范解答。</p>
       </div>
       <div class="tile">
+        <span class="tile-no">02</span>
         <h3>多模型盲做</h3>
         <p>2–4 个「模型 + 推理档位」组合只看题面独立作答，记录首反应、解题路径、消耗与被截断情况，不泄露参考答案。</p>
       </div>
       <div class="tile">
+        <span class="tile-no">03</span>
         <h3>独立评审与回代</h3>
         <p>评审模型独立解一遍，再把盲做错答代回题目条件，指出违反哪条条件，给出八分类判定与证据；坏题自动重出最多 3 轮。</p>
       </div>
@@ -241,11 +534,16 @@
   </section>
 
   <section id="why">
-    <h2>为什么不能在 GitHub Pages 上直接在线使用</h2>
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Why not online</div>
+        <h2>为什么不能在 GitHub Pages 上直接在线使用<span class="dot">。</span></h2>
+      </div>
+    </div>
     <p>GitHub Pages 是一个<b>纯静态文件托管服务</b>：它只把仓库里的 HTML、CSS、JS、图片原样发给浏览器，不会运行 Python，也不能替你保存文件或调用模型 API。而 ItemForge 的核心全在 Python 后端里，所以这个页面只能当项目主页和走查，不能当在线 demo。</p>
     <div class="why-grid">
       <div class="panel good">
-        <h3><span class="check">✓</span>Pages 能做的</h3>
+        <h3><span class="mark">✓</span>Pages 能做的</h3>
         <ul>
           <li>托管本页这个静态项目主页与使用走查</li>
           <li>展示界面截图、流程图、许可与团队信息</li>
@@ -253,7 +551,7 @@
         </ul>
       </div>
       <div class="panel bad">
-        <h3><span class="x">✗</span>Pages 做不到的</h3>
+        <h3><span class="mark">✗</span>Pages 做不到的</h3>
         <ul>
           <li>运行 <code>web/app.py</code>（FastAPI 后端）和 <code>modules/</code> 里的出题 / 盲解 / 评审流水线</li>
           <li>响应 <code>/connection/check</code>、<code>/run</code>、<code>/status/&lt;id&gt;</code>、<code>/export/&lt;id&gt;</code> 等接口——在这个页面上点「开始使用」或「提交」只会得到 404 或 <code>Failed to fetch</code></li>
@@ -266,6 +564,7 @@
       <h3>实际的工作方式</h3>
       <p>把仓库克隆到本机 → 建虚拟环境、安装 <code>requirements.txt</code> → 运行 <code>web/app.py</code> 启动 FastAPI 后端 → 浏览器打开 <code>http://127.0.0.1:8000/</code>。这时页面和接口在同一个进程里，你在连接配置页填<b>你自己的</b> OpenAI 兼容端点 URL 和 API Key（只保存在浏览器 localStorage，不落盘、不进仓库），才能走完「出题 → 盲解 → 评审 → 判定 → 导出」。下面的走查就是按这个本地运行流程写的。</p>
       <div class="links">
+        <a class="btn" href="https://github.com/GBU-GEC019F/ItemForge" id="repo-link-why">GitHub 源码仓库</a>
         <a class="btn ghost" href="README.md">README（本地运行命令）</a>
         <a class="btn ghost" href="#run">跳到本地运行与离线验证</a>
       </div>
@@ -273,8 +572,15 @@
   </section>
 
   <section id="walkthrough">
-    <h2>使用走查（从启动到导出）</h2>
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Walkthrough</div>
+        <h2>使用走查 · 从启动到导出<span class="dot">。</span></h2>
+      </div>
+      <span class="step-count">6 步 · 附界面截图</span>
+    </div>
     <p>以下步骤对应运行 <code>python web\app.py</code> 后在浏览器打开 <code>http://127.0.0.1:8000/</code> 的流程。配图取自仓库自带设计原型页 <a href="docs/frontend-redesign.html">docs/frontend-redesign.html</a> 的渲染结果：知识点、公式读自本仓库真实的 <code>data/knowledge.json</code> / <code>data/formulas.json</code>，模型列表与判定结果使用了<b>演示用模拟数据</b>（不是真实模型输出）；本机实际界面以启动后的 <code>web/index.html</code> 为准。</p>
+
     <ol class="steps">
 
       <li>
@@ -369,18 +675,31 @@
   </section>
 
   <section id="run">
-    <h2>本地运行与离线验证</h2>
-    <p>需要 Python 3.12+。除 Web 路线外，也可以用命令行直接跑一份规格，或做不调用模型的离线测试。</p>
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Run locally</div>
+        <h2>本地运行与离线验证<span class="dot">。</span></h2>
+      </div>
+    </div>
+    <div class="card">
+      <p>需要 Python 3.12+。除 Web 路线外，也可以用命令行直接跑一份规格，或做不调用模型的离线测试。</p>
 <pre><code># 单道规格一次跑完（生成 → 盲解 → 评审）
 .\.venv\Scripts\python.exe run.py --spec spec\S-001.json --step all
 
 # 离线测试：不调用模型、不需要 API Key
 .\.venv\Scripts\python.exe -m unittest discover -s tests</code></pre>
-    <p>示例与人工基线材料见 <a href="examples/README.md">examples/</a>；接口、不变式与判定规则见 <a href="AGENTS.md">AGENTS.md</a> 和 <a href="docs/architecture.md">docs/architecture.md</a>。</p>
+      <p>示例与人工基线材料见 <a href="examples/README.md">examples/</a>；接口、不变式与判定规则见 <a href="AGENTS.md">AGENTS.md</a> 和 <a href="docs/architecture.md">docs/architecture.md</a>。</p>
+    </div>
   </section>
 
   <section id="license">
-    <h2>许可与第三方声明</h2>
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">License</div>
+        <h2>许可与第三方声明<span class="dot">。</span></h2>
+      </div>
+      <span class="step-count">代码 MIT</span>
+    </div>
     <div class="card">
       <table>
         <thead><tr><th>范围</th><th>内容</th><th>许可 / 说明</th></tr></thead>
@@ -412,7 +731,13 @@
   </section>
 
   <section id="team">
-    <h2>团队与分工</h2>
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Team</div>
+        <h2>团队与分工<span class="dot">。</span></h2>
+      </div>
+      <span class="step-count">G16 closeAI</span>
+    </div>
     <div class="card">
       <p>课程：Building Agentic AI Products with Vibe Coding（GBU GEC019F，Fall 2026）。项目组：<b>G16 closeAI</b>。个人开发仓库为 <code>berhbro/ItemForge</code>，本仓库是经小组确认后公开的发布版。</p>
       <p>组内五人分工：A 规格与前端界面 · B 调度、模型调用与公共层 · C 约束与出题（含数据底） · D 盲解与评审 · E 文档、示例与验证。详细任务卡与 AI 使用披露见 <a href="docs/五人分工与AI提示词.md">docs/五人分工与AI提示词.md</a>、<a href="examples/baseline.md">examples/baseline.md</a>。</p>
@@ -425,7 +750,8 @@
   </section>
 
   <footer>
-    炼题工坊 ItemForge · G16 closeAI · GBU GEC019F Fall 2026 · 代码 MIT，教材与原题不适用 MIT。
+    <span>炼题工坊 ItemForge · G16 closeAI · GBU GEC019F Fall 2026</span>
+    <span>代码 MIT，教材与原题不适用 MIT</span>
   </footer>
 </main>
 
