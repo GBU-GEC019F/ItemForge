@@ -4,11 +4,12 @@
 
 流程：**出题要求 → 约束 → 出题 → 盲解 → 独立评审与回代 → 题目、判定、日志**。
 
-- 使用走查（GitHub Pages）：https://gbu-gec019f.github.io/ItemForge/
+- 在线演示（GitHub Pages，模拟界面，无需安装）：https://gbu-gec019f.github.io/ItemForge/demo/
+- 项目主页与使用走查（GitHub Pages）：https://gbu-gec019f.github.io/ItemForge/
 - 项目团队：GBU GEC019F Fall 2026 · G16 **closeAI**（个人仓库 `berhbro/ItemForge` 为开发仓库，本仓库为公开发布版）
 - 许可：代码与团队原创文档为 **MIT**，详见 [LICENSE](LICENSE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
-> **公开版说明**：本项目需要 Python 后端和用户自备的 OpenAI 兼容端点 / API Key，GitHub Pages 只托管使用走查页，不能在线运行模型流程。教材原件（PDF / 转换 Markdown / 插图）与高考真题解析属于第三方版权内容，**不在本仓库分发，也不适用 MIT 许可**；运行时读不到这些素材会自动退化为空参考，出题流程照常进行。
+> **公开版说明**：本项目需要 Python 后端和用户自备的 OpenAI 兼容端点 / API Key。GitHub Pages 托管的是项目主页与**模拟界面演示**（`demo/`，页面内 mock 后端、预置演示数据，不联网也不调用模型），不能在线运行真实模型流程。教材原件（PDF / 转换 Markdown / 插图）与高考真题解析属于第三方版权内容，**不在本仓库分发，也不适用 MIT 许可**；运行时读不到这些素材会自动退化为空参考，出题流程照常进行。
 
 ## 快速开始
 

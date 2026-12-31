@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>炼题工坊 ItemForge · 使用走查与界面演示</title>
+<title>炼题工坊 ItemForge · 在线演示与使用走查</title>
 <style>
   /* 设计语言取自实际运行界面 web/index.html：
      色系：暖纸 #F2EFE8 · 雾白 #F2F3F7 · 薄荷 #ECF5F3 · 青柠 #ECF1D4 · 石色 #EBE8E2 · 墨绿黑 #1E211C
@@ -452,6 +452,22 @@
     letter-spacing: .04em;
   }
 
+  /* ───────── 在线演示入口 ───────── */
+  .demo-cta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    margin-top: 18px;
+  }
+  .demo-cta .btn.big {
+    padding: 11px 22px;
+    font-size: 14px;
+    box-shadow: 3px 3px 0 rgba(30, 33, 28, .22);
+  }
+  .demo-cta .hint { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+  .panel.note { background: linear-gradient(160deg, var(--warn-soft), var(--card) 65%); border-color: var(--warn-line); }
+  .panel.note .mark { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); }
+  .panel.note li::before { background: var(--warn); }
+
   @media (max-width: 900px) {
     .app-topnav { padding: 8px 14px; }
     .topnav-inner { flex-wrap: wrap; gap: 8px 12px; }
@@ -481,13 +497,13 @@
     </a>
     <nav class="topnav-items" aria-label="页面导航">
       <a class="topnav-item" href="#what"><span>项目</span></a>
-      <a class="topnav-item" href="#why"><span>为什么不能在线</span></a>
+      <a class="topnav-item" href="#demo"><span>在线演示</span></a>
       <a class="topnav-item" href="#walkthrough"><span>使用走查</span></a>
       <a class="topnav-item" href="#run"><span>本地运行</span></a>
       <a class="topnav-item" href="#license"><span>许可</span></a>
     </nav>
     <div class="topnav-right">
-      <span class="status-chip"><span class="tiny-dot"></span>代码 MIT · 文档站</span>
+      <span class="status-chip"><span class="tiny-dot"></span>在线演示 · 模拟界面</span>
     </div>
   </div>
 </header>
@@ -499,7 +515,7 @@
     <p class="lede">给一份人工填写的出题要求，生成一道高中数学题；让多个模型只看题面独立盲做；评审再独立解一遍、把答案代回条件，最后给出判定和证据。</p>
     <div class="tags">
       <span class="tag lime">课程期末项目</span>
-      <span class="tag">项目主页 &amp; 使用走查</span>
+      <span class="tag">项目主页 &amp; 在线演示</span>
       <span class="tag ok">代码 MIT</span>
     </div>
     <div class="flow" aria-label="流程">
@@ -510,8 +526,10 @@
       <span class="step-chip">独立评审与回代</span><span class="arrow">→</span>
       <span class="step-chip">题目 · 判定 · 日志</span>
     </div>
-    <div class="callout">
-      <div><b>本页是 GitHub Pages 上的项目主页与使用走查，不是在线 demo。</b><br>ItemForge 需要 Python 后端（FastAPI）连接你自备的 OpenAI 兼容端点和 API Key，无法静态构建成纯前端应用；完整操作请在本机启动服务后按下面的走查进行。</div>
+    <div class="demo-cta">
+      <a class="btn big" href="demo/">▶ 打开在线演示（模拟界面）</a>
+      <a class="btn ghost" href="#demo">看看演示里能体验什么</a>
+      <span class="hint">免安装、免 API Key：真实工作台界面 + 预置演示数据，可完整点完「出题要求 → 模型阵容 → 运行判定 → 导出 HTML」。</span>
     </div>
   </div>
 
@@ -539,39 +557,42 @@
     </div>
   </section>
 
-  <section id="why">
+  <section id="demo">
     <div class="page-heading-row">
       <div>
-        <div class="eyebrow">WHY NOT ONLINE</div>
-        <h2>为什么不能在 GitHub Pages 上直接在线使用<span class="dot">。</span></h2>
+        <div class="eyebrow">LIVE DEMO</div>
+        <h2>在线演示 · 可直接点开体验的模拟界面<span class="dot">。</span></h2>
       </div>
+      <span class="step-count">无需安装 · 无需 API Key</span>
     </div>
-    <p>GitHub Pages 是一个<b>纯静态文件托管服务</b>：它只把仓库里的 HTML、CSS、JS、图片原样发给浏览器，不会运行 Python，也不能替你保存文件或调用模型 API。而 ItemForge 的核心全在 Python 后端里，所以这个页面只能当项目主页和走查，不能当在线 demo。</p>
+    <p>演示页就是真实工作台 <code>web/index.html</code> 的界面，背后换成了页面内的静态模拟后端 <code>demo/mock-api.js</code>：不需要跑 Python，也不用填 Key，打开就能把「出题要求 → 模型阵容 → 运行判定 → 导出 HTML」完整点一遍。表单已经预填好一道示例，直接点「下一步」→「开始出题并复核」即可看到判定与导出，也可以随意修改表单体验校验。</p>
     <div class="why-grid">
       <div class="panel good">
-        <div class="group-head"><span class="mark">✓</span><h3>Pages 能做的</h3></div>
+        <div class="group-head"><span class="mark">✓</span><h3>演示里能实际体验的</h3></div>
         <ul>
-          <li>托管本页这个静态项目主页与使用走查</li>
-          <li>展示界面截图、流程图、许可与团队信息</li>
-          <li>链接到源码仓库和 README，供人克隆下来本地运行</li>
+          <li>第 ① 步「出题要求」：知识点多选（最多 5 个，选满灰锁）、题型分值、难度类型、陷阱三问与解题路径，右侧出题简报与三项检查实时联动；诱饵写「计算量大」这类词还会给出轻提示</li>
+          <li>第 ② 步「模型阵容」：出题 / 盲做池 / 评审三个角色，硬规则即时校验（盲做 2–4 个、档位不重复、出题≠评审）</li>
+          <li>第 ③ 步「运行与判定」：排队 → 出题 → 盲做 → 评审的进度依次推进，判定结果卡展示 final / usable / falseDemo 角色、错答与条件冲突、陷阱捕获率与局限提示</li>
+          <li>「下载 HTML」：拿到真实导出模板生成的单文件答案卡（KaTeX 公式排版、答案默认隐藏可切换显示）</li>
+          <li>「历史」：查看记录、载入并回填第 1 步、删除记录；里面备了一条 usable（陷阱没抓到人）和一条 falseDemo（条件互相矛盾）结果</li>
         </ul>
       </div>
-      <div class="panel bad">
-        <div class="group-head"><span class="mark">✗</span><h3>Pages 做不到的</h3></div>
+      <div class="panel note">
+        <div class="group-head"><span class="mark">!</span><h3>演示里是模拟的</h3></div>
         <ul>
-          <li>运行 <code>web/app.py</code>（FastAPI 后端）和 <code>modules/</code> 里的出题 / 盲解 / 评审流水线</li>
-          <li>响应 <code>/connection/check</code>、<code>/run</code>、<code>/status/&lt;id&gt;</code>、<code>/export/&lt;id&gt;</code> 等接口——在这个页面上点「开始使用」或「提交」只会得到 404 或 <code>Failed to fetch</code></li>
-          <li>把任务产物写到 <code>out/</code>、把历史记录写进 SQLite（<code>out/itemforge.db</code>）</li>
-          <li>用使用者自备的 API Key 去调用模型端点（把 Key 写进页面静态文件会泄露；浏览器直连端点还会受跨域限制）</li>
+          <li>没有后端进程：所有接口由 <code>demo/mock-api.js</code> 在页面内拦截作答，不联网、不调用任何模型、不产生费用</li>
+          <li>运行结果是预置演示数据（一道集合选择题 + 两条历史样例），不会根据你改动的表单真的重新出题</li>
+          <li>不落盘：历史只存在当前页面里，刷新即还原；连接页只是展示，不需要也没有真实 API Key</li>
+          <li>要真实出题、盲做与评审，请把仓库克隆到本机运行 <code>web/app.py</code> 并填入自己的 OpenAI 兼容端点和 Key（见下方「本地运行」）</li>
         </ul>
       </div>
     </div>
     <div class="card">
-      <div class="group-head"><span class="icon-box">→</span><h3>实际的工作方式</h3><span class="tag">本地运行</span></div>
-      <p>把仓库克隆到本机 → 建虚拟环境、安装 <code>requirements.txt</code> → 运行 <code>web/app.py</code> 启动 FastAPI 后端 → 浏览器打开 <code>http://127.0.0.1:8000/</code>。这时页面和接口在同一个进程里，你在连接配置页填<b>你自己的</b> OpenAI 兼容端点 URL 和 API Key（只保存在浏览器 localStorage，不落盘、不进仓库），才能走完「出题 → 盲解 → 评审 → 判定 → 导出」。下面的走查就是按这个本地运行流程写的。</p>
+      <div class="group-head"><span class="icon-box">→</span><h3>演示与真实运行是同一套前端</h3><span class="tag">同一套界面</span></div>
+      <p>演示版只把接口的去向从本机 <code>web/app.py</code> 换成 <code>demo/mock-api.js</code>；界面、校验、公式渲染、导出模板完全一致。真正上线使用时，后端会真的调用你配置的模型且把产物落盘（<code>out/_tasks/&lt;task_id&gt;/</code> 与 <code>out/itemforge.db</code>）。下面的使用走查与截图对应本地真实运行。</p>
       <div class="links">
-        <a class="btn" href="https://github.com/GBU-GEC019F/ItemForge">GitHub 源码仓库</a>
-        <a class="btn ghost" href="README.md">README（本地运行命令）</a>
+        <a class="btn" href="demo/">打开在线演示</a>
+        <a class="btn ghost" href="https://github.com/GBU-GEC019F/ItemForge">GitHub 源码仓库</a>
         <a class="btn ghost" href="#run">跳到本地运行与离线验证</a>
       </div>
     </div>
@@ -585,7 +606,8 @@
       </div>
       <span class="step-count">6 步 · 附界面截图</span>
     </div>
-    <p>以下步骤对应运行 <code>python web\app.py</code> 后在浏览器打开 <code>http://127.0.0.1:8000/</code> 的真实界面。配图为本机实际启动后截取的界面：连接配置页与第 ①② 步是真实运行画面（知识点 81 条、公式表与默认模型阵容均来自仓库真实数据）；第 ③ 步的题目与判定为<b>演示用模拟数据</b>（截取时未连接真实模型），界面与真实运行完全一致。</p>
+    <p>以下步骤对应本地真实运行：<code>python web\app.py</code> 后在浏览器打开 <code>http://127.0.0.1:8000/</code>。配图为本机实际启动后截取的界面：连接配置页与第 ①② 步是真实运行画面（知识点 81 条、公式表与默认模型阵容均来自仓库真实数据）；第 ③ 步的题目与判定为<b>演示用模拟数据</b>（截取时未连接真实模型），界面与真实运行完全一致。</p>
+    <p><b>想先在网页上点一遍？</b>打开 <a class="link" href="demo/">在线演示（模拟界面）</a>，第 ③–⑥ 步对应的界面都能直接操作（同一套演示数据）；也可以在这里按下面步骤在本机启动真实服务。</p>
 
     <ol class="steps">
 
