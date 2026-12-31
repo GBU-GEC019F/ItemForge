@@ -452,22 +452,6 @@
     letter-spacing: .04em;
   }
 
-  /* ───────── 在线演示入口 ───────── */
-  .demo-cta {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
-    margin-top: 18px;
-  }
-  .demo-cta .btn.big {
-    padding: 11px 22px;
-    font-size: 14px;
-    box-shadow: 3px 3px 0 rgba(30, 33, 28, .22);
-  }
-  .demo-cta .hint { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
-
-  .panel.note { background: linear-gradient(160deg, var(--warn-soft), var(--card) 65%); border-color: var(--warn-line); }
-  .panel.note .mark { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); }
-  .panel.note li::before { background: var(--warn); }
-
   @media (max-width: 900px) {
     .app-topnav { padding: 8px 14px; }
     .topnav-inner { flex-wrap: wrap; gap: 8px 12px; }
@@ -526,11 +510,6 @@
       <span class="step-chip">独立评审与回代</span><span class="arrow">→</span>
       <span class="step-chip">题目 · 判定 · 日志</span>
     </div>
-    <div class="demo-cta">
-      <a class="btn big" href="demo/">▶ 打开在线演示（模拟界面）</a>
-      <a class="btn ghost" href="#demo">看看演示里能体验什么</a>
-      <span class="hint">免安装、免 API Key：真实工作台界面 + 预置演示数据，可完整点完「出题要求 → 模型阵容 → 运行判定 → 导出 HTML」。</span>
-    </div>
   </div>
 
   <section id="what">
@@ -561,40 +540,13 @@
     <div class="page-heading-row">
       <div>
         <div class="eyebrow">LIVE DEMO</div>
-        <h2>在线演示 · 可直接点开体验的模拟界面<span class="dot">。</span></h2>
+        <h2>在线演示<span class="dot">。</span></h2>
       </div>
       <span class="step-count">无需安装 · 无需 API Key</span>
     </div>
-    <p>演示页就是真实工作台 <code>web/index.html</code> 的界面，背后换成了页面内的静态模拟后端 <code>demo/mock-api.js</code>：不需要跑 Python，也不用填 Key，打开就能把「出题要求 → 模型阵容 → 运行判定 → 导出 HTML」完整点一遍。表单已经预填好一道示例，直接点「下一步」→「开始出题并复核」即可看到判定与导出，也可以随意修改表单体验校验。</p>
-    <div class="why-grid">
-      <div class="panel good">
-        <div class="group-head"><span class="mark">✓</span><h3>演示里能实际体验的</h3></div>
-        <ul>
-          <li>第 ① 步「出题要求」：知识点多选（最多 5 个，选满灰锁）、题型分值、难度类型、陷阱三问与解题路径，右侧出题简报与三项检查实时联动；诱饵写「计算量大」这类词还会给出轻提示</li>
-          <li>第 ② 步「模型阵容」：出题 / 盲做池 / 评审三个角色，硬规则即时校验（盲做 2–4 个、档位不重复、出题≠评审）</li>
-          <li>第 ③ 步「运行与判定」：排队 → 出题 → 盲做 → 评审的进度依次推进，判定结果卡展示 final / usable / falseDemo 角色、错答与条件冲突、陷阱捕获率与局限提示</li>
-          <li>「下载 HTML」：拿到真实导出模板生成的单文件答案卡（KaTeX 公式排版、答案默认隐藏可切换显示）</li>
-          <li>「历史」：查看记录、载入并回填第 1 步、删除记录；里面备了一条 usable（陷阱没抓到人）和一条 falseDemo（条件互相矛盾）结果</li>
-        </ul>
-      </div>
-      <div class="panel note">
-        <div class="group-head"><span class="mark">!</span><h3>演示里是模拟的</h3></div>
-        <ul>
-          <li>没有后端进程：所有接口由 <code>demo/mock-api.js</code> 在页面内拦截作答，不联网、不调用任何模型、不产生费用</li>
-          <li>运行结果是预置演示数据（一道集合选择题 + 两条历史样例），不会根据你改动的表单真的重新出题</li>
-          <li>不落盘：历史只存在当前页面里，刷新即还原；连接页只是展示，不需要也没有真实 API Key</li>
-          <li>要真实出题、盲做与评审，请把仓库克隆到本机运行 <code>web/app.py</code> 并填入自己的 OpenAI 兼容端点和 Key（见下方「本地运行」）</li>
-        </ul>
-      </div>
-    </div>
-    <div class="card">
-      <div class="group-head"><span class="icon-box">→</span><h3>演示与真实运行是同一套前端</h3><span class="tag">同一套界面</span></div>
-      <p>演示版只把接口的去向从本机 <code>web/app.py</code> 换成 <code>demo/mock-api.js</code>；界面、校验、公式渲染、导出模板完全一致。真正上线使用时，后端会真的调用你配置的模型且把产物落盘（<code>out/_tasks/&lt;task_id&gt;/</code> 与 <code>out/itemforge.db</code>）。下面的使用走查与截图对应本地真实运行。</p>
-      <div class="links">
-        <a class="btn" href="demo/">打开在线演示</a>
-        <a class="btn ghost" href="https://github.com/GBU-GEC019F/ItemForge">GitHub 源码仓库</a>
-        <a class="btn ghost" href="#run">跳到本地运行与离线验证</a>
-      </div>
+    <p>打开就是真实工作台的界面，不用装环境也不用填 Key：点几步就能看到「出题要求 → 模型阵容 → 运行判定 → 导出 HTML」的全过程。演示使用页面内的模拟数据，不调用模型、不产生费用。</p>
+    <div class="links">
+      <a class="btn" href="demo/">打开在线演示</a>
     </div>
   </section>
 
@@ -606,8 +558,7 @@
       </div>
       <span class="step-count">6 步 · 附界面截图</span>
     </div>
-    <p>以下步骤对应本地真实运行：<code>python web\app.py</code> 后在浏览器打开 <code>http://127.0.0.1:8000/</code>。配图为本机实际启动后截取的界面：连接配置页与第 ①② 步是真实运行画面（知识点 81 条、公式表与默认模型阵容均来自仓库真实数据）；第 ③ 步的题目与判定为<b>演示用模拟数据</b>（截取时未连接真实模型），界面与真实运行完全一致。</p>
-    <p><b>想先在网页上点一遍？</b>打开 <a class="link" href="demo/">在线演示（模拟界面）</a>，第 ③–⑥ 步对应的界面都能直接操作（同一套演示数据）；也可以在这里按下面步骤在本机启动真实服务。</p>
+    <p>按真实运行流程走一遍：启动本地服务 → 连接端点 → 三步拿到判定并导出。</p>
 
     <ol class="steps">
 
@@ -629,8 +580,8 @@
           <li>Key 只保存在当前浏览器（localStorage），随请求发给本地服务，不写进服务器文件也不回显。</li>
         </ul>
         <figure class="shot">
-          <img src="docs/screens/connect.png" alt="连接配置页真实界面截图：暖纸底卡片，GBU 标志，炼题工坊 ItemForge 标题，端点 URL 与 API Key 输入框，开始使用按钮" loading="lazy">
-          <figcaption>连接配置页实拍：填上端点 URL 和掩码显示的 API Key，点「开始使用」后进入主界面（截图为真实启动 <code>web\app.py</code> 后的页面）。</figcaption>
+          <img src="docs/screens/connect.png" alt="连接配置页：端点 URL 与 API Key 输入框，开始使用按钮" loading="lazy">
+          <figcaption>填上端点 URL 和 API Key，点「开始使用」后进入主界面。</figcaption>
         </figure>
       </li>
 
@@ -643,7 +594,7 @@
           <li>右侧实时生成「出题简报」，三项检查（至少选一个知识点 / 填好诱饵与目标学生 / 题型与分值有效）全绿显示「已齐备」后才能进入下一步。</li>
         </ul>
         <div class="demo-box">
-          <b>演示用输入（可照着填）</b>
+          <b>示例输入（可照着填）</b>
           <table>
             <tbody>
               <tr><th>知识点</th><td>集合的基本运算（<code>K-SET-003</code>）</td></tr>
@@ -657,8 +608,8 @@
           </table>
         </div>
         <figure class="shot">
-          <img src="docs/screens/step1.png" alt="第 ① 步「出题要求」真实界面截图：墨色顶栏下是定义这道题的要求页面，填好知识点、题型分值、入口窄、陷阱设计与解题路径，右侧出题简报显示已齐备" loading="lazy">
-          <figcaption>第 ① 步界面实拍：按上表填完后，右侧「出题简报」三项检查打勾、状态「已齐备」，点「下一步 · 排列模型」。</figcaption>
+          <img src="docs/screens/step1.png" alt="第 ① 步「出题要求」：填好知识点、题型分值、难度与陷阱设计，右侧出题简报显示已齐备" loading="lazy">
+          <figcaption>按上表填完后，右侧「出题简报」三项检查打勾、状态「已齐备」，点「下一步 · 排列模型」。</figcaption>
         </figure>
       </li>
 
@@ -670,8 +621,8 @@
           <li>阵容越单薄，结果区的局限提示越明显（例如只有两个模型时会提示不能说「多个模型错在同一处」）。</li>
         </ul>
         <figure class="shot">
-          <img src="docs/screens/step2.png" alt="第 ② 步「模型阵容」真实界面截图：出题 deepseek-flash 高，盲做池 deepseek-flash 低与 deepseek-v4-pro 低，评审 deepseek-v4-pro 高，右侧阵容检查显示可开始" loading="lazy">
-          <figcaption>第 ② 步界面实拍：三个角色各司其职，右侧「阵容检查」三条规则全部通过、状态「可开始」后，点「开始出题并复核」。</figcaption>
+          <img src="docs/screens/step2.png" alt="第 ② 步「模型阵容」：出题、盲做池、评审三个角色，右侧阵容检查显示可开始" loading="lazy">
+          <figcaption>三个角色各司其职，右侧「阵容检查」全部通过、状态「可开始」后，点「开始出题并复核」。</figcaption>
         </figure>
       </li>
 
@@ -683,8 +634,8 @@
           <li>题面级 / 范围级的坏题会自动带着评审意见重出，最多 3 轮。</li>
         </ul>
         <figure class="shot">
-          <img src="docs/screens/step3.png" alt="第 ③ 步「运行与判定」真实界面截图：右侧运行状态出题、盲做、评审全部完成，左侧判定结果卡 Q-001 标签 final · 通过，列出一条错答与条件①冲突、一条答案满足全部条件，陷阱抓到人的比例 50%，右侧有下载 HTML 与引用为反面案例重新出题按钮" loading="lazy">
-          <figcaption>第 ③ 步界面实拍（题目与判定为演示用模拟数据）：运行结束后右侧三步打勾、状态「已完成」；结果卡展示判定「通过」、题面与条件、评审反馈、错答与条件冲突、题目承认的答案、陷阱抓到人的比例，右侧出现「下载 HTML」。</figcaption>
+          <img src="docs/screens/step3.png" alt="第 ③ 步「运行与判定」：运行状态出题、盲做、评审全部完成，结果卡展示判定、条件、错答与陷阱捕获率" loading="lazy">
+          <figcaption>运行结束后右侧三步打勾、状态「已完成」；结果卡展示判定、题面与条件、评审反馈、错答与条件冲突、题目承认的答案与陷阱捕获率，右侧出现「下载 HTML」。</figcaption>
         </figure>
       </li>
 
@@ -698,10 +649,6 @@
       </li>
     </ol>
 
-    <div class="card" style="margin-top:16px">
-      <div class="group-head"><span class="icon-box">图</span><h3>关于配图</h3><span class="tag">界面实拍</span></div>
-      <p>连接配置页与第 ①② 步是本地实际启动 <code>web\app.py</code> 后的真实界面截图（本机安装依赖后启动，知识点读自 <code>data/knowledge.json</code>，模型下拉来自 <code>config/models.yaml</code>）。第 ③ 步截的是同一套真实界面，但截取时没有配置模型 API Key，运行结果（题目 Q-001、判定通过、50% 捕获率）是用演示数据模拟返回的，仅用于展示判定结果区的样子，<b>不是真实模型输出</b>。</p>
-    </div>
   </section>
 
   <section id="run">
