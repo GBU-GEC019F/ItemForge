@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>炼题工坊 ItemForge · 在线演示与使用走查</title>
+<title>炼题工坊 ItemForge · 在线演示与下载使用</title>
 <style>
   /* 设计语言取自实际运行界面 web/index.html：
      色系：暖纸 #F2EFE8 · 雾白 #F2F3F7 · 薄荷 #ECF5F3 · 青柠 #ECF1D4 · 石色 #EBE8E2 · 墨绿黑 #1E211C
@@ -482,8 +482,7 @@
     <nav class="topnav-items" aria-label="页面导航">
       <a class="topnav-item" href="#what"><span>项目</span></a>
       <a class="topnav-item" href="#demo"><span>在线演示</span></a>
-      <a class="topnav-item" href="#walkthrough"><span>使用走查</span></a>
-      <a class="topnav-item" href="#run"><span>本地运行</span></a>
+      <a class="topnav-item" href="#walkthrough"><span>下载使用</span></a>
       <a class="topnav-item" href="#license"><span>许可</span></a>
     </nav>
     <div class="topnav-right">
@@ -553,23 +552,28 @@
   <section id="walkthrough">
     <div class="page-heading-row">
       <div>
-        <div class="eyebrow">WALKTHROUGH</div>
-        <h2>使用走查 · 从启动到导出<span class="dot">。</span></h2>
+        <div class="eyebrow">DOWNLOAD &amp; USE</div>
+        <h2>下载使用 · 双击即用<span class="dot">。</span></h2>
       </div>
-      <span class="step-count">6 步 · 附界面截图</span>
+      <span class="step-count">Windows 免安装包 · 6 步 · 附界面截图</span>
     </div>
-    <p>按真实运行流程走一遍：启动本地服务 → 连接端点 → 三步拿到判定并导出。</p>
+    <p>不需要安装 Python，也不用敲命令：下载 Windows 免安装包，解压后双击 <code>ItemForge.exe</code>，浏览器会自动打开工作台，填上你自己的端点 URL 和 API Key 就能出题。</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/GBU-GEC019F/ItemForge/releases/latest">下载 Windows 免安装包（Release）</a>
+      <a class="btn ghost" href="https://github.com/GBU-GEC019F/ItemForge/releases">查看全部版本</a>
+    </div>
 
     <ol class="steps">
 
       <li>
-        <div class="step-head"><span class="step-no">01</span><h3>启动本地服务</h3><span class="tag">PowerShell 示例</span></div>
-        <p>在仓库根目录建虚拟环境、安装依赖并启动 Web 界面（其他系统见 <a class="link" href="README.md">README</a>）。</p>
-<pre><code>python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe web\app.py
-# 浏览器打开 http://127.0.0.1:8000/</code></pre>
-        <p class="muted">页面与接口同一个进程，不需要另起静态服务器。</p>
+        <div class="step-head"><span class="step-no">01</span><h3>下载并启动</h3><span class="tag">免安装 · 无需 Python</span></div>
+        <ul>
+          <li>打开 <a class="link" href="https://github.com/GBU-GEC019F/ItemForge/releases/latest">Releases</a>，下载最新版 <code>ItemForge-windows-x64.zip</code>。</li>
+          <li>解压到任意<b>可写目录</b>（桌面、文档都可以，不要放在 <code>C:\Program Files</code>）。</li>
+          <li>双击 <code>ItemForge\ItemForge.exe</code>：会弹出一个命令行窗口并自动打开浏览器（<code>http://127.0.0.1:8000/</code>，端口被占会自动顺延）。</li>
+          <li>使用期间不要关闭那个命令行窗口，关掉即退出。历史记录与产物保存在 <code>ItemForge\_internal\out\</code>。</li>
+        </ul>
+        <p class="muted">首次运行 Windows 可能弹出 SmartScreen 提示（安装包未做代码签名），点「更多信息 → 仍要运行」即可；公开版不含教材原件与高考真题解析，出题流程照常。</p>
       </li>
 
       <li>
@@ -577,7 +581,7 @@
         <ul>
           <li>端点 URL 填 <code>https://ailab.gbu.edu.cn/v1</code>（或你自己的 OpenAI 兼容端点）。</li>
           <li>API Key 填<b>你自己的</b>密钥；点「开始使用」会验证端点连通性并读取模型列表，<b>不消耗推理额度</b>。</li>
-          <li>Key 只保存在当前浏览器（localStorage），随请求发给本地服务，不写进服务器文件也不回显。</li>
+          <li>Key 只保存在当前浏览器（localStorage），随请求发给本机程序，不写进磁盘文件也不回显。</li>
         </ul>
         <figure class="shot">
           <img src="docs/screens/connect.png" alt="连接配置页：端点 URL 与 API Key 输入框，开始使用按钮" loading="lazy">
@@ -649,25 +653,6 @@
       </li>
     </ol>
 
-  </section>
-
-  <section id="run">
-    <div class="page-heading-row">
-      <div>
-        <div class="eyebrow">RUN LOCALLY</div>
-        <h2>本地运行与离线验证<span class="dot">。</span></h2>
-      </div>
-      <span class="step-count">Python 3.12+</span>
-    </div>
-    <div class="card">
-      <p>除 Web 路线外，也可以用命令行直接跑一份规格，或做不调用模型的离线测试。</p>
-<pre><code># 单道规格一次跑完（生成 → 盲解 → 评审）
-.\.venv\Scripts\python.exe run.py --spec spec\S-001.json --step all
-
-# 离线测试：不调用模型、不需要 API Key
-.\.venv\Scripts\python.exe -m unittest discover -s tests</code></pre>
-      <p>示例与人工基线材料见 <a class="link" href="examples/README.md">examples/</a>；接口、不变式与判定规则见 <a class="link" href="AGENTS.md">AGENTS.md</a> 和 <a class="link" href="docs/architecture.md">docs/architecture.md</a>。</p>
-    </div>
   </section>
 
   <section id="license">
