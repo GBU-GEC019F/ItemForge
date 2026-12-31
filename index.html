@@ -597,13 +597,13 @@
           <b>示例输入（可照着填）</b>
           <table>
             <tbody>
-              <tr><th>知识点</th><td>集合的基本运算（<code>K-SET-003</code>）</td></tr>
-              <tr><th>题型 / 分值</th><td>选择题 · 5 分</td></tr>
+              <tr><th>知识点</th><td>函数的奇偶性、函数 y=Asin(ωx+φ)、平面向量的应用、数学归纳法（4 个，上限 5 个）</td></tr>
+              <tr><th>题型 / 分值</th><td>解答题 · 15 分</td></tr>
               <tr><th>这题难在哪类</th><td>入口窄（<code>I-a</code>）</td></tr>
-              <tr><th>这题难在哪</th><td>把交集当成并集，或者忘记端点 2 取不到，误选 (1, 2]。</td></tr>
-              <tr><th>学生会怎么想错</th><td>只背了集合运算口诀、不检查端点开闭的高一学生</td></tr>
-              <tr><th>想错的人会算出什么</th><td>B. (1, 2]</td></tr>
-              <tr><th>正确解题思路</th><td>解 x²−3x+2&lt;0 得 1&lt;x&lt;2，所以 A=(1,2)；B=(1,+∞)，在数轴上取交集得 A∩B=(1,2)；对照选项，选 A</td></tr>
+              <tr><th>这题难在哪</th><td>切入点巧妙，常规路线走不通。推理路径非线性，需要思维转弯。</td></tr>
+              <tr><th>学生会怎么想错</th><td>只会简单翻译条件的学生</td></tr>
+              <tr><th>想错的人会算出什么</th><td>留空（选填；省略时由出题模型自拟陷阱错答）</td></tr>
+              <tr><th>正确解题思路</th><td>留空（可选；由出题模型自行构思）</td></tr>
             </tbody>
           </table>
         </div>
@@ -616,7 +616,7 @@
       <li>
         <div class="step-head"><span class="step-no">04</span><h3>第 ② 步：模型阵容</h3><span class="tag">STEP 02 · LINEUP</span></div>
         <ul>
-          <li>保持默认即可：出题 <code>deepseek-flash</code> 高；盲做池 <code>deepseek-flash</code> 低 + <code>deepseek-v4-pro</code> 低；评审 <code>deepseek-v4-pro</code> 高。</li>
+          <li>示例阵容：出题 <code>deepseek-v4.1-flash</code> 高；盲做池 <code>deepseek-v4-pro</code> 高 + <code>kimi-k3-1</code> 低 + <code>glm-5.3</code> 低 + <code>minimax-m3.1-flash</code> 低；评审 <code>deepseek-v4-pro</code> 高。</li>
           <li>硬规则：盲做池 2–4 个且 <code>(模型, 档位)</code> 两两不重复；出题模型与评审模型不能是同一个。</li>
           <li>阵容越单薄，结果区的局限提示越明显（例如只有两个模型时会提示不能说「多个模型错在同一处」）。</li>
         </ul>
@@ -634,8 +634,8 @@
           <li>题面级 / 范围级的坏题会自动带着评审意见重出，最多 3 轮。</li>
         </ul>
         <figure class="shot">
-          <img src="docs/screens/step3.png" alt="第 ③ 步「运行与判定」：运行状态出题、盲做、评审全部完成，结果卡展示判定、条件、错答与陷阱捕获率" loading="lazy">
-          <figcaption>运行结束后右侧三步打勾、状态「已完成」；结果卡展示判定、题面与条件、评审反馈、错答与条件冲突、题目承认的答案与陷阱捕获率，右侧出现「下载 HTML」。</figcaption>
+          <img src="docs/screens/step3.png" alt="第 ③ 步「运行与判定」：运行状态出题、盲做、评审全部完成，结果卡展示判定 usable·可下载，题面、条件、评审反馈与陷阱捕获率 0%" loading="lazy">
+          <figcaption>一次真实运行的结果：Q-8638 判定 <span class="tag warn">usable · 可下载</span>（陷阱没抓到人，捕获率 0%）；右侧三步打勾、状态「已完成」，可点「下载 HTML」或「引用为反面案例重新出题」。</figcaption>
         </figure>
       </li>
 
