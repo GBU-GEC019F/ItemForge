@@ -459,6 +459,14 @@ __pycache__/
     超 token 预算被截断时照 A3 思路阶梯重试：同档翻倍 token（墙钟同步 ×1.5）→ 逐档降 effort，最多 3 次并记
     `budget_fallback` 日志；仍截断才判失败并提示降档位/调 `budget.review`。前端 `friendlyError` 把预算截断类报错
     翻成中文引导（本轮无产出，可降档或换更省 token 的模型）。
+12. 预算与档位解耦 + 截断容忍（2026-12-31 增，B）：
+    - `budget` 不再按 `low/medium/high` 递减，所有档位统一 `32000/600s`（评审仍走 `budget.review` 48000/900s）。
+      effort 只表达思考深度，预算只约束输出长度；低档模型不会再被小预算掐断。
+    - A5 捕获率只在「有完整候选答案 + 公开轨迹」的盲解报告上测量；截断（`truncated`）/空答/未完成的报告
+      从分母剔除并在证据 `capture_rate_sample` 注明（`基于 m/n 份` + `excluded_models`），
+      不再因为一份报告没做完就令 `measurable=False`、整轮判定失败。
+    - `pass` / `trap_dead` 由捕获率统计直接推出，不要求模型在 `supported_classes` 重复声称；
+      其余需要证据的类别（`broken_*` / `subquestions_unrelated` / `too_easy` / `too_hard`）仍必须由模型声称。
 
 ### 接口形状（已冻结，2026-12-05）
 

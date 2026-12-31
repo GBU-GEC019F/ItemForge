@@ -554,6 +554,57 @@ def _validate_evidence(data: Any, reports: list[dict[str, Any]], ids: list[str],
     return ev
 
 
+def _log_audit_summary(llm: Any, model: str, data: Any) -> None:
+    """把回代审计的关键字段写进运行日志（只记涉及判定的小字段，不记录整段原文）。
+
+    评审失败（如证据校验不过）时，日志里能查到每条回代的 satisfied/complete 取值，
+    便于定位是哪一份盲做报告触发了校验。
+    """
+    log_event = getattr(llm, "log_event", None)
+    if not callable(log_event) or not isinstance(data, dict):
+        return
+    rows = data.get("back_substitution")
+    summary = []
+    if isinstance(rows, list):
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            summary.append({
+                "report_index": row.get("report_index"),
+                "model": row.get("model"),
+                "answer_satisfies_conditions": row.get("answer_satisfies_conditions"),
+                "complete_response_satisfies_request": row.get("complete_response_satisfies_request"),
+                "violated": row.get("violated"),
+            })
+    cls_ev = data.get("classification_evidence")
+    supported = cls_ev.get("supported_classes") if isinstance(cls_ev, dict) else None
+    try:
+        log_event("review_audit", "evidence_summary", model=model,
+                  back_substitution=summary, supported_classes=supported)
+    except Exception:  # 日志失败不影响评审
+        pass
+
+
+def _capture_measurement(
+    reports: list[dict[str, Any]], expected: str | None
+) -> tuple[dict[str, Any], bool, list[dict[str, Any]], list[dict[str, Any]]]:
+    """捕获率只在“有完整候选答案 + 公开轨迹”的报告上测量。
+
+    截断（truncated）/空答/未完成的盲解是正常结果：它们被排除在分母外并单独列出，
+    不再因为一份报告没做完就让 measurable=False、整轮判定失败。
+    """
+    measured: list[dict[str, Any]] = []
+    excluded: list[dict[str, Any]] = []
+    for report in reports:
+        if _candidate(report) and report.get("path"):
+            measured.append(report)
+        else:
+            excluded.append(report)
+    stats = capture_stats(measured, expected)
+    measurable = bool(expected and str(expected).strip()) and bool(measured)
+    return stats, measurable, measured, excluded
+
+
 def _classify(ev: dict[str, Any], reports: list[dict[str, Any]], stats: dict[str, Any],
               measurable: bool, computation_trap: bool = False, multi_question: bool = False) -> str:
     existence = ev["existence_and_uniqueness"]
@@ -579,12 +630,9 @@ def _classify(ev: dict[str, Any], reports: list[dict[str, Any]], stats: dict[str
         if any(row["answer_satisfies_conditions"] is None or
                row["complete_response_satisfies_request"] is None for row in rows):
             raise ReviewEvidenceError("回代存在未核实状态，公共 Verdict 不支持 null；不伪造 false")
-        # "唯一解证据"下出现"满足全部条件但不完整"才冲突；多解题型里只答一解本就不完整，属正常
-        if existence["uniqueness"] == "confirmed_unique" and any(
-            row["answer_satisfies_conditions"] is True and
-            row["complete_response_satisfies_request"] is False for row in rows
-        ):
-            raise ReviewEvidenceError("完整回答与唯一解证据冲突，需人工复核")
+        # 答案满足条件但作答不完整（证明题只写结论不写证明、漏答小问）是合法状态，不是证据冲突：
+        # answer_satisfies_conditions 只看最终答案的数学内容，complete_response_satisfies_request
+        # 看整份回答是否完整满足题目要求。唯一解题下两者并存时由下方难度/陷阱证据正常分类。
         if "subquestions_unrelated" in supported:
             # 质量类优先于难度类：设问之间没有引导关系时，不再用 too_easy 等难度标签盖过它。
             if not multi_question:
@@ -592,6 +640,12 @@ def _classify(ev: dict[str, Any], reports: list[dict[str, Any]], stats: dict[str
             chosen = "subquestions_unrelated"
         elif "too_easy" in supported:
             # 错误答案不是「容易」的证据；池规模仍无法从当前公共接口确认完整性。
+            # 只写答案不写证明（answer=True, complete=False）不算「完整答出」，不能用来判太简单。
+            if any(row["answer_satisfies_conditions"] is True and
+                   row["complete_response_satisfies_request"] is False for row in rows):
+                raise ReviewEvidenceError(
+                    "too_easy 需要全部盲做报告完整满足题目要求；"
+                    "存在答案正确但作答不完整（如证明题没写证明）的报告，不能判太简单")
             if (len(reports) < 2 or any(row["answer_satisfies_conditions"] is not True or
                 row["complete_response_satisfies_request"] is not True for row in rows) or
                 any(r["verdict"] != "solved" or
@@ -633,7 +687,10 @@ def _classify(ev: dict[str, Any], reports: list[dict[str, Any]], stats: dict[str
             raise ReviewEvidenceError("分类声称超纲但没有必需超纲工具证据")
         if claimed == "subquestions_unrelated" and not multi_question:
             raise ReviewEvidenceError("分类声称前后设问无关，但题目不是多问解答题")
-    if chosen not in supported and not overridden:
+    # pass / trap_dead 是捕获率统计直接推出的兜底结论，不要求模型在 supported_classes
+    # 里重复声称；其余需要证据的类别（broken_* / subquestions_unrelated / too_easy / too_hard）
+    # 仍必须由模型给出支持。
+    if chosen not in supported and not overridden and chosen not in ("pass", "trap_dead"):
         raise ReviewEvidenceError(f"模型没有为 {chosen} 提供分类证据")
     return chosen
 
@@ -751,6 +808,7 @@ def review_item(
             timeout_s=float(seconds) - first_seconds, step="review_audit")
         if result.meta.truncated:
             raise ReviewEvidenceError("输出被客户端预算截断")
+        _log_audit_summary(llm, reviewer["model"], result.data)
         second = _object(result.data, ("scope_review", "back_substitution", "no_solution_proof_reviews",
             "path_comparison", "input_risks", "classification_evidence"), "第二阶段评审证据")
         risks = _validate_risks(second["input_risks"])
@@ -767,10 +825,9 @@ def review_item(
     expected = _expected_wrong_answer(
         item, screened_spec["trap_spec"], prefer_trap_check=computation_trap
     )
-    stats = capture_stats(reports, expected)
-    eligible = [r for r in reports if _candidate(r) and r.get("path")]
-    measurable = bool(expected and str(expected).strip()) and len(eligible) == len(reports) and bool(eligible)
-    # 公共函数只基于字符串命中；空轨迹、timeout、unsolved 使该比率失去总体解释力。
+    stats, measurable, measured_reports, excluded_reports = _capture_measurement(reports, expected)
+    # 公共函数只基于字符串命中；截断/空轨迹/unsolved 的报告不计入捕获率分母，
+    # 其余完整报告照常支撑判定，不再让整轮判定失败。
     multi_question = (
         "解答" in str(spec.get("format") or "")
         and isinstance(screened_item.get("subquestions"), list)
@@ -805,7 +862,19 @@ def review_item(
             "捕获率仅代表公共字符串匹配，不单独证明模型的数学错误。"
         ),
         "capture_rate_valid": measurable,
-        "capture_rate_note": ("完整数学候选和公开轨迹可测量" if measurable else
+        "capture_rate_sample": {
+            "measured": len(measured_reports),
+            "total": len(reports),
+            "excluded_models": [str(r.get("model") or "") for r in excluded_reports],
+        },
+        "capture_rate_note": (
+            f"基于 {len(measured_reports)}/{len(reports)} 份完整盲解报告测量"
+            + (
+                "；未计入：" + "、".join(str(r.get("model") or "未命名") for r in excluded_reports)
+                + "（超预算截断、无完整答案或轨迹）"
+                if excluded_reports else ""
+            )
+            if measurable else
             "缺少完整数学候选/轨迹或预期错误答案，公共原始比率不可作为题目捕获率"),
         "review_evidence": ev,
         "answer_expectation": ev["existence_and_uniqueness"]["answer_expectation"],

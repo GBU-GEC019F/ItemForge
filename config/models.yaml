@@ -40,15 +40,13 @@ api:
   # 传输固定走 /v1/responses（流式）：gpt-6-* 只支持 openai-response 协议，
   # chat/completions 直接 400。所以这里没有可选项，别加「按模型分流」。
 
-# 盲解预算按档位分配。low 档不是「模型不会做」，是「预算给小了」，
-# 所以超预算要单独统计（SolveReport.truncated），不能并进 unsolved。
+# 预算与思考档位解耦：effort 只决定「想多深」，budget 只决定「允许写多长」。
+# 所有档位统一给足同一份额度，不再按 low/medium/high 递减——低档模型不是不会做，
+# 只是被小预算掐断（超预算记 truncated，单独统计，不并进 unsolved，也不再让整轮判定失败）。
 # 注意：该端点**不执行** max_output_tokens（实测给 8 仍吐 500 token），
 # 所以 max_tokens 是事后判据（tokens_out 超了记 truncated），wall_clock_s 才是真截断。
 budget:
-  default: { max_steps: 15, max_tool_calls: 5, max_tokens: 8000,  wall_clock_s: 240 }
-  low:     { max_tokens: 4000,  wall_clock_s: 180 }
-  medium:  { max_tokens: 8000,  wall_clock_s: 240 }
-  high:    { max_tokens: 32000, wall_clock_s: 600 }
-  # 评审角色专用覆盖（可选）：独立解与回代两阶段各占一份预算，单列一档
-  # 避免被 high 档挤占；缺省时沿用 effort 对应档位。
+  default: { max_steps: 15, max_tool_calls: 5, max_tokens: 32000, wall_clock_s: 600 }
+  # 评审角色专用覆盖（可选）：独立解与回代两阶段各占一份预算，单列一档；
+  # 缺省时沿用 default。
   review:  { max_tokens: 48000, wall_clock_s: 900 }
