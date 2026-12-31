@@ -13,6 +13,22 @@
 
 ## 快速开始
 
+### 0. 直接下载发布包（Windows，免安装 Python）
+
+不想碰命令行的话，用 Release 里的免安装包：
+
+1. 打开仓库的 [Releases](https://github.com/GBU-GEC019F/ItemForge/releases) 页面，下载最新版 `ItemForge-windows-x64.zip`；
+2. 解压到任意**可写目录**（桌面、文档都可以，不要放在 `C:\Program Files`）；
+3. 双击 `ItemForge\ItemForge.exe`：会弹出一个命令行窗口并自动打开浏览器（`http://127.0.0.1:8000/`，端口被占会自动顺延）；
+4. 在网页的连接配置页填你自己的 OpenAI 兼容端点 URL 与 API Key（只存在浏览器本地）；使用期间不要关闭那个命令行窗口，关掉即退出。
+
+说明：
+
+- exe 自带 Python 与全部依赖，不需要本机安装 Python；`web/ config/ prompts/ spec/ data/` 都打包在 `ItemForge\_internal\` 里，历史记录与产物写在 `ItemForge\_internal\out\`；
+- 公开版不含教材原件与高考真题解析，参考素材会自动退化为空，出题流程照常；
+- exe 未做代码签名，Windows 首次运行可能弹 SmartScreen，点「更多信息 → 仍要运行」即可；
+- 发布包由 GitHub Actions 在打 `v*` tag 时自动构建并挂到 Release（也可在 Actions 页面手动触发下载 Artifacts）；本机 Windows 自行打包：`powershell -ExecutionPolicy Bypass -File packaging\build_windows.ps1`。
+
 ### 1. 安装依赖
 
 需要 Python 3.12+，先进入仓库根目录 `ItemForge/`。

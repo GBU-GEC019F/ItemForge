@@ -48,3 +48,7 @@ data/textbook_exercises.json
 data/textbook_formulas.json
 data/textbook_definitions.json
 data/textbook_all_formulas.json
+
+# 打包产物
+build/
+dist/
